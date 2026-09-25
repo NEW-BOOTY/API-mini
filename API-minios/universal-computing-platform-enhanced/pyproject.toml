@@ -1,0 +1,36 @@
+
+[project]
+name = "ucp"
+version = "0.1.0"
+description = "Universal Computing Platform Framework - local-first compute, simulation, trust, knowledge, and proof orchestration"
+authors = [{name = "Devin B. Royal"}]
+readme = "README.md"
+license = {file = "LICENSE"}
+keywords = ["simulation", "trust", "compute", "proofs", "orchestration"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+crypto = ["cryptography"]
+dev = ["pytest"]
+quality = ["ruff", "mypy"]
+api = ["fastapi", "uvicorn", "httpx"]
+
+[project.scripts]
+ucp = "ucp.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ucp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+# Copyright © 2026, Devin B. Royal. All rights reserved.

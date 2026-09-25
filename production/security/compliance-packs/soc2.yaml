@@ -1,0 +1,19 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: SOC2
+version: 1.0.0
+controls:
+  CC1: governance ownership documented
+  CC2: audit logging and monitoring enabled
+  CC3: risk assessment via policy engine
+  CC4: control monitoring via dashboard and reports
+  CC5: release approvals and evidence gates
+  CC6: logical access through OIDC and tenant roles
+  CC7: vulnerability and incident detection
+  CC8: change management through CI/CD
+  CC9: vendor and dependency risk via SBOM scans
+evidence:
+  - audit_chain
+  - security_report
+  - zero_trust_report
+  - deployment_manifest
+  - sbom

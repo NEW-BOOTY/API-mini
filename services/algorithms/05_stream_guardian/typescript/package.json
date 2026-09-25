@@ -1,0 +1,15 @@
+{
+  "name": "stream-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Streaming data deduplication and conflict resolution CLI.",
+  "scripts": {
+    "start": "node dist/stream_guardian.mjs",
+    "build": "tsc -p tsconfig.json"
+  },
+  "bin": {
+    "stream-guardian": "dist/stream_guardian.mjs"
+  },
+  "license": "UNLICENSED"
+}

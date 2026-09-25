@@ -1,0 +1,126 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 2377 >>
+stream
+BT
+/F1 9 Tf
+42 755 Td
+(Copyright \(c\) Devin B. Royal. All Rights Reserved.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(API FACTORY - ONE-PAGE COMMERCIAL OFFER) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Positioning:) Tj
+0 -13 Td
+(API Factory turns API ideas into secure, tested, deployable, customer-ready software products.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Business Problem:) Tj
+0 -13 Td
+(Teams can write endpoints, but lose time on authentication, tests, deployment, documentation,) Tj
+0 -13 Td
+(security checks, endpoint inventory, compliance artifacts, customer packaging, and handoff.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(What API Factory Delivers:) Tj
+0 -13 Td
+(- production API implementation) Tj
+0 -13 Td
+(- authentication or API-key protection) Tj
+0 -13 Td
+(- health endpoint and structured errors) Tj
+0 -13 Td
+(- Docker deployment assets) Tj
+0 -13 Td
+(- endpoint discovery report) Tj
+0 -13 Td
+(- security and policy checks) Tj
+0 -13 Td
+(- zero-trust gateway validation) Tj
+0 -13 Td
+(- compliance export) Tj
+0 -13 Td
+(- customer handoff package) Tj
+0 -13 Td
+(- deployment validation for VPS/Docker, Kubernetes/Helm, and SaaS cloud targets) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Best Customers:) Tj
+0 -13 Td
+(SaaS startups, AI startups, software agencies, cloud consultants, platform engineering teams,) Tj
+0 -13 Td
+(API product teams, regulated software vendors, and government contractors.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Paid Pilot Offer:) Tj
+0 -13 Td
+(I will build and package a secure production API for your business, including implementation,) Tj
+0 -13 Td
+(auth, tests, deployment assets, documentation, security checks, and handoff artifacts.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Pricing:) Tj
+0 -13 Td
+(Early Pilot: $2,500-$5,000     Professional Build: $7,500-$15,000) Tj
+0 -13 Td
+(Maintenance: $1,000-$5,000/mo  Enterprise Pilot: $25,000+) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Proof Command:) Tj
+0 -13 Td
+(cd /Volumes/IAmCdRom/API-FACTORY && ./ultimate_factory_command.sh) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Partner Offer:) Tj
+0 -13 Td
+(Approved revenue partners can earn 25% of collected revenue from deals they directly introduce) Tj
+0 -13 Td
+(and help close, under a written agreement.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Call To Action:) Tj
+0 -13 Td
+(Request a paid pilot if you need a secure API built and packaged. Contact Devin B. Royal.) Tj
+0 -13 Td
+( ) Tj
+0 -13 Td
+(Copyright \(c\) Devin B. Royal. All Rights Reserved.) Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+5 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000002508 00000 n 
+0000002634 00000 n 
+0000002691 00000 n 
+trailer
+<< /Size 6 /Root 5 0 R >>
+startxref
+2740
+%%EOF

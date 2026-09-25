@@ -1,0 +1,48 @@
+/*
+ * Copyright © 2025 Devin B. Royal.
+ * All Rights Reserved.
+ */
+{
+  "schema": "royalos.boot-manifest.v1",
+  "brand": "RoyalOS",
+  "build_utc": "2025-12-15T06:52:34Z",
+  "targets": {
+    "x86_64": {
+      "kernel": {
+        "path": "kernel/x86_64/bzImage",
+        "sha256": "c669364b20996e79c4126d653f4bf01039417866d5369ee78ea6a41b982f1931"
+      },
+      "initramfs": {
+        "path": "userland/initramfs.img",
+        "sha256": "b7c9999f84f5823493b2c336539e0aa5ed2f456e853c27c827159701be6f1dfc"
+      },
+      "uefi": {
+        "path": "boot/uefi/EFI/BOOT/BOOTX64.EFI",
+        "sha256": "5e774343d37fe84a9d33cbe2be0fe00374ea81bf60a0b487e6b9336c080d103b"
+      },
+      "grub_cfg": {
+        "path": "boot/grub/grub.cfg",
+        "sha256": "e0f51550fabd540c84adceb9058065d5d3b8448e3e3149e4da25b25c8133ac2b"
+      },
+      "kernel_cmdline": "console=ttyS0 loglevel=7",
+      "entry": "RoyalOS \u2014 GOT UM."
+    }
+  },
+  "integrity": {
+    "hash": "sha256",
+    "file_list": [
+      "kernel/x86_64/bzImage",
+      "userland/initramfs.img",
+      "boot/uefi/EFI/BOOT/BOOTX64.EFI",
+      "boot/grub/grub.cfg"
+    ]
+  },
+  "provenance": {
+    "format": "ndjson",
+    "path": "build/provenance/provenance.ndjson"
+  }
+}
+/*
+ * Copyright © 2025 Devin B. Royal.
+ * All Rights Reserved.
+ */

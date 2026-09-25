@@ -1,0 +1,25 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+groups:
+  - name: spos-slo
+    rules:
+      - alert: SPOSHighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.01
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: SPOS 5xx error rate exceeds 1 percent.
+      - alert: SPOSGatewayDown
+        expr: up{job="spos-api-gateway"} == 0
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: SPOS API gateway is unavailable.
+      - alert: SPOSQueueBacklog
+        expr: spos_queue_depth > 100
+        for: 15m
+        labels:
+          severity: ticket
+        annotations:
+          summary: SPOS queue backlog exceeds operational threshold.

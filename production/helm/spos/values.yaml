@@ -1,0 +1,54 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+
+global:
+  domain: spos.local
+  namespace: spos
+
+image:
+  repository: spos-platform
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  gatewayPort: 8787
+  governancePort: 8765
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+postgres:
+  host: spos-postgres
+  database: spos
+  user: spos
+  existingSecret: spos-postgres
+
+redis:
+  host: spos-redis
+  existingSecret: spos-redis
+
+oidc:
+  issuerUrl: ""
+  clientId: ""
+  audience: ""
+
+stripe:
+  existingSecret: spos-stripe
+
+signing:
+  existingSecret: spos-signing
+
+objectStorage:
+  endpoint: ""
+  bucket: spos-artifacts
+  existingSecret: spos-object-storage
+
+ingress:
+  className: traefik
+  tlsSecretName: spos-tls

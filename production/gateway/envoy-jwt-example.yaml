@@ -1,0 +1,63 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+static_resources:
+  listeners:
+    - name: spos_https_listener
+      address:
+        socket_address:
+          address: 0.0.0.0
+          port_value: 8443
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: spos
+                route_config:
+                  name: local_route
+                  virtual_hosts:
+                    - name: spos
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route: { cluster: spos_gateway }
+                http_filters:
+                  - name: envoy.filters.http.jwt_authn
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
+                      providers:
+                        keycloak:
+                          issuer: https://keycloak.example.com/realms/spos
+                          remote_jwks:
+                            http_uri:
+                              uri: https://keycloak.example.com/realms/spos/protocol/openid-connect/certs
+                              cluster: keycloak_jwks
+                              timeout: 5s
+                          audiences: ["spos-api"]
+                        azure:
+                          issuer: https://login.microsoftonline.com/common/v2.0
+                          remote_jwks:
+                            http_uri:
+                              uri: https://login.microsoftonline.com/common/discovery/v2.0/keys
+                              cluster: azure_jwks
+                              timeout: 5s
+                          audiences: ["spos-api"]
+                      rules:
+                        - match: { prefix: "/" }
+                          requires:
+                            requires_any:
+                              requirements:
+                                - provider_name: keycloak
+                                - provider_name: azure
+                  - name: envoy.filters.http.router
+  clusters:
+    - name: spos_gateway
+      connect_timeout: 2s
+      load_assignment:
+        cluster_name: spos_gateway
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: spos-platform
+                      port_value: 8787

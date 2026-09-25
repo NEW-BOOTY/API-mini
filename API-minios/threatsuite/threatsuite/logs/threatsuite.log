@@ -1,0 +1,14 @@
+{"ts":"2025-10-13T06:40:20Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Platform detected: mac"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Directories ensured"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Splash rendered for JAVA1KIND ThreatShield"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Base config rendered"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Policy actions rendered"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Tenant config rendered"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Configs validated"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Checksum manifest created"}
+{"ts":"2025-10-13T06:40:21Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Streaming stubs provisioned"}
+{"ts":"2025-10-13T06:40:22Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Alerting stub installed"}
+{"ts":"2025-10-13T06:40:22Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"NLP scaffolded"}
+{"ts":"2025-10-13T06:40:22Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"UBA scaffolded"}
+{"ts":"2025-10-13T06:40:22Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"ERROR","msg":"Feature requires PRO or ENTERPRISE"}
+{"ts":"2025-10-13T06:40:22Z","suite":"JAVA1KIND ThreatShield","module":"orchestrator","level":"INFO","msg":"Exiting orchestrator (code=1)."}

@@ -1,0 +1,2 @@
+# Authorized JWT/OAuth tokens for protocol stress verification.
+# Add one token per line. Never commit real production secrets.

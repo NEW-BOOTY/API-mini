@@ -1,0 +1,15 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: SLSA
+version: 1.0.0
+controls:
+  provenance: signed SLSA-style attestation required
+  build_service: CI build identity recorded
+  materials: source commit and SBOM recorded
+  reproducibility: release checksums and package manifest recorded
+  verification: customer verification portal required
+evidence:
+  - attestation
+  - signature
+  - sbom
+  - checksum
+  - source_commit

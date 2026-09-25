@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+set -euo pipefail
+DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+command -v go >/dev/null 2>&1 || { echo "go is required for adaptive_throttle" >&2; exit 127; }
+cd "$DIR/algorithms/adaptive_throttle"
+exec go run . "$@"
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

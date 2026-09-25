@@ -1,0 +1,8 @@
+# ---
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Provenance: Compliance AI API Stack — UPRS Algorithm Implementation
+# License: Proprietary. No redistribution without explicit permission.
+# ---
+redis==5.0.1
+psycopg[binary]==3.2.3
+orjson==3.10.7

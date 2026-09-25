@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved. Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited. Proprietary and confidential.
+name: "Meta Algorithm Generator API"
+description: "Generates new algorithm+API specs on demand"
+version: "1.0.0"
+base_url: "http://localhost:8000"
+endpoint: "/meta/generate"
+auth: "Header X-License-Key required"
+example_request: {}
+example_response: {"spec": {}, "path": "generated/xxx"}
+pricing: "Free tier: 10 generations/month"
+# End of file. © 2026 Devin B. Royal. All rights reserved.

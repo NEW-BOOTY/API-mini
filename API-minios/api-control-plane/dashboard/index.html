@@ -1,0 +1,83 @@
+<!-- Copyright (c) Devin B. Royal. All rights reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Autonomous API Control Plane</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 p-4 text-center">
+    <h1 class="text-2xl font-bold">Autonomous API Control Plane</h1>
+    <p class="text-xs text-slate-400 mt-1">Copyright (c) Devin B. Royal. All rights reserved.</p>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 grid gap-6 md:grid-cols-2">
+    <section class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+      <h2 class="text-lg font-semibold mb-3">Discovered Endpoints</h2>
+      <div id="inventory" class="space-y-2 max-h-80 overflow-y-auto text-sm"></div>
+    </section>
+
+    <section class="bg-slate-900 rounded-xl p-4 border border-slate-800">
+      <h2 class="text-lg font-semibold mb-3 text-red-400">Threat Log (Zero-Trust Engine)</h2>
+      <div id="threats" class="space-y-2 max-h-80 overflow-y-auto text-sm"></div>
+    </section>
+
+    <section class="bg-slate-900 rounded-xl p-4 border border-slate-800 md:col-span-2">
+      <h2 class="text-lg font-semibold mb-3 text-emerald-400">Self-Healing Patch Metrics</h2>
+      <div id="healing" class="space-y-2 max-h-64 overflow-y-auto text-sm"></div>
+    </section>
+  </main>
+
+  <footer class="text-center text-xs text-slate-500 p-4 border-t border-slate-800">
+    Copyright (c) Devin B. Royal. All rights reserved.
+  </footer>
+
+<script>
+async function refresh() {
+  try {
+    const res = await fetch('/admin/api/status');
+    const data = await res.json();
+
+    const inv = document.getElementById('inventory');
+    inv.innerHTML = '';
+    const entries = Object.values(data.inventory || {});
+    if (entries.length === 0) inv.innerHTML = '<p class="text-slate-500">No endpoints observed yet.</p>';
+    entries.sort((a,b) => b.hit_count - a.hit_count).forEach(e => {
+      inv.innerHTML += `<div class="bg-slate-800 rounded p-2 flex justify-between">
+        <span><span class="text-cyan-400 font-mono">${e.method}</span> ${e.path}${e.graphql ? ' <span class=\"text-purple-400\">[GraphQL]</span>' : ''}</span>
+        <span class="text-slate-400">${e.hit_count} hits</span>
+      </div>`;
+    });
+
+    const th = document.getElementById('threats');
+    th.innerHTML = '';
+    const threats = (data.threats || []).slice().reverse();
+    if (threats.length === 0) th.innerHTML = '<p class="text-slate-500">No anomalies detected.</p>';
+    threats.forEach(t => {
+      th.innerHTML += `<div class="bg-red-950/40 border border-red-900 rounded p-2">
+        <span class="font-mono text-red-300">${t.type}</span> — ${t.client_ip} — ${t.path}
+        <div class="text-slate-500 text-xs">${t.ts}</div>
+      </div>`;
+    });
+
+    const he = document.getElementById('healing');
+    he.innerHTML = '';
+    const heals = (data.healing_events || []).slice().reverse();
+    if (heals.length === 0) he.innerHTML = '<p class="text-slate-500">No self-healing events yet.</p>';
+    heals.forEach(h => {
+      const ok = h.success ? 'text-emerald-400' : 'text-amber-400';
+      he.innerHTML += `<div class="bg-slate-800 rounded p-2 flex justify-between">
+        <span>${h.path} (${h.original_status} → ${h.retry_status})</span>
+        <span class="${ok}">${h.success ? 'healed' : 'failed'} ${h.used_llm ? '· LLM' : '· deterministic'}</span>
+      </div>`;
+    });
+  } catch (e) {
+    console.error('status refresh failed', e);
+  }
+}
+refresh();
+setInterval(refresh, 2000);
+</script>
+</body>
+</html>

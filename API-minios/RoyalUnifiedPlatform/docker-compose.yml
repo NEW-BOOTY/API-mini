@@ -1,0 +1,46 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+services:
+  api-gateway:
+    build:
+      context: ./services/api-gateway
+    environment:
+      DATABASE_URL: sqlite:////data/royal_unified_platform.db
+      JWT_SECRET: ${JWT_SECRET:-replace-this-with-a-32-character-secret}
+      EXPORT_SIGNING_SECRET: ${EXPORT_SIGNING_SECRET:-replace-this-export-signing-secret}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-admin@example.com}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-ChangeMeAdminPassword123!}
+      ENVIRONMENT: local
+    volumes:
+      - royal_data:/data
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  web-dashboard:
+    build:
+      context: .
+      dockerfile: infra/docker/static.Dockerfile
+      args:
+        APP_DIR: apps/web-dashboard
+    ports:
+      - "5173:80"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+  admin-console:
+    build:
+      context: .
+      dockerfile: infra/docker/static.Dockerfile
+      args:
+        APP_DIR: apps/admin-console
+    ports:
+      - "5174:80"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+volumes:
+  royal_data:
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

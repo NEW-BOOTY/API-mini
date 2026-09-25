@@ -1,0 +1,25 @@
+java -jar target/threatshield-1.0.0-shaded.jar "$(cat <<EOF
+{
+  "text": "Urgent: click here to reset your password https://paypa1.com",
+  "handle": "ThreatShieldSupport",
+  "aliases": ["JAVA1KIND", "ThreatShield", "YourBrand"],
+  "sessionFeatures": {"geo_velocity": 300.0, "device_entropy": 0.6, "mfa_anomaly": 1},
+  "sessionEvents": [
+    {"device_id_match": 0.7, "ip_reputation": 0.8},
+    {"device_id_match": 1.0, "ip_reputation": 0.1}
+  ],
+  "mediaMeta": {
+    "compression_level": 9,
+    "av_desync_ms": 250,
+    "watermark_valid": false,
+    "hash_ok": true,
+    "threshold": 0.7
+  },
+  "cryptoConfig": {"kem": "lattice-kem-stub", "signature": "hash-xmss-stub"},
+  "cryptoOp": "sign",
+  "cryptoData": "hello",
+  "tier": "enterprise",
+  "policy": {"override_action": ""}
+}
+EOF
+)"

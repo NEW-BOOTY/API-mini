@@ -1,0 +1,25 @@
+{
+  "GET /": {
+    "method": "GET",
+    "path": "/",
+    "first_seen": "2026-09-22T22:14:10.377764+00:00",
+    "hit_count": 1,
+    "graphql": false,
+    "sample_headers": {
+      "Host": "127.0.0.1:8080",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Sec-Fetch-Site": "none",
+      "If-None-Match": "\"6aa953cc-380\"",
+      "Upgrade-Insecure-Requests": "1",
+      "Sec-Fetch-Mode": "navigate",
+      "If-Modified-Since": "Tue, 15 Sep 2026 14:18:52 GMT",
+      "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15",
+      "Sec-Fetch-Dest": "document",
+      "Accept-Language": "en-US,en;q=0.9",
+      "Priority": "u=0, i",
+      "Accept-Encoding": "gzip, deflate",
+      "Connection": "keep-alive"
+    },
+    "last_seen": "2026-09-22T22:14:10.378071+00:00"
+  }
+}

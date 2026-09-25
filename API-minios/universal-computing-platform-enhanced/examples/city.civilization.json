@@ -1,0 +1,32 @@
+{
+  "name": "midsize-city-baseline",
+  "domain": "civilization",
+  "entities": [
+    {"id": "city-pop", "type": "population", "attributes": {"count": 250000}},
+    {"id": "local-economy", "type": "economy", "attributes": {"output": 1000000}},
+    {"id": "power-grid", "type": "infrastructure", "attributes": {"capacity": 300000, "load": 210000}},
+    {"id": "water-system", "type": "infrastructure", "attributes": {"capacity": 280000, "load": 240000}},
+    {"id": "flood-risk", "type": "risk_factor", "attributes": {"severity": 2}},
+    {"id": "budget-office", "type": "policy", "attributes": {"tax_rate": 0.18}}
+  ],
+  "systems": [
+    {
+      "id": "population-growth",
+      "type": "demographic",
+      "rules": [{"kind": "increment", "target_type": "population", "attribute": "count", "delta": 12, "min": 0, "max": 5000000}]
+    },
+    {
+      "id": "economic-growth",
+      "type": "economic",
+      "rules": [{"kind": "increment", "target_type": "economy", "attribute": "output", "delta": 150, "min": 0, "max": 100000000}]
+    },
+    {
+      "id": "grid-load-growth",
+      "type": "infrastructure",
+      "rules": [{"kind": "increment", "target_type": "infrastructure", "attribute": "load", "delta": 20, "min": 0, "max": 1000000}]
+    }
+  ],
+  "constraints": [
+    {"id": "power-grid-bounds", "kind": "min_max", "target_type": "infrastructure", "attribute": "load", "min": 0, "max": 1000000, "expression": "0 <= load"}
+  ]
+}

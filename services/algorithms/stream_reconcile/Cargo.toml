@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+[package]
+name = "stream_reconcile"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

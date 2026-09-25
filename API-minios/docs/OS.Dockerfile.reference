@@ -1,0 +1,48 @@
+# Copyright © 2025 Devin B. Royal.
+# All Rights Reserved.
+# OS.Dockerfile - The Blueprint for Royal CognitiveOS Layer 0
+# © 2025 Devin B. Royal — GOT UM.
+FROM debian:bullseye-slim
+
+# 1. Install Core Runtime Dependencies (Systemd, Node, AppArmor)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    systemd \
+    systemd-sysv \
+    udev \
+    iproute2 \
+    net-tools \
+    curl \
+    ca-certificates \
+    apparmor \
+    apparmor-utils \
+    nodejs \
+    npm \
+    && apt-get clean
+
+# 2. Inject the "Royal" filesystem layers
+# We copy your local folder structure directly into the OS
+COPY rootfs/ /
+COPY agents/ /usr/local/bin/agents/
+COPY scripts/ /usr/local/bin/scripts/
+COPY policy/ /etc/apparmor.d/
+COPY ui/ /opt/royal-ui/
+
+# 3. Setup the UI Service
+WORKDIR /opt/royal-ui
+RUN npm install --production
+
+# 4. Systemd Enablement
+# Enable the services you defined in rootfs/etc/systemd/system/
+RUN systemctl enable royal-agent.service \
+    && systemctl enable royal-ui.service \
+    && systemctl enable systemd-networkd.service
+
+# 5. Policy Enforcement
+# Pre-load AppArmor profiles (if feasible) or mark them for load
+RUN chmod +x /usr/local/bin/agents/*.sh \
+    && chmod +x /usr/local/bin/scripts/*.sh
+
+# Set the default boot target
+CMD ["/lib/systemd/systemd"]
+# Copyright © 2025 Devin B. Royal.
+# All Rights Reserved.

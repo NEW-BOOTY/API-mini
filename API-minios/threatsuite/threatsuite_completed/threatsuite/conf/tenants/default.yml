@@ -1,0 +1,7 @@
+tenant:
+  id: "default"
+  branding: "JAVA1KIND ThreatShield"
+  thresholds:
+    high_impact: true
+    uba_sensitivity: "elevated"
+    deepfake_threshold: 0.7

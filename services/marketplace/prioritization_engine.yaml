@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+name: "prioritization_engine"
+version: "1.0.0"
+description: "Real-world prioritization_engine algorithm and API."
+language: "Node.js"
+base_url: "http://localhost:5002/prioritize"
+example_request: |
+  { "sample": "data" }
+example_response: |
+  { "result": "success" }
+pricing: "Free tier: 1000 req/day. Pro: $0.01/request."
+# End of file. © 2026 Devin B. Royal. All rights reserved.

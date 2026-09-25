@@ -1,0 +1,92 @@
+# =========================================================
+# Copyright © 2026 Devin B. Royal.
+# All Rights Reserved.
+# =========================================================
+
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: royal-api-postgres
+    environment:
+      POSTGRES_USER: royal_user
+      POSTGRES_PASSWORD: royal_pass
+      POSTGRES_DB: royal_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - royal-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U royal_user"]
+      interval: 5s
+      retries: 5
+      start_period: 5s
+
+  redis:
+    image: redis:7-alpine
+    container_name: royal-api-redis
+    command: ["redis-server", "--requirepass", "royal_redis_pass"]
+    networks:
+      - royal-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "royal_redis_pass", "ping"]
+      interval: 5s
+      retries: 5
+      start_period: 5s
+
+  python-gateway:
+    build: ./python-gateway
+    container_name: royal-python-gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: royal_user
+      POSTGRES_PASSWORD: royal_pass
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: royal_redis_pass
+    networks:
+      - royal-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: royal-nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - python-gateway
+    volumes:
+      - ./nginx/conf:/etc/nginx/conf.d
+    networks:
+      - royal-net
+
+  # Java API is optional
+  java-api:
+    build: ./java-api
+    container_name: royal-java-api
+    restart: "no"           # <-- prevents it from failing the whole stack
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: royal_user
+      POSTGRES_PASSWORD: royal_pass
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: royal_redis_pass
+    networks:
+      - royal-net
+
+volumes:
+  postgres_data:
+
+networks:
+  royal-net:

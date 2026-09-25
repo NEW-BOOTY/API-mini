@@ -1,0 +1,42 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: royal-unified-platform-api
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: royal-unified-platform-api
+  template:
+    metadata:
+      labels:
+        app: royal-unified-platform-api
+    spec:
+      containers:
+        - name: api-gateway
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: {{ .Values.secrets.existingSecretName }}
+          env:
+            - name: ENVIRONMENT
+              value: {{ .Values.env.ENVIRONMENT | quote }}
+            - name: JWT_ISSUER
+              value: {{ .Values.env.JWT_ISSUER | quote }}
+            - name: JWT_AUDIENCE
+              value: {{ .Values.env.JWT_AUDIENCE | quote }}
+          readinessProbe:
+            httpGet:
+              path: /api/v1/ready
+              port: 8000
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 8000
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

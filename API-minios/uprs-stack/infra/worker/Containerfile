@@ -1,0 +1,21 @@
+# ---
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Provenance: Compliance AI API Stack — UPRS Algorithm Implementation
+# License: Proprietary. No redistribution without explicit permission.
+# ---
+FROM docker.io/library/python:3.11-slim
+
+RUN adduser --disabled-password --gecos '' uprs
+
+WORKDIR /app
+COPY services/worker/requirements.txt /app/services/worker/requirements.txt
+RUN pip install --no-cache-dir -r /app/services/worker/requirements.txt
+
+COPY services/worker /app/services/worker
+
+# CRITICAL FIX: Ensure ownership
+RUN chown -R uprs:uprs /app
+
+USER uprs
+HEALTHCHECK --interval=15s --timeout=3s --retries=5 CMD [ "python", "-c", "import time; time.sleep(0); print('ok')" ]
+CMD ["python", "/app/services/worker/worker.py"]

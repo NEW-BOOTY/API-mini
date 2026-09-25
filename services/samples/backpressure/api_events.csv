@@ -1,0 +1,12 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+timestamp,status,latency_ms,retry_after
+2026-05-02T10:00:00Z,200,110,
+2026-05-02T10:00:01Z,200,120,
+2026-05-02T10:00:02Z,429,410,2
+2026-05-02T10:00:03Z,503,900,
+2026-05-02T10:00:04Z,200,150,
+2026-05-02T10:00:05Z,200,130,
+2026-05-02T10:00:06Z,429,500,4
+# End of file. © 2026 Devin B. Royal. All rights reserved.

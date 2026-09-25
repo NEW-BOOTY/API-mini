@@ -1,0 +1,15 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: ISO27001
+version: 1.0.0
+controls:
+  asset_inventory: module registry and marketplace
+  access_management: OIDC roles and service identities
+  cryptography: Ed25519 signatures, TLS, mTLS
+  operations_security: monitoring, backups, vulnerability scans
+  supplier_relationships: SBOM and dependency license scan
+  incident_management: audit chain and alerts
+evidence:
+  - module_manifest
+  - zero_trust_report
+  - sbom
+  - backup_report

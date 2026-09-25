@@ -1,0 +1,5 @@
+id,title,urgency,value,risk,effort,age_days,blockers
+SEC-17,Patch exposed admin route,9,10,9,3,2,1
+OPS-44,Reduce noisy alert,5,6,4,2,31,0
+REV-12,Fix checkout abandonment bug,8,10,7,5,5,2
+TECH-9,Upgrade dependency chain,6,5,8,8,45,3

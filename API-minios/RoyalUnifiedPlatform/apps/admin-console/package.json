@@ -1,0 +1,19 @@
+{
+  "copyright": "Copyright © 2026 Devin B. Royal. All Rights Reserved.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5174",
+    "test": "node src/smoke.test.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest"
+  },
+  "devDependencies": {},
+  "footerCopyright": "Copyright © 2026 Devin B. Royal. All Rights Reserved."
+}

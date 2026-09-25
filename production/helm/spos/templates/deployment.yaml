@@ -1,0 +1,80 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spos-platform
+  namespace: {{ .Values.global.namespace }}
+  labels:
+    app: spos-platform
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: spos-platform
+  template:
+    metadata:
+      labels:
+        app: spos-platform
+        sidecar.istio.io/inject: "true"
+    spec:
+      serviceAccountName: spos-platform
+      containers:
+        - name: governance-api
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["bash", "governance_api.sh"]
+          ports:
+            - containerPort: {{ .Values.service.governancePort }}
+          env:
+            - name: GOVERNANCE_HOST
+              value: "0.0.0.0"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.existingSecret }}
+                  key: database-url
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.redis.existingSecret }}
+                  key: redis-url
+            - name: OIDC_ISSUER_URL
+              value: {{ required "oidc.issuerUrl is required" .Values.oidc.issuerUrl | quote }}
+            - name: OIDC_CLIENT_ID
+              value: {{ required "oidc.clientId is required" .Values.oidc.clientId | quote }}
+            - name: JWT_AUDIENCE
+              value: {{ required "oidc.audience is required" .Values.oidc.audience | quote }}
+            - name: STRIPE_SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.stripe.existingSecret }}
+                  key: secret-key
+            - name: STRIPE_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.stripe.existingSecret }}
+                  key: webhook-secret
+            - name: SPOS_SIGNING_PRIVATE_KEY_B64
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.signing.existingSecret }}
+                  key: ed25519-private-key-b64
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+        - name: api-gateway
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["bash", "api_gateway.sh"]
+          ports:
+            - containerPort: {{ .Values.service.gatewayPort }}
+          env:
+            - name: GATEWAY_HOST
+              value: "0.0.0.0"
+            - name: GATEWAY_UPSTREAM_HOST
+              value: "127.0.0.1"
+            - name: GATEWAY_UPSTREAM_PORT
+              value: {{ .Values.service.governancePort | quote }}
+            - name: OIDC_ISSUER_URL
+              value: {{ required "oidc.issuerUrl is required" .Values.oidc.issuerUrl | quote }}
+            - name: JWT_AUDIENCE
+              value: {{ required "oidc.audience is required" .Values.oidc.audience | quote }}
+          resources: {{- toYaml .Values.resources | nindent 12 }}

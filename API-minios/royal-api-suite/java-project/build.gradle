@@ -1,0 +1,74 @@
+/* Copyright © Devin B. Royal. All Rights Reserved. | Status: Active Engineering */
+
+plugins {
+    id 'org.springframework.boot' version '3.2.4'
+    id 'io.spring.dependency-management' version '1.1.4'
+    id 'java'
+    id 'jacoco'
+}
+
+group = 'com.royal'
+version = '1.0.0-STABLE'
+java { sourceCompatibility = '21' }
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Core Spring
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    
+    // Database
+    implementation 'org.postgresql:postgresql:42.6.0'
+    runtimeOnly 'org.postgresql:postgresql'
+    
+    // Redis
+    implementation 'io.lettuce:lettuce-core:6.2.4.RELEASE'
+    
+    // Stripe (metered billing ready)
+    implementation 'com.stripe:stripe-java:24.16.0'
+    
+    // Crypto + Security
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.77'
+    
+    // Logging
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+    
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:testcontainers:1.18.3'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacoco {
+    toolVersion = '0.8.11'
+}
+
+jacocoTestReport {
+    dependsOn test
+}
+
+springBoot {
+    buildInfo()
+}
+
+// Fix for Gradle 9.x compatibility with Spring Boot file mode handling
+bootJar {
+    archiveFileName = "royal-api-suite-1.0.0-STABLE.jar"
+}
+
+// Ensure we can download the daemon if needed
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(bootJar)) {
+        println "[GRADLE] Building Spring Boot JAR with Gradle ${gradle.gradleVersion}"
+    }
+}

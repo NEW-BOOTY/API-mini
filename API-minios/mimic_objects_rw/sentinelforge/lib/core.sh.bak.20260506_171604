@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# /*
+# * Copyright © Devin B. Royal. All Rights Reserved. | Status: Active Engineering
+# */
+
+set -euo pipefail
+IFS=$'\n\t'
+
+SF_ROOT="${SF_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+export SF_ROOT
+
+timestamp() { date +"%Y-%m-%dT%H:%M:%S%z"; }
+
+log_info() { printf '[%s] [INFO] %s\n' "$(timestamp)" "$*"; }
+log_warn() { printf '[%s] [WARN] %s\n' "$(timestamp)" "$*" >&2; }
+log_err()  { printf '[%s] [ERROR] %s\n' "$(timestamp)" "$*" >&2; }
+
+# Compatibility shim: prevents macOS /usr/bin/log from being called by old modules.
+log() {
+  local msg="${*:-}"
+  if [[ -z "$msg" ]]; then
+    log_warn "Empty log message"
+    return 0
+  fi
+  log_info "$msg"
+}
+
+sf_load_env() {
+  local env_file="${1:-$SF_ROOT/.env}"
+  if [[ -f "$env_file" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$env_file"
+    set +a
+  fi
+}
+
+sf_require_url() {
+  local value="${1:-}"
+  if [[ -z "$value" || "$value" == *"api.example.com"* || "$value" == *"example.com"* ]]; then
+    log_err "TARGET_URL is missing or still points to example.com. Set a real authorized target in .env."
+    return 1
+  fi
+  case "$value" in
+    http://*|https://*) return 0 ;;
+    *) log_err "TARGET_URL must begin with http:// or https://"; return 1 ;;
+  esac
+}
+
+sf_has() { command -v "$1" >/dev/null 2>&1; }
+
+sf_json_escape() {
+  python3 - "$1" <<'PY'
+import json, sys
+print(json.dumps(sys.argv[1]))
+PY
+}
+
+sf_finding() {
+  local module="$1" severity="$2" title="$3" detail="${4:-}"
+  mkdir -p "$SF_ROOT/raw_data/findings"
+  local out="$SF_ROOT/raw_data/findings/${module}.jsonl"
+  printf '{"time":%s,"module":%s,"severity":%s,"title":%s,"detail":%s}\n' \
+    "$(sf_json_escape "$(timestamp)")" \
+    "$(sf_json_escape "$module")" \
+    "$(sf_json_escape "$severity")" \
+    "$(sf_json_escape "$title")" \
+    "$(sf_json_escape "$detail")" >> "$out"
+}
+
+# /*
+# * Copyright © Devin B. Royal. All Rights Reserved. | Status: Active Engineering
+# */

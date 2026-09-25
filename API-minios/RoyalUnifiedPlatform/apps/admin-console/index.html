@@ -1,0 +1,89 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RoyalUnifiedPlatform — Admin Console" />
+    <title>Royal Admin Console</title>
+    <link rel="stylesheet" href="../web-dashboard/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">Royal Admin Console</span>
+      <nav class="topnav" id="topnav" aria-label="Admin navigation">
+        <button id="nav-users" class="nav-btn active" aria-current="page">Users</button>
+        <button id="nav-usage" class="nav-btn">Usage</button>
+        <button id="nav-audit" class="nav-btn">Audit Log</button>
+        <button id="nav-exports" class="nav-btn">Exports</button>
+        <button id="nav-logout" class="nav-btn danger">Sign out</button>
+      </nav>
+    </header>
+
+    <main class="shell" id="admin-console">
+
+      <!-- Login panel -->
+      <section class="panel" id="panel-login" aria-label="Admin sign in">
+        <h1>Admin Sign In</h1>
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="admin@example.com" autocomplete="email" required />
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" required />
+          <button type="submit" class="btn-primary">Sign in</button>
+        </form>
+        <div id="login-error" class="error-msg" role="alert" aria-live="polite"></div>
+      </section>
+
+      <!-- Users panel -->
+      <section class="panel hidden" id="panel-users" aria-label="User management">
+        <h2>Users</h2>
+        <button id="refresh-users" class="btn-secondary">Refresh</button>
+        <table class="data-table" id="users-table" aria-label="Platform users">
+          <thead><tr><th>Email</th><th>Role</th><th>Tenant</th><th>Status</th><th>Created</th></tr></thead>
+          <tbody id="users-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Usage summary panel -->
+      <section class="panel hidden" id="panel-usage" aria-label="Usage summary">
+        <h2>Platform Usage Summary</h2>
+        <button id="refresh-usage" class="btn-secondary">Refresh</button>
+        <div id="usage-summary" class="stats-grid" style="margin-top:1rem;"></div>
+        <h3 style="margin-top:1.5rem;margin-bottom:0.75rem;font-size:1rem;">By Tier</h3>
+        <table class="data-table" id="tier-table" aria-label="Usage by tier">
+          <thead><tr><th>Tier</th><th>Users</th><th>Units</th></tr></thead>
+          <tbody id="tier-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Audit log panel -->
+      <section class="panel hidden" id="panel-audit" aria-label="Audit log">
+        <h2>Audit Log</h2>
+        <button id="refresh-audit" class="btn-secondary">Refresh</button>
+        <table class="data-table" id="audit-table" aria-label="Audit events">
+          <thead><tr><th>Action</th><th>Target</th><th>Actor</th><th>Request ID</th><th>Timestamp</th></tr></thead>
+          <tbody id="audit-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Compliance exports panel -->
+      <section class="panel hidden" id="panel-exports" aria-label="Compliance exports">
+        <h2>Compliance Exports</h2>
+        <button id="refresh-exports" class="btn-secondary">Refresh</button>
+        <table class="data-table" id="exports-table" aria-label="Compliance exports">
+          <thead><tr><th>ID</th><th>Tenant</th><th>Type</th><th>Signature</th><th>Created</th></tr></thead>
+          <tbody id="exports-body"></tbody>
+        </table>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>Copyright &copy; 2026 Devin B. Royal. All Rights Reserved. — Admin Console</span>
+    </footer>
+
+    <script src="./admin.js"></script>
+  </body>
+</html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

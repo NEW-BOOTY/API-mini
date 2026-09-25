@@ -1,0 +1,29 @@
+[2026-03-31 20:46:31] === SYSTEM CHECKS ===
+[2026-03-31 20:46:32] macOS detected | User: cr | Base: /Volumes/IAmCdRom/IAmAVirtualMachine/IAmASDCard/royal-api-suite
+[2026-03-31 20:46:32] OK
+[2026-03-31 20:46:32] === INSTALLING DEPENDENCIES (Homebrew - no root ever) ===
+[2026-03-31 20:47:05] podman already present
+[2026-03-31 20:47:18] nginx already present
+[2026-03-31 20:47:29] openjdk@21 already present
+[2026-03-31 20:47:58] gradle already present
+[2026-03-31 20:48:13] python@3.12 already present
+[2026-03-31 20:48:14] JAVA_HOME=/usr/local/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+[2026-03-31 20:48:14] Dependencies ready
+[2026-03-31 20:48:15] === PODMAN WORKAROUND (no new VM creation if exists) ===
+[2026-03-31 20:48:15] podman-machine-default exists → attempting start only if stopped
+[2026-03-31 20:48:16] Podman ready (network + containers will use royal-net)
+[2026-03-31 20:48:16] === CREATING PROJECT STRUCTURE ===
+[2026-03-31 20:48:16] Directories ready
+[2026-03-31 20:48:17] === GENERATING JAVA CODE (Gradle + Spring Boot + all engines) ===
+[2026-03-31 20:48:18] Java source files generated
+[2026-03-31 20:48:18] === GENERATING PYTHON GATEWAY WRAPPER (FastAPI - fulfills Python set) ===
+[2026-03-31 20:48:19] Python gateway ready (separate container)
+[2026-03-31 20:48:19] === GENERATING OPENAPI 3.1 SPEC ===
+[2026-03-31 20:48:19] OpenAPI spec: /Volumes/IAmCdRom/IAmAVirtualMachine/IAmASDCard/royal-api-suite/openapi.yaml
+[2026-03-31 20:48:19] === GENERATING NGINX CONFIG (single shared gateway) ===
+[2026-03-31 20:48:19] === GENERATING CI/CD + MONITORING SCRIPTS ===
+[2026-03-31 20:48:20] === SETTING UP SHARED DATABASES (Podman) ===
+[2026-03-31 20:48:23] Redis + Postgres ready
+[2026-03-31 20:48:24] === BUILDING & STARTING SERVICES ===
+[2026-03-31 20:48:24] ERROR: Command failed at line 722: Gradle build failed
+[2026-03-31 20:48:24] Aborting safely. Check /Volumes/IAmCdRom/IAmAVirtualMachine/IAmASDCard/royal-api-suite/royal_api_setup.log for details.

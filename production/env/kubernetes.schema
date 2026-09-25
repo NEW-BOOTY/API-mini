@@ -1,0 +1,47 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+schema: spos-env-kubernetes-v1
+extends: production/env/common.schema
+target: kubernetes
+required:
+  KUBE_CONTEXT:
+    type: string
+  KUBE_NAMESPACE:
+    type: string
+    default: spos
+  HELM_RELEASE:
+    type: string
+    default: spos
+  SPOS_IMAGE_REPOSITORY:
+    type: string
+  SPOS_IMAGE_TAG:
+    type: string
+  INGRESS_CLASS:
+    type: string
+    default: traefik
+  TLS_SECRET_NAME:
+    type: string
+    default: spos-tls
+  POSTGRES_SECRET_NAME:
+    type: string
+    default: spos-postgres
+  REDIS_SECRET_NAME:
+    type: string
+    default: spos-redis
+  STRIPE_SECRET_NAME:
+    type: string
+    default: spos-stripe
+  SIGNING_SECRET_NAME:
+    type: string
+    default: spos-signing
+  OBJECT_STORAGE_SECRET_NAME:
+    type: string
+    default: spos-object-storage
+  SERVICE_MESH:
+    type: enum
+    values: [istio, linkerd, existing, disabled]
+    default: istio
+mechanics:
+  deployment: helm
+  mesh: strict-mtls
+  scaling: horizontal-replicas
+  secrets: kubernetes-secrets-or-external-secrets

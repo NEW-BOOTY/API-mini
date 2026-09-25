@@ -1,0 +1,36 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+schema: spos-env-saas-v1
+extends: production/env/common.schema
+target: saas
+provider: aws
+required:
+  AWS_REGION:
+    type: string
+    default: us-east-1
+  AWS_ACCOUNT_ID:
+    type: string
+  ECR_REPOSITORY:
+    type: string
+    default: spos-platform
+  ECS_CLUSTER_NAME:
+    type: string
+    default: spos-production
+  RDS_INSTANCE_CLASS:
+    type: string
+    default: db.t4g.medium
+  ELASTICACHE_NODE_TYPE:
+    type: string
+    default: cache.t4g.small
+  S3_BUCKET_NAME:
+    type: string
+  SECRETS_PREFIX:
+    type: string
+    default: /spos/production
+mechanics:
+  compute: ecs-fargate
+  database: rds-postgresql
+  redis: elasticache-redis
+  object_storage: s3
+  secrets: aws-secrets-manager
+  tls: acm-managed-certificate
+  ci_cd: github-actions-tagged-release

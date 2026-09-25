@@ -1,0 +1,23 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+channels:
+  dev:
+    promotion_gate: unit_tests
+    rollback: previous_dev_artifact
+  staging:
+    promotion_gate: integration_tests_and_security_scan
+    rollback: previous_staging_artifact
+  demo:
+    promotion_gate: productize_and_verify
+    rollback: previous_demo_package
+  production:
+    promotion_gate: signed_sbom_attestation_compliance_zero_trust_legal
+    rollback: previous_signed_release
+required_evidence:
+  - changelog
+  - migration_notes
+  - sbom
+  - attestation
+  - detached_signature
+  - checksum
+  - compliance_report
+  - rollback_plan

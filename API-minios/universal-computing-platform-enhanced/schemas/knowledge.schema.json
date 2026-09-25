@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KnowledgeGenomeDocument",
+  "type": "object",
+  "required": ["units"],
+  "properties": {
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subject", "claim", "assertion"],
+        "properties": {
+          "id": {"type": "string"},
+          "subject": {"type": "string"},
+          "claim": {"type": "string"},
+          "assertion": {"type": ["boolean", "number"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {"source_type": {"enum": ["peer_reviewed", "official_report", "news", "anecdote", "unknown"]}}
+            }
+          },
+          "parents": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

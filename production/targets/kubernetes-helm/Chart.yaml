@@ -1,0 +1,7 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+apiVersion: v2
+name: spos
+description: Secure Software Production Operating System for API generation, governance, billing, compliance, and productization.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

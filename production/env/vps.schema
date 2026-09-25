@@ -1,0 +1,34 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+schema: spos-env-vps-v1
+extends: production/env/common.schema
+target: vps
+required:
+  SPOS_IMAGE_REPOSITORY:
+    type: string
+  SPOS_IMAGE_TAG:
+    type: string
+  ACME_EMAIL:
+    type: email
+  POSTGRES_DB:
+    type: string
+    default: spos
+  POSTGRES_USER:
+    type: string
+    default: spos
+  POSTGRES_PASSWORD:
+    type: secret
+  REDIS_PASSWORD:
+    type: secret
+  MINIO_ROOT_USER:
+    type: secret
+  MINIO_ROOT_PASSWORD:
+    type: secret
+  VPS_BACKUP_PATH:
+    type: path
+    default: /var/backups/spos
+mechanics:
+  reverse_proxy: traefik
+  database: local-postgres-container
+  redis: local-redis-container
+  object_storage: minio-container
+  tls: letsencrypt-http-challenge

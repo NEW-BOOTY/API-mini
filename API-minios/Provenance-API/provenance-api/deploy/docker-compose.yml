@@ -1,0 +1,51 @@
+# Provenance API Docker Compose — Production-hardened
+# Copyright (c) 2025 Devin B. Royal. All Rights Reserved.
+#
+# NEVER commit .env to version control.
+# Generate secrets with: openssl rand -base64 48
+# Required .env variables:
+#   POSTGRES_PASSWORD=<strong-random-password>
+#   JWT_SECRET=<strong-random-secret-48-chars>
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      PORT: 8080
+      DB_URL: postgres://provenance:${POSTGRES_PASSWORD}@db:5432/provenance
+      JWT_SECRET: ${JWT_SECRET}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:8080/',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: provenance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: provenance
+    # DO NOT expose port 5432 to the host in production
+    expose:
+      - "5432"
+    volumes:
+      - ../migrations:/docker-entrypoint-initdb.d
+      - provenance_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U provenance -d provenance"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  provenance_db_data:

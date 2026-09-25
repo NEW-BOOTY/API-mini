@@ -1,0 +1,85 @@
+/*
+ * Copyright © 2026 Devin B. Royal.
+ * All Rights Reserved.
+ */
+package com.devinroyal.phc.export;
+
+import com.devinroyal.phc.core.PrimeHarmonicAnalyzer;
+import com.devinroyal.phc.riemann.RiemannZeta;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Locale;
+
+public final class DataExporters {
+    private DataExporters() {}
+
+    public static void exportHarmonics(final Path output, final int limit, final double start, final double end, final double step, final String format) throws IOException {
+        validateRange(start, end, step);
+        Files.createDirectories(output.toAbsolutePath().getParent() == null ? Path.of(".") : output.toAbsolutePath().getParent());
+        final PrimeHarmonicAnalyzer analyzer = new PrimeHarmonicAnalyzer();
+        if ("csv".equalsIgnoreCase(format)) {
+            try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(output, StandardCharsets.UTF_8))) {
+                writer.println("t,signal,energy,prime_count,dominant_prime");
+                for (double t = start; t <= end + 1e-12; t += step) {
+                    final PrimeHarmonicAnalyzer.HarmonicReport r = analyzer.analyze(limit, t);
+                    writer.printf(Locale.ROOT, "%.12f,%.12f,%.12f,%d,%d%n", t, r.signal, r.energy, r.primeCount, r.dominantPrime);
+                }
+            }
+            return;
+        }
+        if ("json".equalsIgnoreCase(format)) {
+            try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(output, StandardCharsets.UTF_8))) {
+                writer.printf(Locale.ROOT, "{\"type\":\"harmonics\",\"limit\":%d,\"start\":%.12f,\"end\":%.12f,\"step\":%.12f,\"rows\":[%n", limit, start, end, step);
+                boolean first = true;
+                for (double t = start; t <= end + 1e-12; t += step) {
+                    final PrimeHarmonicAnalyzer.HarmonicReport r = analyzer.analyze(limit, t);
+                    if (!first) writer.println(',');
+                    writer.printf(Locale.ROOT, "{\"t\":%.12f,\"signal\":%.12f,\"energy\":%.12f,\"primeCount\":%d,\"dominantPrime\":%d}", t, r.signal, r.energy, r.primeCount, r.dominantPrime);
+                    first = false;
+                }
+                writer.println("\n]}");
+            }
+            return;
+        }
+        throw new IllegalArgumentException("Unsupported export format: " + format + ". Use csv or json.");
+    }
+
+    public static void exportZeros(final Path output, final List<RiemannZeta.ZeroCandidate> candidates, final String format) throws IOException {
+        Files.createDirectories(output.toAbsolutePath().getParent() == null ? Path.of(".") : output.toAbsolutePath().getParent());
+        if ("csv".equalsIgnoreCase(format)) {
+            try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(output, StandardCharsets.UTF_8))) {
+                writer.println("t,magnitude,real,imaginary");
+                for (RiemannZeta.ZeroCandidate z : candidates) {
+                    writer.printf(Locale.ROOT, "%.12f,%.12e,%.12e,%.12e%n", z.t, z.magnitude, z.value.real(), z.value.imaginary());
+                }
+            }
+            return;
+        }
+        if ("json".equalsIgnoreCase(format)) {
+            try (PrintWriter writer = new PrintWriter(Files.newBufferedWriter(output, StandardCharsets.UTF_8))) {
+                writer.println("[");
+                for (int i = 0; i < candidates.size(); i++) {
+                    writer.print("  " + candidates.get(i).toJson());
+                    writer.println(i + 1 == candidates.size() ? "" : ",");
+                }
+                writer.println("]");
+            }
+            return;
+        }
+        throw new IllegalArgumentException("Unsupported export format: " + format + ". Use csv or json.");
+    }
+
+    private static void validateRange(final double start, final double end, final double step) {
+        if (!Double.isFinite(start) || !Double.isFinite(end) || !Double.isFinite(step)) throw new IllegalArgumentException("Range values must be finite.");
+        if (end < start || step <= 0.0) throw new IllegalArgumentException("Invalid range. Expected end >= start and step > 0.");
+        if (((end - start) / step) > 1_000_000) throw new IllegalArgumentException("Export refused: too many rows. Increase step or reduce range.");
+    }
+}
+/*
+ * Copyright © 2026 Devin B. Royal.
+ * All Rights Reserved.
+ */

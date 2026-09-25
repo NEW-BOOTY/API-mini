@@ -1,0 +1,16 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: NIST-800-53
+version: 1.0.0
+controls:
+  AC: access control through OIDC, tenant roles, and gateway policy
+  AU: audit chain and exportable audit reports
+  CM: CI/CD release controls and rollback plans
+  IA: identity and authentication through OIDC and service identities
+  RA: vulnerability scanning and risk reports
+  SC: TLS, mTLS, and signed artifact integrity
+  SI: monitoring, scanning, and alerting
+evidence:
+  - gateway_policy
+  - audit_chain
+  - deployment_manifest
+  - security_scan

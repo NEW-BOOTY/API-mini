@@ -1,0 +1,40 @@
+
+{
+  "name": "hospital-baseline",
+  "entities": [
+    {"id": "ward-a", "type": "room", "attributes": {"capacity": 20, "occupancy": 14}},
+    {"id": "ward-b", "type": "room", "attributes": {"capacity": 15, "occupancy": 15}},
+    {"id": "er-1", "type": "room", "attributes": {"capacity": 10, "occupancy": 6}},
+    {"id": "patient-pool", "type": "patients", "attributes": {"count": 35, "critical": 3}},
+    {"id": "oxygen-supply", "type": "resource", "attributes": {"units": 500}},
+    {"id": "staff-pool", "type": "staff", "attributes": {"available": 40, "fatigue": 10}}
+  ],
+  "systems": [
+    {
+      "id": "admissions",
+      "type": "flow",
+      "rules": [
+        {"kind": "increment", "target_type": "patients", "attribute": "count", "delta": 1, "min": 0, "max": 200}
+      ]
+    },
+    {
+      "id": "oxygen-consumption",
+      "type": "resource",
+      "rules": [
+        {"kind": "consume", "target_type": "resource", "attribute": "units", "amount": 5}
+      ]
+    },
+    {
+      "id": "staff-fatigue",
+      "type": "workforce",
+      "rules": [
+        {"kind": "increment", "target_type": "staff", "attribute": "fatigue", "delta": 1, "min": 0, "max": 100},
+        {"kind": "threshold_flag", "target_type": "staff", "attribute": "fatigue", "threshold": 80, "flag": "overworked"}
+      ]
+    }
+  ],
+  "constraints": [
+    {"id": "room-occupancy-bounds", "kind": "min_max", "target_type": "room", "attribute": "occupancy", "min": 0, "max": 20, "expression": "0 <= occupancy <= capacity_upper_bound"},
+    {"id": "oxygen-floor", "kind": "min_max", "target_type": "resource", "attribute": "units", "min": 0, "max": 100000, "expression": "units >= 0"}
+  ]
+}

@@ -1,0 +1,14 @@
+# © 2025 Devin B. Royal — All Rights Reserved.
+signature: "M3hl@n! // GOT UM."
+mode: "single"
+storage:
+  path: "./data"
+security:
+  tls_enabled: false
+  kms: "local"
+observability:
+  metrics: true
+  tracing: true
+cluster:
+  node_id: "dev-1"
+  peers: []

@@ -1,0 +1,78 @@
+Checking environment...
+All pre-flight checks passed.
+>>> Running /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/01_build_backend.sh ...
+=== 01: Building Backend Core API ===
+Project root: /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas
+Building backend...
+[ERROR] COMPILATION ERROR : 
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/controller/HealController.java:[35,9] cannot find symbol
+  symbol:   variable log
+  location: class com.royalheal.backend.controller.HealController
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/controller/HealController.java:[49,9] cannot find symbol
+  symbol:   variable log
+  location: class com.royalheal.backend.controller.HealController
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project backend: Compilation failure: Compilation failure: 
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/controller/HealController.java:[35,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.royalheal.backend.controller.HealController
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/controller/HealController.java:[49,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.royalheal.backend.controller.HealController
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] Script 01 failed at line 329
+!!! /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/01_build_backend.sh FAILED. Aborting pipeline.
+Checking environment...
+All pre-flight checks passed.
+>>> Running /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/01_build_backend.sh ...
+=== 01: Building Backend Core API ===
+Project root: /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas
+Building backend...
+Backend build succeeded.
+=== Script 01 completed ===
+<<< /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/01_build_backend.sh completed successfully.
+>>> Running /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/02_build_agent.sh ...
+=== 02: Building Agent CLI ===
+Building agent...
+Agent JAR built: target/agent-0.1.0.jar
+=== Script 02 completed ===
+<<< /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/02_build_agent.sh completed successfully.
+>>> Running /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/03_setup_auth.sh ...
+=== 03: Setting up Auth & API Key System ===
+Rebuilding backend with auth...
+[ERROR] COMPILATION ERROR : 
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/auth/ApiKeyStore.java:[23,27] constructor ApiKey in class com.royalheal.backend.model.ApiKey cannot be applied to given types;
+  required: no arguments
+  found:    java.lang.String,java.lang.String,java.lang.String,boolean
+  reason: actual and formal argument lists differ in length
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/auth/ApiKeyStore.java:[29,31] cannot find symbol
+  symbol:   method isActive()
+  location: variable key of type com.royalheal.backend.model.ApiKey
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/auth/seed/KeySeeder.java:[23,9] cannot find symbol
+  symbol:   variable log
+  location: class com.royalheal.backend.auth.seed.KeySeeder
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project backend: Compilation failure: Compilation failure: 
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/auth/ApiKeyStore.java:[23,27] constructor ApiKey in class com.royalheal.backend.model.ApiKey cannot be applied to given types;
+[ERROR]   required: no arguments
+[ERROR]   found:    java.lang.String,java.lang.String,java.lang.String,boolean
+[ERROR]   reason: actual and formal argument lists differ in length
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/auth/ApiKeyStore.java:[29,31] cannot find symbol
+[ERROR]   symbol:   method isActive()
+[ERROR]   location: variable key of type com.royalheal.backend.model.ApiKey
+[ERROR] /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/backend/src/main/java/com/royalheal/backend/auth/seed/KeySeeder.java:[23,9] cannot find symbol
+[ERROR]   symbol:   variable log
+[ERROR]   location: class com.royalheal.backend.auth.seed.KeySeeder
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] Script 03 failed at line 229
+!!! /Volumes/IAmCdRom/ROYAL_TREATMENT/royal_heal_saas/scripts/03_setup_auth.sh FAILED. Aborting pipeline.

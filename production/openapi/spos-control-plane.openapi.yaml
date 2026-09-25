@@ -1,0 +1,68 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+openapi: 3.1.0
+info:
+  title: SPOS Control Plane API
+  version: 1.0.0
+  description: Tenant-aware SaaS control plane for API Factory governance, billing, verification, marketplace, queues, and compliance.
+servers:
+  - url: https://{domain}
+    variables:
+      domain:
+        default: spos.local
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      operationId: health
+      responses:
+        "200":
+          description: Gateway or governance health status.
+  /api/status:
+    get:
+      operationId: status
+      responses:
+        "200":
+          description: Platform status.
+  /api/modules:
+    get:
+      operationId: listModules
+      responses:
+        "200":
+          description: Module records.
+  /api/marketplace:
+    get:
+      operationId: listMarketplace
+      responses:
+        "200":
+          description: Marketplace entries.
+  /api/verification:
+    get:
+      operationId: listVerificationEvents
+      responses:
+        "200":
+          description: Verification events.
+  /api/actions/productize:
+    post:
+      operationId: productizeModule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [module]
+              additionalProperties: false
+              properties:
+                module:
+                  type: string
+                  minLength: 1
+      responses:
+        "200":
+          description: Productization result.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

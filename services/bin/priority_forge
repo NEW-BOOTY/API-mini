@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+set -euo pipefail
+DIR="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+command -v javac >/dev/null 2>&1 || { echo "javac is required for priority_forge" >&2; exit 127; }
+mkdir -p "$DIR/algorithms/priority_forge/build"
+javac -d "$DIR/algorithms/priority_forge/build" "$DIR/algorithms/priority_forge/src/PriorityForge.java"
+exec java -cp "$DIR/algorithms/priority_forge/build" PriorityForge "$@"
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

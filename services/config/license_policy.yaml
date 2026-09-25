@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+valid_license_keys:
+  - DEVIN-ROYAL-ENTERPRISE-2026
+  - JAVA1KIND-MARKETPLACE-DEMO-KEY
+policy:
+  require_license: true
+  environment_variable: LICENSE_KEY
+  header_name: X-License-Key
+  failure_status: 401
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

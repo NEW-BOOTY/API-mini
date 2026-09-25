@@ -1,0 +1,99 @@
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# API Factory module manifest.
+# =============================================================================
+
+version: 1
+modules:
+  - name: api-factory-core
+    path: .
+    owner: Devin B. Royal / API Factory Core
+    purpose: Root orchestration, API design, engineering, regeneration, health, and lifecycle control.
+    build: ["bash API_SUPERVISOR.SH run-once", "bash factory_attest.sh --module api-factory-core --path ."]
+    test: ["bash -n API_DESIGNER.SH api_engineer.sh API_SUPERVISOR.SH api_regenerator.sh factory_scan.sh polyglot_registry_check.sh factory_attest.sh factory_admin.sh apply_copyright_headers.sh"]
+    deploy: ["local", "containerized factory host"]
+    license: "Proprietary; Copyright © Devin B. Royal. All Rights Reserved."
+  - name: generated-apis
+    path: generated_apis
+    owner: Devin B. Royal / API Factory Tenants
+    purpose: Generated Java and Python APIs with security defaults, tests, Docker support, and attestations.
+    build: ["bash API_SUPERVISOR.SH run-once"]
+    test: ["python -m pytest -q in Python modules", "mvn -q test in Java modules"]
+    deploy: ["tenant container runtime", "customer environment"]
+    license: "Proprietary unless explicitly relicensed per module."
+  - name: polyglot-algorithm-suite
+    path: polyglot_algorithm_suite
+    owner: Devin B. Royal / Polyglot Suite
+    purpose: Recursive multi-language algorithm/API suites with central uniqueness governance.
+    build: ["bash polyglot_registry_check.sh --bootstrap"]
+    test: ["bash polyglot_registry_check.sh"]
+    deploy: ["library distribution", "API Factory generation substrate"]
+    license: "Proprietary; recursive products must register unique identities."
+  - name: enterprise-provenance-api
+    path: "Enterprise Provenance API™"
+    owner: Devin B. Royal / Enterprise Provenance
+    purpose: Provenance records, artifact trust metadata, API evidence, and audit-friendly lineage.
+    build: ["docker compose -f deploy/docker-compose.yml build"]
+    test: ["bash scripts/migrate.sh with DB_URL supplied", "project-specific tests when dependencies are present"]
+    deploy: ["Docker Compose", "enterprise provenance service"]
+    license: "Proprietary; secrets must be supplied by environment or secret manager."
+  - name: compliance-ai-api
+    path: "Compliance AI API"
+    owner: Devin B. Royal / Compliance
+    purpose: Compliance assistance and governed API posture checks.
+    build: ["project-specific build command"]
+    test: ["project-specific test command"]
+    deploy: ["tenant compliance service"]
+    license: "Proprietary."
+  - name: governance-ecosystem
+    path: Governance_ecosystem
+    owner: Devin B. Royal / Governance
+    purpose: Governance operations, policy workflows, and enterprise control surfaces.
+    build: ["project-specific build command"]
+    test: ["project-specific test command"]
+    deploy: ["governance runtime"]
+    license: "Proprietary."
+  - name: superior-polyglot-rsi
+    path: SuperiorPolyglotRSI
+    owner: Devin B. Royal / RSI
+    purpose: Polyglot RSI platform artifacts and demonstrations.
+    build: ["project-specific build command"]
+    test: ["project-specific test command"]
+    deploy: ["local or container runtime"]
+    license: "Proprietary."
+  - name: uprs-algorithm
+    path: UPRS_Algorithm
+    owner: Devin B. Royal / Algorithm Products
+    purpose: UPRS algorithm implementation and supporting product artifacts.
+    build: ["project-specific build command"]
+    test: ["project-specific test command"]
+    deploy: ["algorithm package/runtime"]
+    license: "Proprietary."
+  - name: my-sovereign-api
+    path: my-sovereign-api
+    owner: Devin B. Royal / Sovereign API
+    purpose: Sovereign API product surface; local secrets stay untracked.
+    build: ["project-specific build command"]
+    test: ["project-specific test command"]
+    deploy: ["tenant/customer runtime"]
+    license: "Proprietary."
+  - name: governance-api
+    path: services/governance_api
+    owner: Devin B. Royal / SPOS Control Plane
+    purpose: SQLite-backed tenant, billing, metering, compliance, dashboard, and automation API for the Software Production Operating System.
+    build: ["python3 -m py_compile services/governance_api/app/server.py"]
+    test: ["python3 -m py_compile services/governance_api/app/server.py"]
+    deploy: ["bash governance_api.sh", "supervised local control-plane service"]
+    license: "Proprietary; tenant-aware control plane."
+  - name: api-gateway
+    path: services/api_gateway
+    owner: Devin B. Royal / Zero Trust Gateway
+    purpose: Single-entry local API gateway enforcing authentication, WAF checks, JSON validation, rate limiting, generic error masking, and tamper-evident audit logging before proxying to the governance API.
+    build: ["python3 -m py_compile services/api_gateway/gateway.py"]
+    test: ["python3 -m py_compile services/api_gateway/gateway.py", "curl http://127.0.0.1:8787/health"]
+    deploy: ["bash api_gateway.sh", "supervised local zero-trust gateway service"]
+    license: "Proprietary; zero-trust enforcement surface."
+
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# =============================================================================

@@ -1,0 +1,9 @@
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Royal Platform Python CryptoService — Dependencies
+
+# Core cryptography (AES-GCM, ChaCha20-Poly1305, HKDF, Ed25519)
+cryptography==43.0.1
+
+# Testing
+pytest==8.2.0
+pytest-asyncio==0.23.6

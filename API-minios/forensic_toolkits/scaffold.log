@@ -1,0 +1,30 @@
+[2025-12-07 21:25:35] [0;32mINFO[0m: Starting scaffolding script...
+[2025-12-07 21:25:36] [0;32mINFO[0m: Checking prerequisites...
+[2025-12-07 21:25:36] [1;33mWARN[0m: Java version 26-ea detected; expected 17.x. Proceeding but may encounter issues.
+[2025-12-07 21:25:38] [0;32mINFO[0m: Prerequisites checked successfully.
+[2025-12-07 21:25:41] [0;32mINFO[0m: Directory structure created for /Volumes/Devin_Royal/ /some code/forensic_toolkits/forensic_toolkits/EchoTrace.
+[2025-12-07 21:25:41] [0;32mINFO[0m: pom.xml created for echotrace.
+[2025-12-07 21:25:41] [0;32mINFO[0m: Application.java created.
+[2025-12-07 21:25:42] [0;32mINFO[0m: README.md created for EchoTrace.
+[2025-12-07 21:25:43] [0;32mINFO[0m: EchoTrace scaffolded successfully.
+[2025-12-07 21:25:45] [0;32mINFO[0m: Directory structure created for /Volumes/Devin_Royal/ /some code/forensic_toolkits/forensic_toolkits/QuantumShield.
+[2025-12-07 21:25:45] [0;32mINFO[0m: pom.xml created for quantumshield.
+[2025-12-07 21:25:46] [0;32mINFO[0m: Application.java created.
+[2025-12-07 21:25:47] [0;32mINFO[0m: README.md created for QuantumShield.
+[2025-12-07 21:25:47] [0;32mINFO[0m: QuantumShield scaffolded successfully.
+[2025-12-07 21:25:49] [0;32mINFO[0m: Directory structure created for /Volumes/Devin_Royal/ /some code/forensic_toolkits/forensic_toolkits/NebulaCloud.
+[2025-12-07 21:25:49] [0;32mINFO[0m: pom.xml created for nebulacloud.
+[2025-12-07 21:25:50] [0;32mINFO[0m: README.md created for NebulaCloud.
+[2025-12-07 21:25:50] [0;32mINFO[0m: NebulaCloud scaffolded successfully.
+[2025-12-07 21:25:51] [0;32mINFO[0m: Directory structure created for /Volumes/Devin_Royal/ /some code/forensic_toolkits/forensic_toolkits/BioLink.
+[2025-12-07 21:25:52] [0;32mINFO[0m: pom.xml created for biolink.
+[2025-12-07 21:25:52] [0;32mINFO[0m: Application.java created.
+[2025-12-07 21:25:53] [0;32mINFO[0m: README.md created for BioLink.
+[2025-12-07 21:25:53] [0;32mINFO[0m: BioLink scaffolded successfully.
+[2025-12-07 21:25:54] [0;32mINFO[0m: Directory structure created for /Volumes/Devin_Royal/ /some code/forensic_toolkits/forensic_toolkits/ResilientEcho.
+[2025-12-07 21:25:55] [0;32mINFO[0m: pom.xml created for resilientecho.
+[2025-12-07 21:25:55] [0;32mINFO[0m: Application.java created.
+[2025-12-07 21:25:56] [0;32mINFO[0m: README.md created for ResilientEcho.
+[2025-12-07 21:25:56] [0;32mINFO[0m: ResilientEcho scaffolded successfully.
+[2025-12-07 21:25:56] [0;32mINFO[0m: All forensic toolkits scaffolded successfully in /Volumes/Devin_Royal/ /some code/forensic_toolkits/forensic_toolkits.
+[2025-12-07 21:25:56] [0;32mINFO[0m: To build all, navigate to each directory and run mvn clean install.

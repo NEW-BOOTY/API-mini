@@ -1,0 +1,9 @@
+{
+  "title": "SPOS Reference API",
+  "version": "1.0.0",
+  "tenant_header": "X-Tenant-ID",
+  "request_id_header": "X-Request-ID",
+  "billing_hooks": ["structured-log:billing_event"],
+  "compliance_endpoint": "/compliance",
+  "copyright": "Copyright © Devin B. Royal. All Rights Reserved."
+}

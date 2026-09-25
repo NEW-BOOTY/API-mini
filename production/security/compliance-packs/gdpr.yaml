@@ -1,0 +1,15 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: GDPR
+version: 1.0.0
+controls:
+  lawful_basis: tenant contract and accepted terms
+  data_minimization: endpoint field minimization
+  access_rights: tenant export workflow
+  deletion: tenant erasure workflow
+  processor_records: subprocessors documented in legal package
+  breach_response: incident logging and notification evidence
+evidence:
+  - privacy_policy
+  - dpa
+  - tenant_export
+  - audit_chain

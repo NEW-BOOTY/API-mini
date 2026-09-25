@@ -1,0 +1,14 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+apiVersion: v1
+kind: Service
+metadata:
+  name: royal-unified-platform-api
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    app: royal-unified-platform-api
+  ports:
+    - name: http
+      port: {{ .Values.service.port }}
+      targetPort: 8000
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

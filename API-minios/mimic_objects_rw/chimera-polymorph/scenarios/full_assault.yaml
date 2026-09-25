@@ -1,0 +1,22 @@
+name: "Full polyglot compromise & recovery"
+phases:
+  - agent:
+      language: python
+      target: "http://internal.corp"
+      actions: ["fetch", "post"]
+  - agent:
+      language: javascript
+      target: "192.168.1.10:80"
+      actions: ["test"]
+  - agent:
+      language: java
+      target: "/opt/vuln-app.jar"
+      actions: ["list_classes"]
+  - break:
+      level: 3
+      modules: ["kernel_degrade", "wipe_logs", "corrupt_boot"]
+  - agent:
+      language: c
+      target: "/etc/passwd"
+      actions: ["corrupt"]
+  - rebuild: true

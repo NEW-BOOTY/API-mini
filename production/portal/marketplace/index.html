@@ -1,0 +1,37 @@
+<!--
+  Copyright © Devin B. Royal. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPOS Marketplace</title>
+  <style>
+    :root { --bg:#f8fafc; --panel:#fff; --line:#d9e0ea; --ink:#152238; --muted:#667085; --accent:#5b3f00; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, "Segoe UI", sans-serif; }
+    header { height:72px; display:flex; align-items:center; justify-content:space-between; padding:0 28px; background:#fff; border-bottom:1px solid var(--line); }
+    main { max-width:1320px; margin:auto; padding:24px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    article { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:18px; min-height:180px; display:flex; flex-direction:column; justify-content:space-between; }
+    h1 { font-size:22px; margin:0; } h2 { font-size:16px; margin:0 0 8px; }
+    .muted { color:var(--muted); font-size:13px; }
+    button { border:1px solid var(--accent); background:var(--accent); color:white; border-radius:6px; padding:9px 12px; font-weight:700; cursor:pointer; }
+    input { border:1px solid var(--line); border-radius:6px; padding:10px; min-width:260px; }
+    @media(max-width:900px){ .grid{grid-template-columns:1fr} header{height:auto;padding:16px;display:block} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SPOS Marketplace</h1>
+    <div><input id="q" placeholder="Search products"> <button onclick="refresh()">Search</button></div>
+  </header>
+  <main><div class="grid" id="items"></div></main>
+  <script>
+    const headers={'X-API-Key':localStorage.getItem('governance_api_key')||'dev-governance-key','X-Tenant-ID':'platform'};
+    async function refresh(){ const data=await fetch('/api/marketplace',{headers}).then(r=>r.json()); const q=document.getElementById('q').value.toLowerCase(); const rows=(data.items||[]).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q)); items.innerHTML=rows.map(row=>`<article><div><h2>${row.module}</h2><p class="muted">${row.summary}</p><p><strong>${row.price}</strong></p><p class="muted">Category: ${row.category}<br>License: ${row.license}<br>Status: ${row.status}</p></div><button onclick="alert('Use customer portal downloads and verification for ${row.module}')">View Package</button></article>`).join('')||'<p class="muted">No marketplace products.</p>'; }
+    refresh();
+  </script>
+</body>
+</html>

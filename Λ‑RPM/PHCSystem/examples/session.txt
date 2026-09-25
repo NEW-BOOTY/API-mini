@@ -1,0 +1,6 @@
+# Copyright © 2026, Devin B. Royal. All rights reserved.
+./run.sh eval 'sqrt(144) + pi_count(100)'
+./run.sh nthprime 100
+./run.sh harmonics 500 2.75
+./run.sh zeros 10 50 0.2 5000 8
+# Copyright © 2026, Devin B. Royal. All rights reserved.

@@ -1,0 +1,42 @@
+royalty: "1.0.0"
+
+# ── CONNECT YOUR EXISTING SPEC ──
+bridge:
+  base-spec:
+    type: "openapi"
+    source: "./openapi.yaml"
+
+# ── SECURITY (Pick your level) ──
+security:
+  # Level 1: Standard enhanced (start here)
+  mode: "hybrid"  # Works with existing clients
+  
+  # Add ZK-Auth gradually
+  zk-auth:
+    enabled: true
+    schemes:
+      - type: "zk-snark"
+        endpoints: ["/patients", "/prescriptions"]  # Sensitive only
+        
+  # Post-quantum only for internal services
+  pqc:
+    internal-only: true
+    key-encapsulation: "kyber-1024"
+
+# ── GOVERNANCE (Declare your rules) ──
+governance:
+  policies:
+    - id: "hipaa-compliance"
+      rules:
+        - field: "*.patient.*"
+          action: "encrypt-aes-256"
+        - field: "*.ssn"
+          action: "tokenize"
+        - field: "*.diagnosis"
+          consent: "explicit-required"
+          
+# ── INTELLIGENCE (Start simple) ──
+intelligence:
+  metamorphosis:
+    enabled: true
+    learning-mode: "observation-only"  # Watch first, optimize later

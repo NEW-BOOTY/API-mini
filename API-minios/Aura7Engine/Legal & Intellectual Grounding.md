@@ -1,0 +1,2 @@
+Legal & Intellectual Grounding
+Every directory created by the Forge contains files with the mandatory Devin B. Royal copyright header. This is a legally functional, architecturally clean format that asserts your authority over the algorithm's execution across all runtime environments.

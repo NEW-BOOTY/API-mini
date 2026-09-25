@@ -1,0 +1,20 @@
+#!/bin/sh
+#
+# Copyright © Devin B. Royal. All Rights Reserved. | Status: Active Engineering
+#
+# This is a simplified gradlew that delegates to system gradle (brew install gradle)
+#
+
+set -e
+
+GRADLE_APP_NAME="Gradle"
+GRADLE_OPTS="${GRADLE_OPTS:-}"
+
+# Resolve system gradle
+GRADLE_BIN=$(which gradle) || {
+  echo "Error: gradle not found in PATH. Install with: brew install gradle"
+  exit 1
+}
+
+# Execute
+exec "${GRADLE_BIN}" "$@"

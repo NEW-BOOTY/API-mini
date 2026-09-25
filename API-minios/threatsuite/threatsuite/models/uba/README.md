@@ -1,0 +1,2 @@
+- Sequence anomaly detector (RNN/Transformer) placeholders
+- Role-aware thresholds and baselines

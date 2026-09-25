@@ -1,0 +1,142 @@
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Production VPS compose stack for SPOS.
+# =============================================================================
+
+name: spos-production
+
+services:
+  reverse-proxy:
+    image: traefik:v3.2
+    restart: unless-stopped
+    command:
+      - --providers.docker=true
+      - --providers.docker.exposedbydefault=false
+      - --entrypoints.web.address=:80
+      - --entrypoints.websecure.address=:443
+      - --certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL:?required}
+      - --certificatesresolvers.letsencrypt.acme.storage=/letsencrypt/acme.json
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge=true
+      - --certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web
+      - --api.dashboard=false
+      - --accesslog=true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - traefik_letsencrypt:/letsencrypt
+    networks: [edge]
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-spos}
+      POSTGRES_USER: ${POSTGRES_USER:-spos}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-spos} -d ${POSTGRES_DB:-spos}"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD:?required}"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:?required}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    networks: [internal]
+
+  object-storage:
+    image: minio/minio:RELEASE.2026-04-10T22-11-12Z
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${OBJECT_STORAGE_ACCESS_KEY:?required}
+      MINIO_ROOT_PASSWORD: ${OBJECT_STORAGE_SECRET_KEY:?required}
+    volumes:
+      - object_data:/data
+    networks: [internal]
+
+  governance-api:
+    image: ${SPOS_IMAGE_REPOSITORY:?required}:${SPOS_IMAGE_TAG:?required}
+    restart: unless-stopped
+    command: ["bash", "governance_api.sh"]
+    environment:
+      GOVERNANCE_HOST: 0.0.0.0
+      GOVERNANCE_PORT: "8765"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-spos}:${POSTGRES_PASSWORD:?required}@postgres:5432/${POSTGRES_DB:-spos}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?required}@redis:6379/0
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?required}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?required}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:?required}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:?required}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:?required}
+      OBJECT_STORAGE_ENDPOINT: http://object-storage:9000
+      OBJECT_STORAGE_BUCKET: ${OBJECT_STORAGE_BUCKET:-spos-artifacts}
+      OBJECT_STORAGE_ACCESS_KEY: ${OBJECT_STORAGE_ACCESS_KEY:?required}
+      OBJECT_STORAGE_SECRET_KEY: ${OBJECT_STORAGE_SECRET_KEY:?required}
+      SPOS_SIGNING_PRIVATE_KEY_B64: ${SPOS_SIGNING_PRIVATE_KEY_B64:?required}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [internal]
+
+  api-gateway:
+    image: ${SPOS_IMAGE_REPOSITORY:?required}:${SPOS_IMAGE_TAG:?required}
+    restart: unless-stopped
+    command: ["bash", "api_gateway.sh"]
+    environment:
+      GATEWAY_HOST: 0.0.0.0
+      GATEWAY_PORT: "8787"
+      GATEWAY_UPSTREAM_HOST: governance-api
+      GATEWAY_UPSTREAM_PORT: "8765"
+      OIDC_ISSUER_URL: ${OIDC_ISSUER_URL:?required}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:?required}
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.spos.rule=Host(`${SPOS_DOMAIN:?required}`)
+      - traefik.http.routers.spos.entrypoints=websecure
+      - traefik.http.routers.spos.tls.certresolver=letsencrypt
+      - traefik.http.services.spos.loadbalancer.server.port=8787
+    depends_on:
+      - governance-api
+    networks: [edge, internal]
+
+  worker:
+    image: ${SPOS_IMAGE_REPOSITORY:?required}:${SPOS_IMAGE_TAG:?required}
+    restart: unless-stopped
+    command: ["bash", "-lc", "while true; do ./factory --json queue run-once; sleep 5; done"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-spos}:${POSTGRES_PASSWORD:?required}@postgres:5432/${POSTGRES_DB:-spos}
+      REDIS_URL: redis://:${REDIS_PASSWORD:?required}@redis:6379/0
+      SPOS_SIGNING_PRIVATE_KEY_B64: ${SPOS_SIGNING_PRIVATE_KEY_B64:?required}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    networks: [internal]
+
+volumes:
+  traefik_letsencrypt:
+  postgres_data:
+  redis_data:
+  object_data:
+
+networks:
+  edge:
+  internal:
+    internal: true
+
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# =============================================================================

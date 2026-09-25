@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+path,timestamp,size_bytes,tier,checksum
+/db/full-2026-05-02.tar.zst,2026-05-02T02:00:00Z,1200000000,hot,a1
+/db/full-2026-05-01.tar.zst,2026-05-01T02:00:00Z,1180000000,hot,a2
+/db/full-2026-04-30.tar.zst,2026-04-30T02:00:00Z,1170000000,hot,a3
+/db/full-2026-04-26.tar.zst,2026-04-26T02:00:00Z,1160000000,warm,a4
+/db/full-2026-04-19.tar.zst,2026-04-19T02:00:00Z,1150000000,warm,a5
+/db/full-2026-03-31.tar.zst,2026-03-31T02:00:00Z,1140000000,cold,a6
+/db/full-2026-02-28.tar.zst,2026-02-28T02:00:00Z,1130000000,cold,a7
+/db/full-2025-12-31.tar.zst,2025-12-31T02:00:00Z,1120000000,archive,a8
+# End of file. © 2026 Devin B. Royal. All rights reserved.

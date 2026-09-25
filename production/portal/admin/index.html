@@ -1,0 +1,49 @@
+<!--
+  Copyright © Devin B. Royal. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPOS Admin Console</title>
+  <style>
+    :root { --bg:#f5f7fa; --panel:#fff; --line:#d8dee8; --ink:#172033; --muted:#697386; --accent:#244c9c; --bad:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, "Segoe UI", sans-serif; }
+    header { height:64px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; background:#fff; border-bottom:1px solid var(--line); }
+    main { max-width:1500px; margin:auto; padding:22px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-width:0; }
+    .span2 { grid-column:span 2; } .span4 { grid-column:span 4; }
+    h1 { font-size:20px; margin:0; } h2 { font-size:14px; margin:0 0 12px; }
+    button { border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:6px; padding:8px 10px; font-weight:700; cursor:pointer; }
+    button.primary { background:var(--accent); color:#fff; }
+    input { border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-width:220px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; } th,td { border-bottom:1px solid var(--line); text-align:left; padding:8px; }
+    code { font-family:ui-monospace, Menlo, monospace; } .metric { font-size:30px; font-weight:800; }
+    @media(max-width:900px){ main{grid-template-columns:1fr}.span2,.span4{grid-column:span 1} }
+  </style>
+</head>
+<body>
+  <header><h1>SPOS Admin Console</h1><button class="primary" onclick="refresh()">Refresh</button></header>
+  <main>
+    <section><h2>Modules</h2><div class="metric" id="modules">0</div></section>
+    <section><h2>Security Findings</h2><div class="metric" id="security">0</div></section>
+    <section><h2>Queued Jobs</h2><div class="metric" id="jobs">0</div></section>
+    <section><h2>Products</h2><div class="metric" id="products">0</div></section>
+    <section class="span4"><h2>Operations</h2><input id="module" value="spos-reference-api-1778036056"> <button onclick="act('zero-trust')">Zero Trust</button> <button onclick="act('security-scan')">Scan</button> <button onclick="act('productize')">Productize</button> <button onclick="act('compliance')">Compliance</button></section>
+    <section class="span2"><h2>Policy</h2><div id="policy"></div></section>
+    <section class="span2"><h2>Workers</h2><div id="workers"></div></section>
+    <section class="span4"><h2>Audit Output</h2><pre id="output">Ready.</pre></section>
+  </main>
+  <script>
+    const headers={'Content-Type':'application/json','X-API-Key':localStorage.getItem('governance_api_key')||'dev-governance-key','X-Tenant-ID':'platform'};
+    async function getJSON(url){ const response=await fetch(url,{headers}); return response.json(); }
+    async function postJSON(url,payload={}){ const response=await fetch(url,{method:'POST',headers,body:JSON.stringify(payload)}); return response.json(); }
+    function table(rows,cols){ if(!rows||!rows.length)return 'No records.'; return '<table><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.slice(0,80).map(r=>'<tr>'+cols.map(c=>`<td><code>${String(r[c]??'').slice(0,180)}</code></td>`).join('')+'</tr>').join('')+'</tbody></table>'; }
+    async function refresh(){ const s=await getJSON('/api/status'); modules.textContent=s.modules||0; security.textContent=s.security_findings||0; jobs.textContent=s.jobs||0; products.textContent=s.product_packages||0; const p=await getJSON('/api/policy'); policy.innerHTML=table(p.violations,['module','rule','severity','message']); const j=await getJSON('/api/jobs'); workers.innerHTML=table(j.jobs,['id','job_type','module','status','updated_at']); }
+    async function act(name){ const result=await postJSON('/api/actions/'+name,{module:document.getElementById('module').value}); output.textContent=JSON.stringify(result,null,2); refresh(); }
+    refresh();
+  </script>
+</body>
+</html>

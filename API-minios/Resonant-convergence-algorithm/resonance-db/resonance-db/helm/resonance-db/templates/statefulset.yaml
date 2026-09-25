@@ -1,0 +1,27 @@
+# © 2025 Devin B. Royal — All Rights Reserved.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: resonance
+spec:
+  serviceName: resonance
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: resonance
+  template:
+    metadata:
+      labels:
+        app: resonance
+    spec:
+      containers:
+        - name: resonance
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/resonance
+      volumes:
+        - name: data
+          emptyDir: {}

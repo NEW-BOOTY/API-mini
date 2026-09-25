@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Provenance API</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2em; background: #f9f9f9; }
+    h1 { color: #2c3e50; }
+    code { background: #eee; padding: 2px 4px; border-radius: 4px; }
+    .endpoint { margin-bottom: 1em; }
+  </style>
+</head>
+<body>
+  <h1>✅ Provenance API</h1>
+  <p>Welcome to the Provenance API. Use the following endpoints:</p>
+
+  <div class="endpoint">
+    <strong>Register Artifact:</strong><br>
+    <code>POST /api/registerArtifact</code>
+  </div>
+
+  <div class="endpoint">
+    <strong>Verify Provenance:</strong><br>
+    <code>GET /api/verifyProvenance/:id</code>
+  </div>
+
+  <div class="endpoint">
+    <strong>Embed Brand:</strong><br>
+    <code>POST /api/embedBrand</code>
+  </div>
+
+  <div class="endpoint">
+    <strong>List Artifacts:</strong><br>
+    <code>GET /api/listArtifacts</code>
+  </div>
+
+  <h2>Quick Start</h2>
+  <pre>
+docker-compose -f deploy/docker-compose.yml up --build -d
+curl -X POST http://localhost:8080/api/registerArtifact \
+  -H "Content-Type: application/json" \
+  -d '{"artifactId":"123","metadata":{"author":"Devin"}}'
+curl http://localhost:8080/api/listArtifacts
+  </pre>
+
+  <footer>
+    <p>&copy; 2025 Devin B. Royal. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

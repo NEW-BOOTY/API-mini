@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Copyright © 2026, Devin B. Royal. All rights reserved.
+set -Eeuo pipefail
+APP_HOME="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec java -jar "$APP_HOME/dist/phcsystem.jar" "$@"
+# Copyright © 2026, Devin B. Royal. All rights reserved.

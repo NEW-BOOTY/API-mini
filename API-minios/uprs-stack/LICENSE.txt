@@ -1,0 +1,11 @@
+# ---
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Provenance: Compliance AI API Stack — UPRS Algorithm Implementation
+# License: Proprietary. No redistribution without explicit permission.
+# ---
+Proprietary License — Compliance AI API Stack (UPRS)
+Copyright © 2025 Devin B. Royal. All Rights Reserved.
+
+Permission is granted to the original author to use, modify, and distribute within private environments.
+No redistribution, sublicensing, or public disclosure is permitted without explicit, written consent from
+the copyright holder. All derivative works must preserve provenance headers and attestations.

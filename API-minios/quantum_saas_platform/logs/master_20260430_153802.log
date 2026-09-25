@@ -1,0 +1,48 @@
+2026-04-30 15:38:05 [INFO] Detected OS: Darwin (x86_64)
+✔︎ JSON API cask.jws.json
+✔︎ JSON API formula.jws.json
+Warning: python@3.11 3.11.15_1 is already installed and up-to-date.
+To reinstall 3.11.15_1, run:
+  brew reinstall python@3.11
+Warning: openjdk@17 17.0.19 is already installed and up-to-date.
+To reinstall 17.0.19, run:
+  brew reinstall openjdk@17
+Warning: maven 3.9.15 is already installed and up-to-date.
+To reinstall 3.9.15, run:
+  brew reinstall maven
+Warning: sqlite 3.53.0 is already installed and up-to-date.
+To reinstall 3.53.0, run:
+  brew reinstall sqlite
+Warning: jq 1.8.1 is already installed and up-to-date.
+To reinstall 1.8.1, run:
+  brew reinstall jq
+Warning: redis 8.6.2 is already installed and up-to-date.
+To reinstall 8.6.2, run:
+  brew reinstall redis
+2026-04-30 15:38:56 [SUCCESS] [0;32m✓ java found[0m
+2026-04-30 15:38:56 [SUCCESS] [0;32m✓ mvn found[0m
+2026-04-30 15:38:56 [SUCCESS] [0;32m✓ python3 found[0m
+2026-04-30 15:38:56 [SUCCESS] [0;32m✓ pip3 found[0m
+2026-04-30 15:38:57 [SUCCESS] [0;32m✓ git found[0m
+2026-04-30 15:38:57 [SUCCESS] [0;32m✓ curl found[0m
+2026-04-30 15:38:57 [SUCCESS] [0;32m✓ jq found[0m
+2026-04-30 15:38:57 [SUCCESS] [0;32m✓ redis-cli found[0m
+2026-04-30 15:38:57 [SUCCESS] [0;32m✓ sqlite3 found[0m
+2026-04-30 15:38:58 [SUCCESS] [0;32mPHASE 1 COMPLETE[0m
+2026-04-30 15:38:58 [SUCCESS] [0;32mDirectory structure ready[0m
+2026-04-30 15:39:01 [INFO] Admin credentials: admin / p4RWJE7LEfNZAEJN (store safely!)
+2026-04-30 15:39:01 [SUCCESS] [0;32mSecure configuration created[0m
+2026-04-30 15:39:02 [SUCCESS] [0;32mQuantum engine upgraded with full algorithms[0m
+2026-04-30 15:39:07 [SUCCESS] [0;32mPython Backend with database & task queue[0m
+2026-04-30 15:39:09 [SUCCESS] [0;32mJava Enterprise Backend with JWT auth[0m
+2026-04-30 15:39:09 [SUCCESS] [0;32mDashboard and worker prepared[0m
+2026-04-30 15:39:10 [SUCCESS] [0;32mService launchers ready[0m
+✓ Grover: 5
+✓ Shor(15): [1, 15]
+✓ QFT ready
+2026-04-30 15:39:13 [INFO] All systems started in background.
+2026-04-30 15:39:13 [SUCCESS] [0;32mMVP deployed. Admin password: p4RWJE7LEfNZAEJN[0m
+2026-04-30 15:39:13 [INFO] Stopping any running platform services...
+2026-04-30 15:39:19 [INFO] Starting Python API for integration test...
+2026-04-30 15:39:24 [INFO] API is ready (PID 28953)
+2026-04-30 15:39:25 [INFO] Running integration test (pure Python urllib)...

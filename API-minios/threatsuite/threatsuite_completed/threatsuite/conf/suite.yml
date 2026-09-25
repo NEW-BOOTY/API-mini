@@ -1,0 +1,23 @@
+suite:
+  name: "${SUITE_NAME}"
+  tier: "${TIER}"
+  streaming:
+    event_bus: "stub"
+    dead_letter: "data/dead_letter"
+  batch:
+    retrospectives: true
+  crypto:
+    post_quantum:
+      kem: "lattice-kem-stub"
+      signature: "hash-xmss-stub"
+      rotation_policy: "dual-key-migration"
+  policies:
+    risk_calibration: "isotonic"
+    actions:
+      - monitor
+      - step_up_auth
+      - quarantine
+      - takedown
+      - escalate
+  privacy:
+    consent_media_processing: false

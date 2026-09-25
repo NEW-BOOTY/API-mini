@@ -1,0 +1,4 @@
+#!/bin/bash
+echo "Wiping logs and backups..."
+rm -rf ./logs/*.log ./backup/*.tar.gz
+echo "Done."

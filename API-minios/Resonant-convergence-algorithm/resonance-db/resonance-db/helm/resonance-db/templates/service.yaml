@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: resonance
+spec:
+  selector:
+    app: resonance
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: 8080

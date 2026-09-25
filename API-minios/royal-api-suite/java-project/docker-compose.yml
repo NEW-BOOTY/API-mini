@@ -1,0 +1,17 @@
+java-api:
+  build: ./java-project
+  container_name: royal-java-api
+  restart: "no"          # prevents stack failure
+  depends_on:
+    - postgres
+    - redis
+  environment:
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: 5432
+    POSTGRES_USER: royal_user
+    POSTGRES_PASSWORD: royal_pass
+    REDIS_HOST: redis
+    REDIS_PORT: 6379
+    REDIS_PASSWORD: royal_redis_pass
+  networks:
+    - royal-net

@@ -1,0 +1,79 @@
+/*
+ * Copyright © 2025 Devin B. Royal.
+ * All Rights Reserved.
+ */
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:479c4aafbeff456097a8b8c45a146ac8",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2025-12-15T06:52:34Z",
+    "tools": [
+      {
+        "vendor": "RoyalOS",
+        "name": "m3hlan-build",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "name": "RoyalOS",
+      "version": "0.1.0",
+      "publisher": "Devin B. Royal",
+      "licenses": [
+        {
+          "license": {
+            "id": "LicenseRef-RoyalOS-Proprietary"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "file",
+      "name": "bzImage",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c669364b20996e79c4126d653f4bf01039417866d5369ee78ea6a41b982f1931"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "initramfs.img",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b7c9999f84f5823493b2c336539e0aa5ed2f456e853c27c827159701be6f1dfc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "BOOTX64.EFI",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5e774343d37fe84a9d33cbe2be0fe00374ea81bf60a0b487e6b9336c080d103b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "name": "grub.cfg",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0f51550fabd540c84adceb9058065d5d3b8448e3e3149e4da25b25c8133ac2b"
+        }
+      ]
+    }
+  ]
+}
+/*
+ * Copyright © 2025 Devin B. Royal.
+ * All Rights Reserved.
+ */

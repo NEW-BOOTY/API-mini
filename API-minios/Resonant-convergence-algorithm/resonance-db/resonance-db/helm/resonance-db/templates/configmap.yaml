@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: resonance-config
+data:
+  cluster.yaml: |
+    # © 2025 Devin B. Royal — All Rights Reserved.
+    signature: "M3hl@n! // GOT UM."
+    mode: "cluster"
+    storage:
+      path: "/var/lib/resonance"
+    security:
+      tls_enabled: true
+      kms: "vault"
+    observability:
+      metrics: true
+      tracing: true
+    cluster:
+      node_id: "auto"
+      peers: []

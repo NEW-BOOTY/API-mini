@@ -1,0 +1,14 @@
+{
+  "name": "api-factory-plan",
+  "nodes": [
+    {"id": "architect-node", "specializes_in": ["design"], "keywords": ["schema", "api", "contract"]},
+    {"id": "security-node", "specializes_in": ["security"], "keywords": ["auth", "encryption", "threat"]},
+    {"id": "ops-node", "specializes_in": ["deployment"], "keywords": ["deploy", "rollback", "monitor"]}
+  ],
+  "tasks": [
+    {"id": "design-api", "type": "design", "keywords": ["schema", "api"], "depends_on": []},
+    {"id": "secure-api", "type": "security", "keywords": ["auth", "threat"], "depends_on": ["design-api"]},
+    {"id": "deploy-api", "type": "deployment", "keywords": ["deploy", "monitor"], "depends_on": ["secure-api"]}
+  ],
+  "workload": {"parallelism": 8, "variance": 0.15}
+}

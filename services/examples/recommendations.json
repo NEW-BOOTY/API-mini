@@ -1,0 +1,12 @@
+{
+  "profile": {
+    "interests": ["security", "automation", "revenue"],
+    "viewed": ["doc-2"],
+    "weights": {"security": 1.4, "revenue": 1.2}
+  },
+  "items": [
+    {"id": "doc-1", "title": "API Abuse Detection Playbook", "tags": ["security", "automation"], "quality": 0.93, "freshness_days": 9, "popularity": 0.8},
+    {"id": "doc-2", "title": "Legacy Release Notes", "tags": ["maintenance"], "quality": 0.5, "freshness_days": 220, "popularity": 0.2},
+    {"id": "doc-3", "title": "Checkout Revenue Recovery", "tags": ["revenue", "analytics"], "quality": 0.86, "freshness_days": 17, "popularity": 0.7}
+  ]
+}

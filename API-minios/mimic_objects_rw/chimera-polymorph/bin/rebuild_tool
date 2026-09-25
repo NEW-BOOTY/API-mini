@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# ============================================================
+# Chimera Rebuild Tool – Recovery after Break Phase
+# Copyright (c) 2026 Devin (paidmecash)
+# Use only on systems you own!
+# ============================================================
+set -euo pipefail
+
+LOGDIR="${LOGDIR:-./logs}"
+BACKUP_DIR="${BACKUP_DIR:-./backup}"
+LOG_FILE="$LOGDIR/rebuild.log"
+
+log() { echo "[$(date '+%H:%M:%S')] $*" | tee -a "$LOG_FILE"; }
+
+# ---------- 1. Restore from latest backup ----------
+restore_backup() {
+    local latest
+    latest=$(ls -1t "$BACKUP_DIR"/backup_*.tar.gz 2>/dev/null | head -1)
+    if [[ -n "$latest" ]]; then
+        log "Restoring backup: $latest"
+        tar -xzf "$latest" -C / 2>>"$LOG_FILE" || log "WARNING: backup restore incomplete"
+    else
+        log "No backup archive found in $BACKUP_DIR"
+    fi
+}
+
+# ---------- 2. Reinstall critical packages ----------
+reinstall_packages() {
+    if command -v apt-get &>/dev/null; then
+        log "Reinstalling core packages (apt)..."
+        apt-get update -qq 2>>"$LOG_FILE" || true
+        apt-get install --reinstall -y coreutils bash systemd openssh-server sudo passwd grub-pc 2>>"$LOG_FILE" || true
+    elif command -v yum &>/dev/null; then
+        log "Reinstalling core packages (yum)..."
+        yum reinstall -y coreutils bash systemd openssh-server sudo passwd grub2 2>>"$LOG_FILE" || true
+    else
+        log "No supported package manager found."
+    fi
+}
+
+# ---------- 3. Fix critical permissions ----------
+fix_permissions() {
+    log "Resetting permissions on /etc, /var, /home, /boot..."
+    chmod 755 /etc /var /home /boot 2>/dev/null || true
+    chmod 644 /etc/passwd /etc/shadow /etc/group 2>/dev/null || true
+    chmod 440 /etc/sudoers 2>/dev/null || true
+    # Restore ssh host keys permissions
+    chmod 700 /etc/ssh 2>/dev/null || true
+    chmod 600 /etc/ssh/ssh_host_*_key 2>/dev/null || true
+}
+
+# ---------- 4. Re‑enable and restart services ----------
+restart_services() {
+    log "Restarting essential services..."
+    for svc in ssh systemd-journald networking; do
+        systemctl enable "$svc" 2>/dev/null || true
+        systemctl restart "$svc" 2>/dev/null || true
+    done
+}
+
+# ---------- 5. Reset firewall to safe defaults ----------
+reset_firewall() {
+    log "Resetting iptables to ACCEPT all..."
+    iptables -P INPUT ACCEPT
+    iptables -P FORWARD ACCEPT
+    iptables -P OUTPUT ACCEPT
+    iptables -F
+    if command -v ufw &>/dev/null; then
+        ufw disable 2>/dev/null || true
+    fi
+}
+
+# ---------- 6. Regenerate GRUB config ----------
+fix_bootloader() {
+    if command -v update-grub &>/dev/null; then
+        log "Regenerating GRUB configuration..."
+        update-grub 2>>"$LOG_FILE" || log "GRUB update failed"
+    elif command -v grub2-mkconfig &>/dev/null; then
+        grub2-mkconfig -o /boot/grub2/grub.cfg 2>>"$LOG_FILE" || true
+    fi
+}
+
+# ---------- 7. Restore /etc/hosts and other corrupted configs ----------
+fix_configs() {
+    if [[ -f /etc/hosts.corrupted ]]; then
+        mv /etc/hosts.corrupted /etc/hosts
+    else
+        # Create a minimal hosts file if missing
+        if [[ ! -s /etc/hosts ]]; then
+            echo "127.0.0.1   localhost" > /etc/hosts
+            echo "::1         localhost ip6-localhost ip6-loopback" >> /etc/hosts
+        fi
+    fi
+}
+
+# ==================== MAIN ====================
+main() {
+    mkdir -p "$LOGDIR"
+    log "======== Chimera Rebuild Started ========"
+    restore_backup
+    reinstall_packages
+    fix_permissions
+    restart_services
+    reset_firewall
+    fix_bootloader
+    fix_configs
+    log "======== Rebuild finished – system may still be unstable ========"
+    echo ""
+    echo ">>> Manual check recommended. Do NOT trust this system for production."
+}
+main "$@"

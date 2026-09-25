@@ -1,0 +1,37 @@
+<!-- /*
+<!-- * Copyright © 2026 Devin B. Royal. All Rights Reserved.
+<!-- */
+
+<!DOCTYPE html>
+<html>
+<head><title>SentinelForge C2</title>
+<style>
+body{background:#050505;color:#0f0;font-family:monospace;padding:20px}
+.log{border-left:2px solid #0f0;padding-left:10px;margin:10px 0}
+button{background:#0f0;color:#000;border:none;padding:8px 16px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>SENTINELFORGE COMMAND & CONTROL</h1>
+<button onclick="triggerHunt()">Trigger Cognitive Hunt</button>
+<div id="events">Loading...</div>
+<script>
+async function load(){
+    try{
+        let r=await fetch('/api/v1/status');
+        let d=await r.json();
+        let html=d.events.map(e=>`<div class="log">[${e.event_type}] ${e.description}</div>`).join('');
+        if(d.queue.length) html+=`<div class="log"><b>Pending Queue:</b> ${d.queue.length} tasks</div>`;
+        document.getElementById('events').innerHTML=html;
+    }catch(e){console.log(e)}
+}
+async function triggerHunt(){
+    await fetch('/api/v1/hunt/trigger',{method:'POST'});
+    load();
+}
+setInterval(load,3000); load();
+</script>
+</body>
+</html>
+
+<!-- /* End Copyright */

@@ -1,0 +1,50 @@
+{
+  "algorithm_spec": {
+    "name": "OrbitFlowAlgorithm",
+    "purpose": "Generate an interpretable forecast for optimization decisions using normalized signals, penalties, and confidence shaping.",
+    "input_schema": {
+      "signals": "array<number>",
+      "labels": "array<string>",
+      "policy": "object"
+    },
+    "output_schema": {
+      "forecast": "number|string|array",
+      "confidence": "number",
+      "explanation": "array<string>"
+    },
+    "core_logic_outline": [
+      "validate structured input",
+      "normalize numeric signal range",
+      "apply policy weights and penalties",
+      "emit deterministic explanation and confidence"
+    ]
+  },
+  "api_spec": {
+    "endpoint": "/v1/generated/orbitflowalgorithm",
+    "method": "POST",
+    "license": "X-License-Key required",
+    "request": {
+      "signals": [
+        0.2,
+        0.9,
+        0.4
+      ],
+      "labels": [
+        "latency",
+        "risk",
+        "cost"
+      ],
+      "policy": {
+        "risk_weight": 2.0
+      }
+    },
+    "response": {
+      "forecast": 0.78,
+      "confidence": 0.91,
+      "explanation": [
+        "risk_weight_dominated",
+        "cost_within_bounds"
+      ]
+    }
+  }
+}

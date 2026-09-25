@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum SaaS MVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-white font-sans">
+    <div class="max-w-6xl mx-auto p-6">
+        <div class="flex justify-between items-center mb-8">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-atom text-3xl text-indigo-400"></i>
+                <h1 class="text-2xl font-bold">Quantum SaaS MVP</h1>
+            </div>
+            <div id="user-area">
+                <button id="login-btn" class="bg-indigo-600 px-4 py-2 rounded">Login</button>
+            </div>
+        </div>
+        <div id="login-form" class="hidden mb-8 p-6 bg-gray-800 rounded-xl max-w-md">
+            <input type="text" id="username" placeholder="Username" class="w-full mb-3 p-3 bg-gray-700 rounded">
+            <input type="password" id="password" placeholder="Password" class="w-full mb-3 p-3 bg-gray-700 rounded">
+            <button onclick="doLogin()" class="w-full bg-indigo-600 p-3 rounded font-semibold">Authenticate</button>
+        </div>
+
+        <div id="app-content" class="hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <h2 class="text-xl mb-4">Run Quantum Job</h2>
+                    <select id="algo" class="w-full mb-4 p-3 bg-gray-700 rounded">
+                        <option value="grover">Grover's Search</option>
+                        <option value="shor">Shor's Factoring</option>
+                        <option value="qft">QFT</option>
+                    </select>
+                    <div id="algo-params"></div>
+                    <button onclick="submitJob()" class="w-full bg-indigo-600 p-3 rounded mt-4">Execute</button>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <h2 class="text-xl mb-4">Job Result</h2>
+                    <pre id="result" class="text-sm overflow-auto max-h-64"></pre>
+                </div>
+            </div>
+            <div class="mt-6 bg-gray-800 rounded-xl p-6">
+                <h3 class="text-lg">Credits: <span id="credits">0</span></h3>
+                <button onclick="buyCredits()" class="mt-2 bg-green-600 px-4 py-2 rounded">Buy 1000 credits</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let token = localStorage.getItem('qs_token');
+        const API = 'http://localhost:8000/api/v1';
+
+        async function doLogin() {
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+            const res = await fetch(`${API}/auth/login?username=${u}&password=${p}`, {method:'POST'});
+            if(res.ok) {
+                const data = await res.json();
+                token = data.access_token;
+                localStorage.setItem('qs_token', token);
+                showApp();
+            } else alert('Login failed');
+        }
+
+        async function loadCredits() {
+            const res = await fetch(`${API}/billing/credits`, {headers:{Authorization:`Bearer ${token}`}});
+            if(res.ok) document.getElementById('credits').innerText = (await res.json()).credits;
+        }
+
+        async function submitJob() {
+            const algo = document.getElementById('algo').value;
+            let params = {};
+            const res = await fetch(`${API}/quantum/jobs?algorithm=${algo}&params=${JSON.stringify(params)}`, {method:'POST', headers:{Authorization:`Bearer ${token}`}});
+            if(res.ok) {
+                const job = await res.json();
+                document.getElementById('result').innerText = 'Job submitted: ' + job.job_id;
+                pollJob(job.job_id);
+            }
+        }
+
+        async function pollJob(id) {
+            const interval = setInterval(async () => {
+                const res = await fetch(`${API}/quantum/jobs/${id}`, {headers:{Authorization:`Bearer ${token}`}});
+                if(res.ok) {
+                    const job = await res.json();
+                    if(job.status==='completed' || job.status==='failed') {
+                        clearInterval(interval);
+                        document.getElementById('result').innerText = JSON.stringify(job.result, null, 2);
+                        loadCredits();
+                    }
+                }
+            }, 1000);
+        }
+
+        async function buyCredits() {
+            await fetch(`${API}/billing/purchase?amount=1000`, {method:'POST', headers:{Authorization:`Bearer ${token}`}});
+            loadCredits();
+        }
+
+        function showApp() {
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('app-content').classList.remove('hidden');
+            document.getElementById('login-btn').innerText = 'Logout';
+            loadCredits();
+        }
+
+        document.getElementById('login-btn').addEventListener('click', ()=>{
+            if(token) { localStorage.removeItem('qs_token'); token=null; location.reload(); }
+            else document.getElementById('login-form').classList.toggle('hidden');
+        });
+
+        window.onload = () => { if(token) showApp(); };
+    </script>
+</body>
+</html>

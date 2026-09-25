@@ -1,0 +1,50 @@
+[
+  {
+    "_copyright": "Copyright (c) 2026 Devin B. Royal. All rights reserved. Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited. Proprietary and confidential.",
+    "id": "SEC-42",
+    "title": "Rotate production signing keys",
+    "urgency": 9,
+    "impact": 10,
+    "effort": 4,
+    "due": "2026-05-03",
+    "created": "2026-04-20",
+    "blocked": false,
+    "tags": ["security", "production"]
+  },
+  {
+    "id": "OPS-19",
+    "title": "Refactor deployment dashboard",
+    "urgency": 5,
+    "impact": 6,
+    "effort": 7,
+    "due": "2026-05-14",
+    "created": "2026-04-14",
+    "blocked": false,
+    "tags": ["ops"]
+  },
+  {
+    "id": "BUG-77",
+    "title": "Fix checkout timeout on mobile edge networks",
+    "urgency": 8,
+    "impact": 9,
+    "effort": 3,
+    "due": "2026-05-04",
+    "created": "2026-04-25",
+    "blocked": false,
+    "tags": ["revenue", "mobile"]
+  },
+  {
+    "id": "ML-31",
+    "title": "Tune recommendation cold-start weights",
+    "urgency": 4,
+    "impact": 7,
+    "effort": 5,
+    "due": "2026-06-01",
+    "created": "2026-04-01",
+    "blocked": true,
+    "tags": ["ml"]
+  },
+  {
+    "_footer": "End of file. © 2026 Devin B. Royal. All rights reserved."
+  }
+]

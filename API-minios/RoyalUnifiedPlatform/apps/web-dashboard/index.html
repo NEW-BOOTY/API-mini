@@ -1,0 +1,139 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RoyalUnifiedPlatform — SaaS Customer Dashboard" />
+    <title>RoyalUnifiedPlatform Dashboard</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="brand">RoyalUnifiedPlatform</span>
+      <nav class="topnav" id="topnav" aria-label="Primary navigation">
+        <button id="nav-dashboard" class="nav-btn active" aria-current="page">Dashboard</button>
+        <button id="nav-apikeys" class="nav-btn">API Keys</button>
+        <button id="nav-usage" class="nav-btn">Usage</button>
+        <button id="nav-billing" class="nav-btn">Billing</button>
+        <button id="nav-compliance" class="nav-btn">Compliance</button>
+        <button id="nav-logout" class="nav-btn danger">Sign out</button>
+      </nav>
+    </header>
+
+    <main class="shell" id="customer-dashboard">
+
+      <!-- Login panel -->
+      <section class="panel" id="panel-login" aria-label="Sign in">
+        <h1>Sign in</h1>
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Password (12+ chars)" autocomplete="current-password" required />
+          <button type="submit" class="btn-primary">Sign in</button>
+          <button type="button" id="show-register" class="btn-link">Create account</button>
+        </form>
+        <div id="login-error" class="error-msg" role="alert" aria-live="polite"></div>
+      </section>
+
+      <!-- Register panel -->
+      <section class="panel hidden" id="panel-register" aria-label="Create account">
+        <h1>Create account</h1>
+        <form id="register-form" novalidate>
+          <label for="reg-email">Email</label>
+          <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <label for="reg-password">Password</label>
+          <input id="reg-password" type="password" placeholder="Password (12+ chars)" autocomplete="new-password" required minlength="12" />
+          <button type="submit" class="btn-primary">Create account</button>
+          <button type="button" id="show-login" class="btn-link">Back to sign in</button>
+        </form>
+        <div id="register-error" class="error-msg" role="alert" aria-live="polite"></div>
+      </section>
+
+      <!-- Dashboard overview -->
+      <section class="panel hidden" id="panel-dashboard" aria-label="Dashboard overview">
+        <h2>Welcome, <span id="user-email"></span></h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Subscription tier</div>
+            <div class="stat-value" id="stat-tier">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Monthly quota</div>
+            <div class="stat-value" id="stat-quota">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Units used</div>
+            <div class="stat-value" id="stat-used">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Estimated cost</div>
+            <div class="stat-value" id="stat-cost">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Active API keys</div>
+            <div class="stat-value" id="stat-keys">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">License mode</div>
+            <div class="stat-value" id="stat-license">—</div>
+          </div>
+        </div>
+        <div class="quota-bar-wrap">
+          <div class="quota-bar-label">Quota usage</div>
+          <div class="quota-bar-track" role="progressbar" aria-label="Quota usage">
+            <div class="quota-bar-fill" id="quota-bar"></div>
+          </div>
+          <div class="quota-bar-pct" id="quota-pct">0%</div>
+        </div>
+      </section>
+
+      <!-- API Keys panel -->
+      <section class="panel hidden" id="panel-apikeys" aria-label="API Keys">
+        <h2>API Keys</h2>
+        <form id="create-key-form">
+          <input id="key-name" type="text" placeholder="Key name (e.g. production)" required minlength="2" maxlength="80" />
+          <button type="submit" class="btn-primary">Create key</button>
+        </form>
+        <div id="new-key-display" class="key-reveal hidden" role="alert" aria-live="polite"></div>
+        <table class="data-table" id="keys-table" aria-label="API keys">
+          <thead><tr><th>Name</th><th>Prefix</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+          <tbody id="keys-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Usage panel -->
+      <section class="panel hidden" id="panel-usage" aria-label="Usage events">
+        <h2>Usage Events</h2>
+        <button id="refresh-usage" class="btn-secondary">Refresh</button>
+        <table class="data-table" id="usage-table" aria-label="Usage events">
+          <thead><tr><th>Endpoint</th><th>Units</th><th>Cost (USD)</th><th>Timestamp</th></tr></thead>
+          <tbody id="usage-body"></tbody>
+        </table>
+      </section>
+
+      <!-- Billing panel -->
+      <section class="panel hidden" id="panel-billing" aria-label="Billing">
+        <h2>Billing &amp; Subscription</h2>
+        <div id="tier-cards" class="tier-grid"></div>
+      </section>
+
+      <!-- Compliance panel -->
+      <section class="panel hidden" id="panel-compliance" aria-label="Compliance exports">
+        <h2>Compliance Export</h2>
+        <p>Download a signed audit export of your usage and audit events for compliance review.</p>
+        <button id="export-btn" class="btn-primary">Generate export</button>
+        <div id="export-result" class="code-block hidden"></div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <span>Copyright &copy; 2026 Devin B. Royal. All Rights Reserved.</span>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

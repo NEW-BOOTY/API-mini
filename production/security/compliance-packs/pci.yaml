@@ -1,0 +1,13 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: PCI
+version: 1.0.0
+controls:
+  card_data_storage: prohibited
+  payment_provider: Stripe-hosted payment collection
+  webhook_integrity: signed webhook secret required
+  access_control: role-based tenant permissions
+  logging: payment events logged without card data
+evidence:
+  - stripe_webhook_configuration
+  - billing_events
+  - secret_management_policy

@@ -1,0 +1,18 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: OWASP-API-TOP-10
+version: 1.0.0
+controls:
+  API1_BOLA: tenant ownership checks required
+  API2_authentication: OIDC/JWT required
+  API3_object_property_level_auth: field minimization required
+  API4_resource_consumption: tiered rate limits required
+  API5_function_level_auth: role policies required
+  API6_sensitive_business_flows: billing abuse controls required
+  API7_ssrf: WAF SSRF patterns blocked
+  API8_security_misconfiguration: deployment validation required
+  API9_inventory: endpoint discovery required
+  API10_unsafe_api_consumption: dependency scanning required
+evidence:
+  - endpoint_inventory
+  - security_report
+  - policy_report

@@ -1,0 +1,14 @@
+$HOME/sentinelforge/raw_data/latest_inventory.json
+$HOME/sentinelforge/raw_data/deps/trivy_results.json
+$HOME/sentinelforge/raw_data/findings/
+$HOME/sentinelforge/raw_data/ai/
+$HOME/sentinelforge/raw_data/auth/
+$HOME/sentinelforge/raw_data/visual/
+$HOME/sentinelforge/reports/
+$HOME/sentinelforge/backups/
+$HOME/sentinelforge/runtime/
+$HOME/sentinelforge/node_modules/
+$HOME/sentinelforge/.git/
+evidence_vault.enc
+hunterd.log
+hunter_state.json

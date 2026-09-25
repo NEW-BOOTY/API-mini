@@ -1,0 +1,3 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+flask>=2.0
+# End of file. © 2026 Devin B. Royal. All rights reserved.

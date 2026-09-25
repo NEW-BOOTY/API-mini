@@ -1,0 +1,39 @@
+# ---
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Provenance: Compliance AI API Stack — UPRS Algorithm Implementation
+# License: Proprietary. No redistribution without explicit permission.
+# ---
+{
+  "samples": [
+    {
+      "asset": {
+        "id": "asset-001",
+        "type": "dataset",
+        "contains_pii": true,
+        "content_ratio": { "third_party": 0.2 },
+        "copyright": { "owner": "OriginalCorp" },
+        "safety": { "flags": [] }
+      },
+      "context": {
+        "region": "US",
+        "approvals": 1,
+        "runtime": { "secure_mode": true, "uptime_hours": 48 }
+      }
+    },
+    {
+      "asset": {
+        "id": "asset-002",
+        "type": "document",
+        "contains_pii": false,
+        "content_ratio": { "third_party": 0.7 },
+        "copyright": {},
+        "safety": { "flags": ["violence"] }
+      },
+      "context": {
+        "region": "EU",
+        "approvals": 0,
+        "runtime": { "secure_mode": false, "uptime_hours": 4 }
+      }
+    }
+  ]
+}

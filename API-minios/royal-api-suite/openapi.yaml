@@ -1,0 +1,54 @@
+openapi: 3.1.0
+info:
+  title: Royal API Suite - Monetizable APIs
+  version: 1.0.0
+  description: Ghost-Link (bot-bait), Context-Cutter (token optimizer), Nano-Cert (ephemeral proof). Java core + Python gateway.
+servers:
+  - url: http://localhost
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
+paths:
+  /ghost-link/trap:
+    post:
+      summary: Generate invisible honeypot trap
+      security: [{ApiKeyAuth: []}]
+      responses:
+        '200':
+          description: Trap generated
+  /context-cutter/optimize:
+    post:
+      summary: Optimize content for LLM tokens (saves characters)
+      security: [{ApiKeyAuth: []}]
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Optimized text
+  /nano-cert/seal:
+    post:
+      summary: Generate tamper-evident Nano-Cert seal
+      security: [{ApiKeyAuth: []}]
+      requestBody:
+        required: true
+        content:
+          text/plain:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Seal returned
+  /status:
+    get:
+      summary: System health (Python gateway)
+      responses:
+        '200':
+          description: Health OK
+# * Copyright © Devin B. Royal. All Rights Reserved. | Status: Active Engineering

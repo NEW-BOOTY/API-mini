@@ -1,0 +1,11 @@
+{
+  "bash": true,
+  "curl": true,
+  "docker": true,
+  "jq": true,
+  "node": true,
+  "npm": true,
+  "nuclei": false,
+  "ollama": true,
+  "python3": true
+}

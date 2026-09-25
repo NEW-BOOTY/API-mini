@@ -1,0 +1,36 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: spos-queue-worker
+  namespace: {{ .Values.global.namespace }}
+spec:
+  schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app: spos-queue-worker
+            sidecar.istio.io/inject: "true"
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: spos-platform
+          containers:
+            - name: worker
+              image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+              command: ["./factory", "--json", "queue", "run-once"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.postgres.existingSecret }}
+                      key: database-url
+                - name: REDIS_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: {{ .Values.redis.existingSecret }}
+                      key: redis-url

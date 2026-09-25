@@ -1,0 +1,8 @@
+[TEMPORAL] Managing decision layers...
+[SUCCESS] Snapshot created at 2025-12-11T11:24:34Z.
+[SIGNATURE] M3hl@n!-TEMPORAL-SNAPSHOT-1765452274
+[RITUAL] GOT UM. — Temporal stage complete.
+[TEMPORAL] Managing decision layers...
+[SUCCESS] Rollback applied from temporal_layers/layer_2025-12-11T11:29:53Z.
+[SIGNATURE] M3hl@n!-TEMPORAL-ROLLBACK-1765453433
+[RITUAL] GOT UM. — Temporal stage complete.

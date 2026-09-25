@@ -1,0 +1,14 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+pack: HIPAA
+version: 1.0.0
+controls:
+  access_control: unique user identity, tenant scoping, least privilege
+  audit_controls: immutable audit chain and exportable reports
+  integrity: signed artifacts and checksum verification
+  transmission_security: TLS and service-mesh mTLS
+  minimum_necessary: data minimization policy enforced in API templates
+evidence:
+  - access_policy
+  - audit_export
+  - encryption_configuration
+  - signed_release

@@ -1,0 +1,33 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+policy: zero-trust-gateway
+version: 1.0.0
+enforcement:
+  single_entry_point: true
+  oauth2_oidc_required: true
+  jwt_audience_required: true
+  tenant_header_required: true
+  service_identity_required: true
+  schema_validation: reject_unknown_fields
+  waf:
+    block:
+      - sql_injection
+      - xss
+      - rce
+      - lfi
+      - ssrf
+      - path_traversal
+  rate_limits:
+    per_ip_per_minute: 120
+    per_token_per_minute: 240
+    per_tenant_per_minute: 600
+  replay_protection:
+    nonce_header: X-Request-Nonce
+    timestamp_header: X-Request-Timestamp
+    max_clock_skew_seconds: 300
+  ip_policy:
+    default: allow
+    deny_cidrs: []
+    allow_cidrs: []
+  error_handling:
+    mask_internal_errors: true
+    log_internal_details: true

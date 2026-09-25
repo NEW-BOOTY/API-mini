@@ -1,0 +1,122 @@
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# API Factory traversal, quarantine, and scan governance.
+# =============================================================================
+
+version: 1
+max_polyglot_depth: 7
+default_mode: code-only
+
+categories:
+  active_code:
+    rule: include
+    description: First-class factory source and product code.
+  generated_products:
+    rule: include
+    description: Generated APIs and suites managed by the factory.
+  state_metadata:
+    rule: shallow-scan
+    description: Runtime state metadata; logs and PID files are excluded.
+  archives:
+    rule: metadata-only
+    quarantine: true
+    description: Compressed artifacts are never expanded in normal scans.
+  secrets:
+    rule: exclude
+    quarantine: true
+    description: Environment files, keys, credentials, and token material.
+  os_rootfs_kernel:
+    rule: metadata-only
+    quarantine: true
+    description: Root filesystems, kernel outputs, boot trees, and OS images.
+  build_cache:
+    rule: exclude
+    quarantine: true
+    description: Build caches, vendor installs, and generated dependency trees.
+  logs:
+    rule: exclude
+    quarantine: true
+    description: Logs and transient runtime output.
+
+managed_roots:
+  - path: .
+    category: active_code
+  - path: generated_apis
+    category: generated_products
+  - path: polyglot_algorithm_suite
+    category: generated_products
+  - path: "Enterprise Provenance API™"
+    category: active_code
+  - path: "Compliance AI API"
+    category: active_code
+  - path: Governance_ecosystem
+    category: active_code
+  - path: SuperiorPolyglotRSI
+    category: active_code
+  - path: UPRS_Algorithm
+    category: active_code
+  - path: my-sovereign-api
+    category: active_code
+  - path: .factory_state
+    category: state_metadata
+
+quarantine_patterns:
+  - ".git"
+  - ".DS_Store"
+  - ".venv"
+  - "__pycache__"
+  - ".pytest_cache"
+  - ".mypy_cache"
+  - ".ruff_cache"
+  - "node_modules"
+  - "target"
+  - "build"
+  - "dist"
+  - ".build"
+  - "out"
+  - "rootfs"
+  - "fixroot"
+  - "kernel"
+  - "kernel-src"
+  - "royal-kernel"
+  - "logs"
+  - "*.log"
+  - "*.pid"
+  - "*.zip"
+  - "*.tar"
+  - "*.tar.gz"
+  - "*.tgz"
+  - "*.7z"
+  - "*.gz"
+  - "*.pem"
+  - "*.key"
+  - "*.p12"
+  - "*.pfx"
+  - ".env"
+  - ".env.*"
+  - "*.env"
+  - "*secret*"
+  - "*credential*"
+  - "*token*"
+
+scan_modes:
+  code-only:
+    include_categories: [active_code, generated_products]
+    metadata_only_categories: [archives, os_rootfs_kernel]
+    exclude_quarantine: true
+  products-only:
+    include_categories: [generated_products]
+    metadata_only_categories: [archives, os_rootfs_kernel]
+    exclude_quarantine: true
+  full-but-quiet:
+    include_categories: [active_code, generated_products, state_metadata]
+    metadata_only_categories: [archives, os_rootfs_kernel, build_cache, logs, secrets]
+    exclude_quarantine: false
+  diagnostics:
+    include_categories: [active_code, generated_products, state_metadata]
+    metadata_only_categories: [archives, os_rootfs_kernel, build_cache, logs, secrets]
+    exclude_quarantine: false
+
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# =============================================================================

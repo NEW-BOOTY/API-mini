@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Copyright © 2026, Devin B. Royal. All rights reserved.
+set -Eeuo pipefail
+IFS=$'\n\t'
+export SENTINELFORGE_ROOT="${SENTINELFORGE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)}"
+export SF_LOG_DIR="${SF_LOG_DIR:-$SENTINELFORGE_ROOT/logs}"
+mkdir -p "$SF_LOG_DIR" "$SENTINELFORGE_ROOT/raw_data/findings" "$SENTINELFORGE_ROOT/reports/final"
+RED=$'\033[0;31m'; GREEN=$'\033[0;32m'; YELLOW=$'\033[1;33m'; NC=$'\033[0m'
+_log_plain(){ local lvl="$1"; shift || true; printf '[%s] [%s] %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$lvl" "$*" >> "$SF_LOG_DIR/sentinelforge.log"; }
+log_info(){ printf "%s[%s] [INFO]%s %s\n" "$GREEN" "$(date +%T)" "$NC" "$*"; _log_plain INFO "$*"; }
+log_warn(){ printf "%s[%s] [WARN]%s %s\n" "$YELLOW" "$(date +%T)" "$NC" "$*" >&2; _log_plain WARN "$*"; }
+log_err(){ printf "%s[%s] [ERROR]%s %s\n" "$RED" "$(date +%T)" "$NC" "$*" >&2; _log_plain ERROR "$*"; }
+# Critical macOS fix: force project scripts to use our logger, not /usr/bin/log.
+log(){ log_info "$@"; }
+warn(){ log_warn "$@"; }
+fatal(){ log_err "$@"; exit 1; }
+load_env(){
+  local default_env="$SENTINELFORGE_ROOT/config/default.env" local_env="$SENTINELFORGE_ROOT/.env"
+  [[ -f "$default_env" ]] && set -a && source "$default_env" && set +a
+  [[ -f "$local_env" ]] && set -a && source "$local_env" && set +a
+  export PATH="$PATH:$HOME/go/bin:/usr/local/go/bin:/opt/homebrew/bin:/usr/local/bin"
+}
+valid_url(){ [[ "${1:-}" == http://* || "${1:-}" == https://* ]]; }
+validate_config(){
+  load_env
+  : "${TARGET_URL:=}"
+  [[ -n "$TARGET_URL" ]] || fatal "TARGET_URL is missing. Set it in .env or export TARGET_URL=https://authorized-target.example"
+  valid_url "$TARGET_URL" || fatal "TARGET_URL must start with http:// or https://: $TARGET_URL"
+  if [[ "$TARGET_URL" == *api.example.com* || "$TARGET_URL" == *example.com* ]]; then
+    fatal "TARGET_URL is still a placeholder ($TARGET_URL). Replace it with an authorized real target before scanning."
+  fi
+  : "${MAX_RECURSIVE_CYCLES:=1}"; : "${MAX_QUEUE_SIZE:=50}"; : "${ENABLE_DOCKER_ZAP:=false}"; : "${ENABLE_STEALTH_FUZZ:=false}"
+}
+have(){ command -v "$1" >/dev/null 2>&1; }
+write_finding(){
+  local module="$1" severity="$2" title="$3" details="$4" evidence="${5:-}"
+  local dir="$SENTINELFORGE_ROOT/raw_data/findings" file; mkdir -p "$dir"; file="$dir/${module}_$(date -u +%Y%m%dT%H%M%SZ)_$RANDOM.json"
+  python3 - "$file" "$module" "$severity" "$title" "$details" "$evidence" <<'PY'
+import json,sys,datetime,uuid
+file,module,severity,title,details,evidence=sys.argv[1:]
+obj={"schema":"sentinelforge.finding.v1","id":str(uuid.uuid4()),"ts":datetime.datetime.utcnow().isoformat()+"Z","module":module,"severity":severity,"title":title,"details":details,"evidence":evidence}
+open(file,"w",encoding="utf-8").write(json.dumps(obj,indent=2))
+PY
+}
+# Copyright © 2026, Devin B. Royal. All rights reserved.

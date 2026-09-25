@@ -1,0 +1,16 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+.venv
+build
+dist
+.pytest_cache
+__pycache__
+*.pyc
+*.db
+*.log
+.env
+*.pem
+*.key
+node_modules
+target
+.git
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

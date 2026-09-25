@@ -1,0 +1,7 @@
+mv bin/break_tool bin/break_tool.real
+cat > bin/break_tool <<'EOF'
+#!/bin/bash
+echo " SAFE MODE: Would run break level $1 with modules: $2"
+echo "   (no real changes made)"
+EOF
+chmod +x bin/break_tool

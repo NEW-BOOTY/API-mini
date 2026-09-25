@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+services:
+  api-gateway:
+    environment:
+      ENVIRONMENT: local-override
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

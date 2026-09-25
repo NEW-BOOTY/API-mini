@@ -1,0 +1,6 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+node_modules
+dist
+.env
+npm-debug.log
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

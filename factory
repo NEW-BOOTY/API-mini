@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# Software Production Operating System CLI entrypoint.
+# =============================================================================
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$SCRIPT_DIR/tools/spos.py" "$@"
+
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# =============================================================================

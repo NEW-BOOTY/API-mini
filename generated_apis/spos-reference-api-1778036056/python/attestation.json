@@ -1,0 +1,8 @@
+{
+  "schema": "generated-api-attestation-placeholder",
+  "module": "spos-reference-api-1778036056",
+  "generated_at": "2026-05-06T02:54:17Z",
+  "tenant_ready": true,
+  "builder": "api-factory",
+  "copyright": "Copyright © Devin B. Royal. All Rights Reserved."
+}

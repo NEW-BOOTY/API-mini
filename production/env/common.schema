@@ -1,0 +1,58 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+schema: spos-env-common-v1
+description: Shared production configuration required by every deployment target.
+required:
+  SPOS_DOMAIN:
+    type: hostname
+    description: Public customer-facing domain.
+  TLS_MODE:
+    type: enum
+    values: [letsencrypt, provided-cert, managed]
+    default: letsencrypt
+  OIDC_ISSUER_URL:
+    type: url
+    description: Primary OIDC issuer. Additional issuers are configured in the issuer registry.
+  OIDC_CLIENT_ID:
+    type: string
+  OIDC_CLIENT_SECRET:
+    type: secret
+  JWT_AUDIENCE:
+    type: string
+  STRIPE_SECRET_KEY:
+    type: secret
+  STRIPE_WEBHOOK_SECRET:
+    type: secret
+  STRIPE_PRICE_STARTER:
+    type: string
+  STRIPE_PRICE_ENTERPRISE:
+    type: string
+  DATABASE_URL:
+    type: secret-url
+  REDIS_URL:
+    type: secret-url
+  OBJECT_STORAGE_ENDPOINT:
+    type: url
+  OBJECT_STORAGE_BUCKET:
+    type: string
+    default: spos-artifacts
+  OBJECT_STORAGE_ACCESS_KEY:
+    type: secret
+  OBJECT_STORAGE_SECRET_KEY:
+    type: secret
+  SPOS_SIGNING_PRIVATE_KEY_B64:
+    type: secret
+  SPOS_SIGNING_PUBLIC_KEY_B64:
+    type: string
+  BACKUP_RETENTION_DAYS:
+    type: integer
+    default: 30
+  SLO_AVAILABILITY_TARGET:
+    type: number
+    default: 99.9
+  ERROR_BUDGET_PERCENT:
+    type: number
+    default: 0.1
+  SECRET_BACKEND:
+    type: enum
+    values: [env, vault, sops, aws-secrets-manager]
+    default: env

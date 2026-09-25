@@ -1,0 +1,14 @@
+{
+    "/Users/cr/sentinelforge/raw_data/latest_inventory.json": {
+        "hash": "d006e77fe0f41eab7ef26ad0302ff45d1a33e9674a40819f0fbfea1921e93016",
+        "size": 532
+    },
+    "/Users/cr/sentinelforge/raw_data/diff_matrix/admin_map.json": {
+        "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+    },
+    "/Users/cr/sentinelforge/raw_data/deps/trivy_results.json": {
+        "hash": "a5f80574d7a5e64ae22f10a144b3e1d8f72b0a589e40da5f31b14cc4b47281af",
+        "size": 184
+    }
+}

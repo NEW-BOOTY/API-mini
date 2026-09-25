@@ -1,0 +1,28 @@
+# ---
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Provenance: Compliance AI API Stack — UPRS Algorithm Implementation
+# License: Proprietary. No redistribution without explicit permission.
+# ---
+FROM docker.io/library/python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN adduser --disabled-password --gecos '' uprs
+
+WORKDIR /app
+COPY services/api/requirements.txt /app/services/api/requirements.txt
+RUN pip install --no-cache-dir -r /app/services/api/requirements.txt
+
+COPY services/api /app/services/api
+COPY policies /app/policies
+COPY provenance/keys /app/provenance/keys
+
+# CRITICAL FIX: Ensure non-root user 'uprs' owns the files, otherwise keys are unreadable (permission denied)
+RUN chown -R uprs:uprs /app
+
+USER uprs
+EXPOSE 8080
+HEALTHCHECK --interval=10s --timeout=3s --retries=5 CMD curl -fsS http://localhost:8080/healthz || exit 1
+CMD ["python", "-m", "uvicorn", "services.api.app:app", "--host", "0.0.0.0", "--port", "8080"]

@@ -1,0 +1,34 @@
+load("@rules_java//java:defs.bzl", "java_library", "java_binary")
+
+_RES_LIB_SRCS = [
+    "src/main/java/com/devinroyal/resonance/DatabaseEngine.java",
+    "src/main/java/com/devinroyal/resonance/TransactionManager.java",
+    "src/main/java/com/devinroyal/resonance/QueryEngine.java",
+    "src/main/java/com/devinroyal/resonance/StorageManager.java",
+    "src/main/java/com/devinroyal/resonance/TemporalManager.java",
+    "src/main/java/com/devinroyal/resonance/OriginalityEnforcer.java",
+    "src/main/java/com/devinroyal/resonance/SecurityManager.java",
+    "src/main/java/com/devinroyal/resonance/ObservabilityManager.java",
+    "src/main/java/com/devinroyal/resonance/models/StageNode.java",
+    "src/main/java/com/devinroyal/resonance/models/ArtifactNode.java",
+    "src/main/java/com/devinroyal/resonance/models/AnomalyNode.java",
+    "src/main/java/com/devinroyal/resonance/models/TemporalLayer.java",
+    "src/main/java/com/devinroyal/resonance/models/FlagshipProject.java",
+    "src/main/java/com/devinroyal/resonance/models/ResonanceEdge.java",
+    "src/main/java/com/devinroyal/resonance/models/ProvenanceEdge.java",
+]
+
+java_library(
+    name = "resonance_lib",
+    srcs = _RES_LIB_SRCS,
+    deps = [
+        "@maven//:com_google_guava_guava",
+        "@maven//:com_fasterxml_jackson_core_jackson_databind",
+    ],
+)
+
+java_binary(
+    name = "resonance_engine",
+    main_class = "com.devinroyal.resonance.DatabaseEngine",
+    runtime_deps = [":resonance_lib"],
+)

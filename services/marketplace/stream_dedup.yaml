@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+name: stream_dedup
+version: 1.0.0
+description: Marketplace-ready API description for stream_dedup.
+license_header: X-License-Key
+pricing_notes: Conceptual tiering; free trial, metered enterprise, annual licensing.
+base_url: http://127.0.0.1
+example_request: structured JSON payload documented in docs/API.md
+example_response: structured JSON response with algorithm name, result, and explanation.
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

@@ -1,0 +1,52 @@
+<!--
+  Copyright © Devin B. Royal. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPOS Customer Portal</title>
+  <style>
+    :root { --bg:#f7f8fb; --panel:#fff; --line:#d8dee8; --ink:#162033; --muted:#667085; --accent:#075e54; --warn:#a15c00; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; background:#fff; border-bottom:1px solid var(--line); }
+    main { max-width:1280px; margin:auto; padding:22px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-width:0; }
+    .span3 { grid-column:span 3; }
+    h1 { font-size:20px; margin:0; }
+    h2 { font-size:14px; margin:0 0 12px; }
+    button { border:1px solid var(--accent); background:var(--accent); color:white; border-radius:6px; padding:9px 12px; font-weight:700; cursor:pointer; }
+    input { width:100%; border:1px solid var(--line); border-radius:6px; padding:10px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th,td { border-bottom:1px solid var(--line); text-align:left; padding:8px; vertical-align:top; }
+    code { font-family:ui-monospace, Menlo, monospace; }
+    .muted { color:var(--muted); font-size:12px; }
+    @media(max-width:900px){ main { grid-template-columns:1fr; } .span3 { grid-column:span 1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SPOS Customer Portal</h1>
+    <button onclick="refresh()">Refresh</button>
+  </header>
+  <main>
+    <section><h2>Tenant</h2><input id="tenant" value="platform"><p class="muted">Tenant-scoped sessions are enforced by the gateway and API.</p></section>
+    <section><h2>API Key</h2><input id="apiKey" type="password" placeholder="runtime API token"><p class="muted">Keys are never stored by this page unless your browser does it.</p></section>
+    <section><h2>Verification</h2><input id="artifact" placeholder="artifact path"><br><br><button onclick="verify()">Verify Artifact</button></section>
+    <section class="span3"><h2>Downloads</h2><div id="downloads"></div></section>
+    <section class="span3"><h2>Invoices</h2><div id="invoices"></div></section>
+    <section class="span3"><h2>Verification Results</h2><pre id="output">Ready.</pre></section>
+  </main>
+  <script>
+    function headers(){ return {'Content-Type':'application/json','X-API-Key':document.getElementById('apiKey').value || 'dev-governance-key','X-Tenant-ID':document.getElementById('tenant').value || 'platform'}; }
+    async function getJSON(url){ const response = await fetch(url,{headers:headers()}); return response.json(); }
+    async function postJSON(url,payload){ const response = await fetch(url,{method:'POST',headers:headers(),body:JSON.stringify(payload)}); return response.json(); }
+    function table(rows, cols){ if(!rows || !rows.length) return '<p class="muted">No records.</p>'; return '<table><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+cols.map(c=>`<td><code>${String(r[c]??'').slice(0,160)}</code></td>`).join('')+'</tr>').join('')+'</tbody></table>'; }
+    async function refresh(){ const releases=await getJSON('/api/releases'); document.getElementById('downloads').innerHTML=table(releases.products,['module','path','checksum','created_at']); const invoices=await getJSON('/api/invoices'); document.getElementById('invoices').innerHTML=table(invoices.invoices,['id','tenant_id','amount','currency','status','path']); }
+    async function verify(){ const result=await postJSON('/api/actions/verify',{path:document.getElementById('artifact').value}); document.getElementById('output').textContent=JSON.stringify(result,null,2); }
+    refresh();
+  </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Provenance API Docker Compose
+# Copyright (c) 2025 Devin B. Royal
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: 8080
+      DB_URL: postgres://provenance:password@db:5432/provenance
+      JWT_SECRET: supersecretkey
+    depends_on:
+      - db
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: provenance
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: provenance
+    ports:
+      - "5432:5432"
+    volumes:
+      - ../migrations:/docker-entrypoint-initdb.d

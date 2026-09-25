@@ -1,0 +1,351 @@
+<!--
+Copyright © Devin B. Royal. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Factory | Secure APIs Built, Packaged, and Ready to Deploy</title>
+  <meta name="description" content="API Factory helps turn API ideas into secure, tested, deployable, customer-ready software products.">
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #d7dde6;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --blue: #155eef;
+      --green: #067647;
+      --gold: #9a6700;
+      --red: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0;
+      font-size: 20px;
+    }
+    .navlinks {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .hero {
+      padding: 72px 0 52px;
+      background:
+        linear-gradient(120deg, rgba(21, 94, 239, .08), rgba(6, 118, 71, .08)),
+        #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+      gap: 36px;
+      align-items: center;
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: .95;
+      letter-spacing: 0;
+      margin: 0 0 22px;
+    }
+    .lead {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0 0 28px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 28px 0 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: #ffffff;
+      font-weight: 750;
+    }
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--blue);
+    }
+    .proof {
+      background: #101828;
+      color: #f9fafb;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(16, 24, 40, .18);
+    }
+    .proof h2 {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    .terminal {
+      background: #05070d;
+      border: 1px solid #293244;
+      border-radius: 6px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #d1fadf;
+    }
+    main section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 32px;
+      line-height: 1.1;
+      margin: 0 0 18px;
+    }
+    h3 {
+      font-size: 19px;
+      margin: 0 0 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .card p, li {
+      color: var(--muted);
+    }
+    .band {
+      background: #ffffff;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+    .price {
+      font-size: 28px;
+      font-weight: 850;
+      margin: 8px 0;
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    footer {
+      padding: 28px 0;
+      background: #101828;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .split, .grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 46px 0 34px;
+      }
+      .navlinks {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand">API Factory</div>
+        <div class="navlinks">
+          <a href="#offer">Offer</a>
+          <a href="#proof">Proof</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#partner">Partner</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Secure APIs built, packaged, and ready to deploy.</h1>
+        <p class="lead">API Factory turns API ideas into production-ready software products with security checks, endpoint discovery, deployment validation, compliance exports, and customer handoff artifacts.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:devin@example.com?subject=API%20Factory%20Paid%20Pilot">Request a Paid Pilot</a>
+          <a class="btn secondary" href="#partner">Become a Revenue Partner</a>
+        </div>
+      </div>
+      <div class="proof" id="proof">
+        <h2>Proof-driven platform workflow</h2>
+        <div class="terminal">cd /Volumes/IAmCdRom/API-FACTORY<br>./ultimate_factory_command.sh<br><br>checks: syntax, services, gateway, security, policy, zero-trust, package, tests, deployment targets</div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="band" id="offer">
+      <div class="wrap split">
+        <div>
+          <span class="tag">What it does</span>
+          <h2>API Factory compresses the path from idea to sellable API product.</h2>
+          <p>Most teams can write endpoints. The expensive part is everything around the endpoints: authentication, deployment, tests, docs, security checks, compliance artifacts, packaging, and customer handoff.</p>
+          <p>API Factory helps standardize that workflow so APIs can be built and commercialized faster.</p>
+        </div>
+        <div class="card">
+          <h3>Paid Pilot Package</h3>
+          <ul>
+            <li>production API implementation</li>
+            <li>authentication and tenant-aware controls</li>
+            <li>Docker deployment assets</li>
+            <li>endpoint discovery report</li>
+            <li>security and policy checks</li>
+            <li>zero-trust gateway proof</li>
+            <li>compliance export</li>
+            <li>customer handoff package</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <span class="tag">Who it helps</span>
+        <h2>Built for teams that need APIs delivered with speed and discipline.</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Startups</h3>
+            <p>Launch API-backed products faster without hiring a full platform team first.</p>
+          </div>
+          <div class="card">
+            <h3>Agencies</h3>
+            <p>Deliver client APIs faster under a partner, white-label, or implementation model.</p>
+          </div>
+          <div class="card">
+            <h3>Enterprises</h3>
+            <p>Standardize API delivery with security, governance, audit, and deployment workflows.</p>
+          </div>
+          <div class="card">
+            <h3>AI Companies</h3>
+            <p>Expose tools, model workflows, and data products through secure APIs.</p>
+          </div>
+          <div class="card">
+            <h3>Regulated Teams</h3>
+            <p>Produce controlled artifacts for compliance, auditability, and technical review.</p>
+          </div>
+          <div class="card">
+            <h3>Government Contractors</h3>
+            <p>Add repeatable API delivery capability for modernization and digital service projects.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pricing">
+      <div class="wrap">
+        <span class="tag">Pricing</span>
+        <h2>Start with a focused paid pilot.</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Early Pilot</h3>
+            <div class="price">$2,500-$5,000</div>
+            <p>One focused API build with basic deployment and handoff assets.</p>
+          </div>
+          <div class="card">
+            <h3>Professional Build</h3>
+            <div class="price">$7,500-$15,000</div>
+            <p>More complete API package with security, docs, tests, and deployment support.</p>
+          </div>
+          <div class="card">
+            <h3>Enterprise Pilot</h3>
+            <div class="price">$25,000+</div>
+            <p>Private evaluation for teams needing governance, deployment validation, and platform workflow proof.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partner">
+      <div class="wrap split">
+        <div>
+          <span class="tag">Revenue Partner</span>
+          <h2>Can you help get API Factory in front of paying customers?</h2>
+          <p>API Factory is looking for qualified revenue partners, agency partners, SaaS sales operators, and business development people who can introduce real buyers.</p>
+          <p>For approved partners, Devin B. Royal is open to paying 25% of collected revenue from deals they directly introduce and help close, under a written agreement.</p>
+        </div>
+        <div class="card">
+          <h3>Ideal introductions</h3>
+          <ul>
+            <li>SaaS founders needing APIs</li>
+            <li>agencies with client API projects</li>
+            <li>platform engineering teams</li>
+            <li>AI startups needing product APIs</li>
+            <li>cloud consultants and system integrators</li>
+            <li>government contractors</li>
+          </ul>
+          <div class="actions">
+            <a class="btn" href="mailto:devin@example.com?subject=API%20Factory%20Revenue%20Partner">Discuss Partnership</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Copyright © Devin B. Royal. All Rights Reserved.</div>
+  </footer>
+</body>
+</html>
+<!--
+Copyright © Devin B. Royal. All Rights Reserved.
+-->

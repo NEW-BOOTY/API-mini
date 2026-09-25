@@ -1,0 +1,25 @@
+<!--
+Copyright © 2025 Devin B. Royal.
+All Rights Reserved.
+-->
+WHAT
+- RoyalOS is a multi-architecture OS ecosystem with a consistent userland and a multi-kernel strategy.
+
+WHY
+- A portable identity and governance-first userland lets the same experience follow you across hardware,
+  hypervisors, and future kernels without rewriting the platform.
+
+WHAT IT DOES
+- Builds bootable images (x86_64 ISO + QEMU run path now; ARM64/RISC-V image hooks included)
+- Produces signed-ish integrity manifests (SHA-256), provenance logs, and a minimal SBOM
+- Maintains a stable userland contract (RoyalABI) independent of the kernel substrate
+
+WHAT IT CAN FIX
+- “Works on my machine” boot drift by standardizing artifacts + hashes + manifests
+- Forked distro chaos by pinning one userland across all targets
+- Supply-chain ambiguity by emitting provenance + SBOM alongside outputs
+
+<!--
+Copyright © 2025 Devin B. Royal.
+All Rights Reserved.
+-->

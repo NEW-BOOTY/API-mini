@@ -1,0 +1,13 @@
+# scripts/run_phish.sh
+#!/usr/bin/env bash
+set -Eeuo pipefail
+text="${*:-Click here to verify your account}"
+python3 models/nlp/phish_classifier.py <<< "$text"
+
+
+
+# scripts/score_event.sh
+#!/usr/bin/env bash
+set -Eeuo pipefail
+json='{"scores":{"phish":0.8,"impersonation":0.4,"uba":0.6,"deepfake":0.2,"provenance":0.1},"tier":"enterprise"}'
+python3 models/meta/meta_learner.py <<< "$json"

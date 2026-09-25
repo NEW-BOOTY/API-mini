@@ -1,0 +1,40 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: royal-api-gateway
+spec:
+  replicas: {{ .Values.apiGateway.replicas }}
+  selector:
+    matchLabels:
+      app: royal-api-gateway
+  template:
+    metadata:
+      labels:
+        app: royal-api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: "{{ .Values.image.registry }}/{{ .Values.image.repository }}/api-gateway:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: {{ .Values.apiGateway.port }}
+          envFrom:
+            - secretRef:
+                name: {{ .Values.apiGateway.secretName }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: royal-api-gateway
+spec:
+  selector:
+    app: royal-api-gateway
+  ports:
+    - port: {{ .Values.apiGateway.port }}
+      targetPort: {{ .Values.apiGateway.port }}
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

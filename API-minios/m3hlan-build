@@ -1,0 +1,250 @@
+# Copyright © 2025 Devin B. Royal.
+# All Rights Reserved.
+#!/usr/bin/env bash
+set -euo pipefail
+
+# RoyalOS Unified Builder (m3hlan-build)
+# - Deterministic staging
+# - SHA-256 integrity manifests
+# - Provenance NDJSON
+# - ISO builder with UEFI ESP image
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BUILD_DIR="${ROOT_DIR}/build"
+IMAGES_DIR="${ROOT_DIR}/images"
+WORK_DIR="${BUILD_DIR}/_work"
+MANIFEST_DIR="${BUILD_DIR}/manifests"
+PROV_DIR="${BUILD_DIR}/provenance"
+SBOM_DIR="${BUILD_DIR}/sbom"
+
+log() { printf '[%s] %s\n' "$(date -u +'%Y-%m-%dT%H:%M:%SZ')" "$*"; }
+die() { log "[FATAL] $*"; exit 1; }
+
+need_file() { [[ -f "$1" ]] || die "Missing required file: $1"; }
+
+sha256() {
+  local f="$1"
+  if command -v shasum >/dev/null 2>&1; then
+    shasum -a 256 "$f" | awk '{print $1}'
+  elif command -v sha256sum >/dev/null 2>&1; then
+    sha256sum "$f" | awk '{print $1}'
+  else
+    die "No SHA-256 tool found (need shasum or sha256sum)."
+  fi
+}
+
+ensure_dirs() {
+  mkdir -p "${BUILD_DIR}" "${IMAGES_DIR}" "${WORK_DIR}" "${MANIFEST_DIR}" "${PROV_DIR}" "${SBOM_DIR}"
+}
+
+write_provenance() {
+  local action="$1"
+  local target="$2"
+  local artifact="$3"
+  local hash="$4"
+  local size="$5"
+  local ts
+  ts="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+  printf '{"ts":"%s","action":"%s","target":"%s","artifact":"%s","sha256":"%s","bytes":%s}\n' \
+    "$ts" "$action" "$target" "$artifact" "$hash" "$size" >> "${PROV_DIR}/provenance.ndjson"
+}
+
+iso_tool() {
+  if command -v xorriso >/dev/null 2>&1; then
+    echo "xorriso"
+  elif command -v genisoimage >/dev/null 2>&1; then
+    echo "genisoimage"
+  elif command -v mkisofs >/dev/null 2>&1; then
+    echo "mkisofs"
+  else
+    echo ""
+  fi
+}
+
+make_esp_img_mtools() {
+  local esp_img="$1"
+  local esp_dir="$2"
+  local size_mb="${3:-16}"
+
+  need_file "${esp_dir}/EFI/BOOT/BOOTX64.EFI"
+
+  rm -f "${esp_img}"
+  # Create blank file
+  dd if=/dev/zero of="${esp_img}" bs=1m count="${size_mb}" >/dev/null 2>&1 || die "dd failed creating ESP image"
+
+  # Format FAT32 using mtools
+  command -v mformat >/dev/null 2>&1 || die "mformat not found (install mtools)"
+  command -v mcopy >/dev/null 2>&1 || die "mcopy not found (install mtools)"
+
+  # -i sets image file
+  mformat -i "${esp_img}" -F ::
+  # Copy EFI directory tree
+  (cd "${esp_dir}" && mcopy -i "${esp_img}" -s EFI ::) || die "mcopy failed"
+
+  log "[OK] ESP image created (mtools): ${esp_img}"
+}
+
+make_iso_x86_64() {
+  local out_iso="${IMAGES_DIR}/x86_64.iso"
+  local stage="${WORK_DIR}/iso-root"
+  local esp_img="${WORK_DIR}/efiboot.img"
+
+  rm -rf "${stage}"
+  mkdir -p "${stage}"
+
+  # Stage root files
+  cp -f "${ROOT_DIR}/kernel/x86_64/bzImage" "${stage}/bzImage"
+  cp -f "${ROOT_DIR}/userland/initramfs.img" "${stage}/initramfs.img"
+
+  mkdir -p "${stage}/boot/grub"
+  cp -f "${ROOT_DIR}/boot/grub/grub.cfg" "${stage}/boot/grub/grub.cfg"
+
+  # Stage ESP dir
+  mkdir -p "${stage}/EFI/BOOT"
+  cp -f "${ROOT_DIR}/boot/uefi/EFI/BOOT/BOOTX64.EFI" "${stage}/EFI/BOOT/BOOTX64.EFI"
+
+  # Create an EFI System Partition image (El Torito uses the ESP image, not the EFI binary directly)
+  if command -v mformat >/dev/null 2>&1 && command -v mcopy >/dev/null 2>&1; then
+    make_esp_img_mtools "${esp_img}" "${stage}" 16
+  else
+    die "mtools not found. Install mtools (recommended) to build UEFI ISO reliably."
+  fi
+
+  local tool
+  tool="$(iso_tool)"
+  [[ -n "${tool}" ]] || die "No ISO tool found (install xorriso or genisoimage)."
+
+  rm -f "${out_iso}"
+
+  # Create ISO with UEFI boot entry pointing to efiboot.img
+  if [[ "${tool}" == "xorriso" ]]; then
+    xorriso -as mkisofs \
+      -iso-level 3 -R -J -V "ROYALOS" \
+      -o "${out_iso}" \
+      -eltorito-alt-boot \
+      -e "$(basename "${esp_img}")" \
+      -no-emul-boot \
+      -isohybrid-gpt-basdat \
+      "${stage}" \
+      -graft-points \
+      "$(basename "${esp_img}")=${esp_img}" >/dev/null 2>&1 || die "xorriso failed"
+  else
+    "${tool}" \
+      -iso-level 3 -R -J -V "ROYALOS" \
+      -o "${out_iso}" \
+      -eltorito-alt-boot \
+      -e "$(basename "${esp_img}")" \
+      -no-emul-boot \
+      "${stage}" >/dev/null 2>&1 || die "${tool} failed"
+    # Some mkisofs variants can't graft efiboot.img easily; if this occurs, use xorriso.
+    if [[ ! -f "${out_iso}" ]]; then
+      die "ISO tool did not emit output; install xorriso and retry."
+    fi
+  fi
+
+  local h s
+  h="$(sha256 "${out_iso}")"
+  s="$(wc -c < "${out_iso}" | tr -d ' ')"
+  write_provenance "emit" "x86_64" "images/x86_64.iso" "${h}" "${s}"
+  log "[OK] Built ISO: ${out_iso}"
+}
+
+emit_boot_manifest() {
+  local out="${MANIFEST_DIR}/boot_manifest.json"
+  local k="${ROOT_DIR}/kernel/x86_64/bzImage"
+  local i="${ROOT_DIR}/userland/initramfs.img"
+  local e="${ROOT_DIR}/boot/uefi/EFI/BOOT/BOOTX64.EFI"
+  local g="${ROOT_DIR}/boot/grub/grub.cfg"
+
+  need_file "${k}"; need_file "${i}"; need_file "${e}"; need_file "${g}"
+
+  local kh ih eh gh
+  kh="$(sha256 "${k}")"
+  ih="$(sha256 "${i}")"
+  eh="$(sha256 "${e}")"
+  gh="$(sha256 "${g}")"
+
+  cat > "${out}" <<EOF
+/*
+ * Copyright © 2025 Devin B. Royal.
+ * All Rights Reserved.
+ */
+{
+  "schema": "royalos.boot-manifest.v1",
+  "brand": "RoyalOS",
+  "build_utc": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')",
+  "targets": {
+    "x86_64": {
+      "kernel": { "path": "kernel/x86_64/bzImage", "sha256": "${kh}" },
+      "initramfs": { "path": "userland/initramfs.img", "sha256": "${ih}" },
+      "uefi": { "path": "boot/uefi/EFI/BOOT/BOOTX64.EFI", "sha256": "${eh}" },
+      "grub_cfg": { "path": "boot/grub/grub.cfg", "sha256": "${gh}" },
+      "kernel_cmdline": "console=ttyS0 loglevel=7",
+      "entry": "RoyalOS — GOT UM."
+    }
+  },
+  "integrity": { "hash": "sha256" },
+  "provenance": { "format": "ndjson", "path": "build/provenance/provenance.ndjson" }
+}
+/*
+ * Copyright © 2025 Devin B. Royal.
+ * All Rights Reserved.
+ */
+EOF
+
+  log "[OK] Wrote manifest: ${out}"
+}
+
+clean() {
+  rm -rf "${WORK_DIR}"
+  rm -f "${PROV_DIR}/provenance.ndjson"
+  log "[OK] Cleaned work + provenance log"
+}
+
+cmd="${1:-}"
+target="${2:-x86_64}"
+
+ensure_dirs
+
+case "${cmd}" in
+  build)
+    case "${target}" in
+      x86_64)
+        log "[INFO] Building target: x86_64"
+        : > "${PROV_DIR}/provenance.ndjson"
+        emit_boot_manifest
+        make_iso_x86_64
+        log "[DONE] x86_64 build complete"
+        ;;
+      *)
+        die "Unsupported target: ${target} (supported: x86_64)"
+        ;;
+    esac
+    ;;
+  manifest)
+    emit_boot_manifest
+    ;;
+  clean)
+    clean
+    ;;
+  *)
+    cat <<USAGE
+RoyalOS m3hlan-build
+
+Usage:
+  ./m3hlan-build build x86_64     Build bootable x86_64 ISO
+  ./m3hlan-build manifest         Regenerate boot manifest
+  ./m3hlan-build clean            Remove work dir + provenance log
+
+Dependencies (recommended):
+  - xorriso
+  - mtools
+  - qemu-system-x86_64 (optional, for tools/run-qemu-x86_64.sh)
+
+USAGE
+    exit 2
+    ;;
+esac
+
+# Copyright © 2025 Devin B. Royal.
+# All Rights Reserved.

@@ -1,0 +1,107 @@
+Master prompt for the resonant convergence algorithm
+Below is a regenerated, highly instructive prompt that merges the original specification with the expanded stage logic. Use it as a design spec or feed it into an AI to generate the complete system.
+Design brief
+You are tasked with designing a complete error-handling build orchestration system where a Makefile acts as the central orchestrator and Bash scripts perform the execution of tasks. The system must embody the following requirements, integrating advanced logic per stage and a scalable expansion strategy.
+
+1. Error handling and self-healing
+   - Include robust error detection, structured logging, and retry logic in every Bash script.
+   - Trigger branded recovery rituals on failures (e.g., “GOT UM.”) with a custom error taxonomy (“compile anomaly,” “alignment anomaly,” etc.).
+   - Record repair narratives (what failed, retry attempts, resolution status) with timestamps and provenance hashes.
+
+2. Makefile orchestration
+   - Define clear targets for each convergence stage: sense, align, act, record, resonate, originality, temporal (snapshot/rollback), and docs.
+   - Each target must call its corresponding Bash script (sense.sh, align.sh, etc.).
+   - Track dependencies to rebuild only changed or failed components.
+   - Provide a master target resonance-cycle that orchestrates the full pipeline in order: sense → align → act → record → resonate → originality → snapshot.
+
+3. Originality enforcement
+   - Implement originality.sh to score outputs for novelty, ban clichés, and inject unique brand signatures.
+   - Ensure the originality check runs automatically after each build step or at least post-act and pre-record.
+
+4. Brand integration
+   - Use a custom lexicon in all scripts (e.g., “compile anomaly” instead of “error,” “ritual” for recovery steps).
+   - Embed success rituals and unique identifiers in outputs.
+   - Automatically inject signature markers (code banners, stylized logs, watermarks) into artifacts.
+
+5. Temporal layering
+   - Implement temporal.sh to capture snapshots (“decision trajectories”), rollback points, and alternative futures.
+   - Include a rollback target in the Makefile that restores previous layers while preserving provenance and signatures.
+   - Support branching futures and granular rollbacks (per-stage) as the system evolves.
+
+6. Flagship project seeding
+   - Initialize 10 flagship projects as nodes in the resonance graph via Makefile targets and/or scaffold directories:
+     - Unified Build System
+     - Error Ritual Engine
+     - Lexicon Linter
+     - Signature Banner Injector
+     - Temporal Layer Store
+     - Resonance Graph Visualizer
+     - Originality Governor
+     - Smart Glasses Integration
+     - Healthcare Logistics Optimizer
+     - Brand-Integrated CLI
+
+7. Documentation and auditability
+   - Generate logs with timestamps, branded lexicon, and provenance hashes in every script.
+   - Provide a docs target that compiles logs into a branded, multi-format report (Markdown + JSON summary) with cryptographic signatures.
+
+8. Stage logic expansions (implement these capabilities within each script)
+
+   Sense (signal collection)
+   - System health checks: monitor CPU, memory, disk utilization; fail with branded anomaly if thresholds exceed.
+   - Dependency verification: validate required tools/libraries; log missing dependencies with remediation steps.
+   - Network probes: test connectivity to external APIs/services; include backoff retries and circuit-breaker behavior.
+   - Brand signals: emit branded markers on anomalies; stamp signatures on successful probes.
+
+   Align (objective balancing)
+   - Dynamic weighting: adjust weights based on project priority, recent failures, or cycle history.
+   - Historical learning: incorporate past cycle outcomes to tune current alignment and constraints.
+   - Conflict detection: flag and log tensions (e.g., originality vs reliability); propose resolution strategies.
+   - Visualization hooks: output alignment vectors to a data file for graphing in the Resonance Graph Visualizer.
+
+   Act (interventions)
+   - Artifact transformations: automatically rewrite code/docs to enforce originality; avoid clichés and boilerplate.
+   - Self-healing retries: try alternative strategies (compiler flags, fallback configs, degraded modes).
+   - Signature injection: embed banners, watermarks, and unique identifiers (with brand lexicon and copyright).
+   - Adaptive branching: select intervention paths based on anomaly type and current alignment.
+
+   Record (provenance)
+   - Multi-format logging: write logs in JSON, Markdown, and text; include timestamps and structured fields.
+   - Cryptographic signatures: sign logs with SHA-256 or GPG; record hashes and verification steps.
+   - Audit trails: store decision rationale, retries performed, and final status.
+   - Report generation: compile a branded report at cycle end; include summary metrics and signatures.
+
+   Resonate (harmony scoring)
+   - Complex scoring: combine originality, reliability, brand coherence, and performance signals.
+   - Graph analysis: compute resonance across multiple project nodes; log node-level and global scores.
+   - Threshold alerts: trigger alarms and rituals for low resonance; persist escalation markers.
+   - Adaptive boosts: reweight objectives automatically to restore harmony; log the rationale and outcomes.
+
+   Originality (governor)
+   - Semantic analysis: use NLP-based heuristics to detect clichés and overused patterns.
+   - Corpus comparison: compare artifacts against the project corpus (past cycles or 400+ projects) to ensure uniqueness.
+   - Signature density metrics: quantify brand DNA presence in artifacts; enforce minimum thresholds.
+   - Auto-transformations: rewrite artifacts to exceed originality thresholds; re-run scoring and log the delta.
+
+   Temporal (layering)
+   - Branching futures: support parallel strategy snapshots with unique identifiers and metadata.
+   - Rollback granularity: enable per-stage rollbacks, not just whole-cycle; preserve provenance.
+   - Versioning: tag snapshots with semantic versions and cycle indices.
+   - Timeline visualization: output timeline data for visualization (Resonance Graph Visualizer compatible).
+
+9. Expansion strategy
+   - Start small: add one new check or feature per script per cycle to maintain velocity.
+   - Keep logs branded and consistent across stages and formats.
+   - Use snapshots to experiment safely; roll back when needed.
+   - Treat each expansion as a flagship node in the resonance graph; document connections and influences.
+
+Deliverables:
+- A Makefile with all targets and dependencies defined, including resonance-cycle, originality, snapshot, rollback, and docs.
+- Bash scripts: sense.sh, align.sh, act.sh, record.sh, resonate.sh, originality.sh, temporal.sh — each with robust error handling, branded rituals, signatures, and the stage-specific expansions above.
+- Example output demonstrating branded success rituals, self-healing behavior, originality enforcement, cryptographic provenance, resonance scoring, and temporal snapshots/rollbacks.
+
+The final system should feel like a living ecosystem: Makefile orchestrates, Bash scripts execute, errors heal themselves, originality is enforced, and brand DNA is embedded in every artifact.
+Notes for implementation
+Use tabs in the Makefile for command lines under each target to avoid “missing separator” errors.
+Ensure all scripts are executable and include consistent, branded copyright banners.
+Store logs in logs/ and temporal layers in temporal_layers/ for clean auditability and rollback.

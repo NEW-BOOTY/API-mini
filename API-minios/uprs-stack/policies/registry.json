@@ -1,0 +1,57 @@
+# ---
+# Copyright © 2025 Devin B. Royal. All Rights Reserved.
+# Provenance: Compliance AI API Stack — UPRS Algorithm Implementation
+# License: Proprietary. No redistribution without explicit permission.
+# ---
+{
+  "version": "1.0",
+  "created": "2025-12-19T06:31:36Z",
+  "applies_if": [
+    { "field": "asset.type", "operator": "in", "value": ["dataset", "model", "document", "code"] }
+  ],
+  "policies": [
+    {
+      "id": "copyright-policy-001",
+      "name": "Copyright Risk Policy",
+      "rules": [
+        { "field": "asset.copyright.owner", "operator": "absent", "weight": 0.4, "action": "require-provenance" },
+        { "field": "asset.content_ratio.third_party", "operator": "gt", "value": 0.5, "weight": 0.6, "action": "deny" }
+      ],
+      "actions": ["require-provenance", "deny"]
+    },
+    {
+      "id": "privacy-policy-001",
+      "name": "Privacy Risk Policy",
+      "rules": [
+        { "field": "asset.contains_pii", "operator": "eq", "value": true, "weight": 0.7, "action": "allow-with-safeguards" },
+        { "field": "context.region", "operator": "eq", "value": "EU", "weight": 0.5, "action": "require-dp-impact-assessment" }
+      ],
+      "actions": ["allow-with-safeguards", "require-dp-impact-assessment"]
+    },
+    {
+      "id": "safety-policy-001",
+      "name": "Safety Risk Policy",
+      "rules": [
+        { "field": "asset.safety.flags", "operator": "contains_any", "value": ["harm", "violence"], "weight": 0.9, "action": "deny" }
+      ],
+      "actions": ["deny"]
+    },
+    {
+      "id": "governance-policy-001",
+      "name": "Governance Risk Policy",
+      "rules": [
+        { "field": "context.approvals", "operator": "lt", "value": 1, "weight": 0.6, "action": "require-approval" }
+      ],
+      "actions": ["require-approval"]
+    },
+    {
+      "id": "operational-policy-001",
+      "name": "Operational Risk Policy",
+      "rules": [
+        { "field": "context.runtime.secure_mode", "operator": "eq", "value": false, "weight": 0.5, "action": "require-secure-mode" },
+        { "field": "context.runtime.uptime_hours", "operator": "lt", "value": 24, "weight": 0.3, "action": "allow-with-safeguards" }
+      ],
+      "actions": ["require-secure-mode", "allow-with-safeguards"]
+    }
+  ]
+}

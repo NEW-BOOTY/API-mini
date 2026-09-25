@@ -1,0 +1,40 @@
+{
+  "units": [
+    {
+      "id": "claim-001",
+      "subject": "hospital-bed-capacity",
+      "claim": "Ward A capacity is 20 beds.",
+      "assertion": 20,
+      "confidence": 0.9,
+      "evidence": [{"source_type": "official_report", "ref": "facilities-audit-2026"}],
+      "parents": []
+    },
+    {
+      "id": "claim-002",
+      "subject": "hospital-bed-capacity",
+      "claim": "Ward A capacity is 21 beds after renovation.",
+      "assertion": 21,
+      "confidence": 0.7,
+      "evidence": [{"source_type": "news", "ref": "local-gazette-2026"}],
+      "parents": ["claim-001"]
+    },
+    {
+      "id": "claim-003",
+      "subject": "oxygen-supply-adequate",
+      "claim": "Oxygen supply is adequate for peak demand.",
+      "assertion": true,
+      "confidence": 0.6,
+      "evidence": [{"source_type": "anecdote", "ref": "staff-interview"}],
+      "parents": []
+    },
+    {
+      "id": "claim-004",
+      "subject": "oxygen-supply-adequate",
+      "claim": "Oxygen supply is NOT adequate for peak demand.",
+      "assertion": false,
+      "confidence": 0.8,
+      "evidence": [{"source_type": "peer_reviewed", "ref": "capacity-study-2026"}],
+      "parents": []
+    }
+  ]
+}

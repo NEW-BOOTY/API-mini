@@ -1,0 +1,18 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+[package]
+name = "genesis_mind"
+version = "1.0.0"
+edition = "2021"
+description = "Emergent algorithm synthesizer — generates new algorithms from fused behavioral genomes."
+license = "Proprietary"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

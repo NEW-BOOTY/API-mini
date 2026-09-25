@@ -1,0 +1,6 @@
+actions:
+  monitor: {cooldown_s: 0}
+  step_up_auth: {mfa: true}
+  quarantine: {content_hold: true, review_queue: "data/label_queue"}
+  takedown: {notify_platform: true}
+  escalate: {soar_integration: true}

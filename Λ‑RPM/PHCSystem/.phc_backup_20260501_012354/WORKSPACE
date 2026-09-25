@@ -1,0 +1,2 @@
+workspace(name = "phcsystem")
+# No external dependencies required for pure Java.

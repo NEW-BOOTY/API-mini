@@ -1,0 +1,7 @@
+source,target,weight
+api,auth,0.9
+checkout,api,0.8
+billing,checkout,0.75
+mobile,api,0.5
+alerts,billing,0.4
+dashboard,api,0.3

@@ -1,0 +1,16 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+user,item,action,rating,timestamp
+alice,java-security-course,view,4,2026-05-01T10:00:00Z
+alice,distributed-build-book,buy,5,2026-05-01T10:05:00Z
+alice,cloudflare-workers-guide,view,3,2026-05-01T10:10:00Z
+bob,java-security-course,buy,5,2026-05-01T10:15:00Z
+bob,kubernetes-hardening-lab,view,4,2026-05-01T10:20:00Z
+bob,distributed-build-book,view,4,2026-05-01T10:25:00Z
+carol,cloudflare-workers-guide,buy,5,2026-05-01T10:30:00Z
+carol,edge-observability-kit,view,4,2026-05-01T10:35:00Z
+carol,kubernetes-hardening-lab,buy,5,2026-05-01T10:40:00Z
+devin,java-security-course,view,5,2026-05-01T10:45:00Z
+devin,distributed-build-book,view,5,2026-05-01T10:50:00Z
+# End of file. © 2026 Devin B. Royal. All rights reserved.

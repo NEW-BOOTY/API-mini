@@ -1,0 +1,6 @@
+{"_copyright":"Copyright (c) 2026 Devin B. Royal. All rights reserved. Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited. Proprietary and confidential."}
+{"id":"evt-1","entity":"acct-7","version":1,"updated_at":"2026-05-02T10:00:00Z","source":"edge","payload":{"plan":"pro","status":"active"}}
+{"id":"evt-2","entity":"acct-7","version":2,"updated_at":"2026-05-02T10:01:00Z","source":"core","payload":{"plan":"enterprise","status":"active"}}
+{"id":"evt-3","entity":"acct-8","version":1,"updated_at":"2026-05-02T10:01:30Z","source":"edge","payload":{"plan":"starter","status":"trial"}}
+{"id":"evt-4","entity":"acct-8","version":1,"updated_at":"2026-05-02T10:01:30Z","source":"partner","payload":{"plan":"starter","status":"trial","region":"us"}}
+{"_footer":"End of file. © 2026 Devin B. Royal. All rights reserved."}

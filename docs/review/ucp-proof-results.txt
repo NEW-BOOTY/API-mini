@@ -1,0 +1,88 @@
+{
+  "status": "pass",
+  "total_checks": 7,
+  "passed": 7,
+  "failed": 0,
+  "warnings": [],
+  "capabilities_verified": [
+    "reality",
+    "intelligence",
+    "compute",
+    "trust",
+    "evolution",
+    "civilization",
+    "knowledge"
+  ],
+  "capabilities_simulated": [
+    "ed25519_signature_if_no_cryptography_lib"
+  ],
+  "capabilities_not_available": [
+    "api_server_full_stack",
+    "web_dashboard_live_serve"
+  ],
+  "production_ready": true,
+  "reason": "all mandatory local proofs passed",
+  "runtime": {
+    "python": "3.13.15",
+    "platform": "macOS-15.8-x86_64-i386-64bit-Mach-O",
+    "timestamp_unix": 1789942141.516284
+  },
+  "results": [
+    {
+      "layer": "reality",
+      "passed": true,
+      "detail": {
+        "steps_executed": 20,
+        "entity_count": 6
+      }
+    },
+    {
+      "layer": "intelligence",
+      "passed": true,
+      "detail": {
+        "task_order": [
+          "design-api",
+          "secure-api",
+          "deploy-api"
+        ]
+      }
+    },
+    {
+      "layer": "compute",
+      "passed": true,
+      "detail": {
+        "selected_backend": "local_cpu"
+      }
+    },
+    {
+      "layer": "trust",
+      "passed": true,
+      "detail": {
+        "score": 100,
+        "policy_decision": "allow"
+      }
+    },
+    {
+      "layer": "evolution",
+      "passed": true,
+      "detail": {
+        "finding_count": 9
+      }
+    },
+    {
+      "layer": "civilization",
+      "passed": true,
+      "detail": {
+        "stability_score": 69.12
+      }
+    },
+    {
+      "layer": "knowledge",
+      "passed": true,
+      "detail": {
+        "unit_count": 4,
+        "contradiction_count": 1
+      }
+    }
+  ]
+}

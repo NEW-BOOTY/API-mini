@@ -1,0 +1,188 @@
+{
+  "python": {
+    "checked": 398,
+    "failures": [
+      {
+        "file": "API-minios/enterprise_automation_filled/enterprise_os_root/modules/HackPulse/model.py",
+        "line": 1,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/quantum_saas_platform/QUANTUM/quantum_operations.py",
+        "line": 1,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      },
+      {
+        "file": "API-minios/devin-enterprise-aifc-api/python/src/main.py",
+        "line": 1,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/Privacy-Preserving AI Algorithms/federated_learning_optimizer.py",
+        "line": 56,
+        "error": "positional argument follows keyword argument"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/test_files/test_federated.py",
+        "line": 4,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/test_files/test_diff_privacy.py",
+        "line": 2,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/test_files/test_anomaly.py",
+        "line": 2,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/test_files/test_explainer.py",
+        "line": 3,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/test_files/test_visual_explainer.py",
+        "line": 2,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/RoyalSecureAI/test_files/test_vuln_patcher.py",
+        "line": 2,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "API-minios/InfiniteEquationApiApplication/enterprise-api-monetization-kit/devin-enterprise-aifc-api/python/src/main.py",
+        "line": 1,
+        "error": "invalid syntax"
+      },
+      {
+        "file": "services/apis/anomaly_scorer_api.py",
+        "line": 31,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      },
+      {
+        "file": "services/apis/retention_planner_api.py",
+        "line": 30,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      },
+      {
+        "file": "services/algorithms/anomaly_scorer/scorer.py",
+        "line": 27,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      },
+      {
+        "file": "services/algorithms/retention_planner/planner.py",
+        "line": 17,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      },
+      {
+        "file": "services/meta/generator.py",
+        "line": 47,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      },
+      {
+        "file": "services/scripts/license_check.py",
+        "line": 18,
+        "error": "invalid character '\u00a9' (U+00A9)"
+      }
+    ]
+  },
+  "shell": {
+    "checked": 327,
+    "failures": [
+      {
+        "file": "API-minios/mimic_objects_rw/sentinelforge/phase123.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/mimic_objects_rw/sentinelforge/sentinelforge_master_upgrade.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/mimic_objects_rw/royal_heal_saas/scripts/build_royal_heal.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/enterprise_automation_filled/tsschecker/ltmain.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/enterprise_automation_filled/get_paid/Entrprise_BashScripts/Enterprise-OS-Project-Manifest-v1.0.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/enterprise_automation_filled/get_paid/Entrprise_BashScripts/Enterprise-OS-GodMode-BuildSystem-v1.0.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/enterprise_automation_filled/get_paid/Entrprise_BashScripts/Enterprise-OS-v4.3.sh",
+        "error": "bash syntax check failed"
+      },
+      {
+        "file": "API-minios/threatsuite/ThreatShield Bootstrapper/threatshield_bootstrapper.sh",
+        "error": "bash syntax check failed"
+      }
+    ]
+  },
+  "manifest_paths": [
+    {
+      "module": "api-factory-core",
+      "path": ".",
+      "exists": true
+    },
+    {
+      "module": "generated-apis",
+      "path": "generated_apis",
+      "exists": true
+    },
+    {
+      "module": "polyglot-algorithm-suite",
+      "path": "polyglot_algorithm_suite",
+      "exists": false
+    },
+    {
+      "module": "enterprise-provenance-api",
+      "path": "Enterprise Provenance API\u2122",
+      "exists": false
+    },
+    {
+      "module": "compliance-ai-api",
+      "path": "Compliance AI API",
+      "exists": false
+    },
+    {
+      "module": "governance-ecosystem",
+      "path": "Governance_ecosystem",
+      "exists": false
+    },
+    {
+      "module": "superior-polyglot-rsi",
+      "path": "SuperiorPolyglotRSI",
+      "exists": false
+    },
+    {
+      "module": "uprs-algorithm",
+      "path": "UPRS_Algorithm",
+      "exists": false
+    },
+    {
+      "module": "my-sovereign-api",
+      "path": "my-sovereign-api",
+      "exists": false
+    },
+    {
+      "module": "governance-api",
+      "path": "services/governance_api",
+      "exists": true
+    },
+    {
+      "module": "api-gateway",
+      "path": "services/api_gateway",
+      "exists": true
+    }
+  ],
+  "generated_projects": 43,
+  "algorithm_directories": 37
+}

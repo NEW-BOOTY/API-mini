@@ -1,0 +1,65 @@
+Auto-generated analysis manifest
+
+Total files: 51
+Top-level entries: __MACOSX, analysis_manifest.txt, threatsuite
+
+File type counts:
+.py: 30
+.sh: 7
+.yml: 3
+<noext>: 3
+.py : 3
+.md: 2
+.txt: 1
+.log: 1
+.sha1: 1
+
+Python files sample:
+threatsuite/models/nlp/phish_classifier.py
+threatsuite/models/nlp/._phish_classifier.py
+threatsuite/models/nlp/sentiment_toxicity.py
+threatsuite/models/nlp/._sentiment_toxicity.py
+threatsuite/models/nlp/impersonation_detector.py
+threatsuite/models/nlp/._impersonation_detector.py
+threatsuite/models/nlp/url_reputation.py
+threatsuite/models/nlp/._url_reputation.py
+threatsuite/models/uba/isolation_forest_detector.py
+threatsuite/models/uba/._isolation_forest_detector.py
+threatsuite/models/uba/sequence_anomaly.py
+threatsuite/models/uba/._sequence_anomaly.py
+threatsuite/models/deepfake/fusion_detector.py
+threatsuite/models/deepfake/._fusion_detector.py
+threatsuite/models/meta/meta_learner.py 
+threatsuite/models/meta/._meta_learner.py 
+threatsuite/models/meta/meta_learner.py
+threatsuite/models/meta/._meta_learner.py
+threatsuite/models/provenance/checker.py
+threatsuite/models/provenance/._checker.py
+threatsuite/models/crypto/pq_hooks.py
+threatsuite/models/crypto/._pq_hooks.py
+__MACOSX/threatsuite/models/nlp/._phish_classifier.py
+__MACOSX/threatsuite/models/nlp/._sentiment_toxicity.py
+__MACOSX/threatsuite/models/nlp/._impersonation_detector.py
+__MACOSX/threatsuite/models/nlp/._url_reputation.py
+__MACOSX/threatsuite/models/uba/._isolation_forest_detector.py
+__MACOSX/threatsuite/models/uba/._sequence_anomaly.py
+__MACOSX/threatsuite/models/deepfake/._fusion_detector.py
+__MACOSX/threatsuite/models/meta/._meta_learner.py 
+__MACOSX/threatsuite/models/meta/._meta_learner.py
+__MACOSX/threatsuite/models/provenance/._checker.py
+__MACOSX/threatsuite/models/crypto/._pq_hooks.py
+
+Build references:
+
+
+Added files:
+.dockerignore
+.github/workflows/ci.yaml
+Dockerfile
+README.md
+app/__init__.py
+app/main.py
+app/utils/runner.py
+requirements.txt
+run_local.sh
+security/scan_secrets.py

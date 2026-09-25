@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+name: "log_retention_planner"
+version: "1.0.0"
+description: "Real-world log_retention_planner algorithm and API."
+language: "Bash"
+base_url: "http://localhost:N/A (CLI)api_wrapper.sh"
+example_request: |
+  { "sample": "data" }
+example_response: |
+  { "result": "success" }
+pricing: "Free tier: 1000 req/day. Pro: $0.01/request."
+# End of file. © 2026 Devin B. Royal. All rights reserved.

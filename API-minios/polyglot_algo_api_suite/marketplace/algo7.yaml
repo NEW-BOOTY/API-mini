@@ -1,0 +1,10 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved. Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited. Proprietary and confidential.
+name: "Algorithm 7 API"
+description: "Polyglot API 7 from suite"
+version: "1.0.0"
+base_url: "http://localhost:8007"
+auth: "Header X-License-Key required"
+example_request: {}
+example_response: {}
+pricing: "Free tier: 1000 req/month. Pro: $0.001/req"
+# End of file. © 2026 Devin B. Royal. All rights reserved.

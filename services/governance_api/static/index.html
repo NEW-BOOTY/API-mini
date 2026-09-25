@@ -1,0 +1,156 @@
+<!--
+  Copyright © Devin B. Royal. All Rights Reserved.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Factory SPOS</title>
+  <style>
+    :root { color-scheme: light; --ink:#1c2430; --muted:#647084; --line:#d7dce5; --ok:#147a46; --warn:#9a5b00; --bad:#b42318; --bg:#f6f7f9; --panel:#ffffff; --accent:#155eef; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+    header { height:64px; display:flex; align-items:center; justify-content:space-between; padding:0 24px; background:#ffffff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:3; }
+    h1 { font-size:20px; margin:0; font-weight:700; }
+    main { max-width:1480px; margin:0 auto; padding:22px; }
+    .grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+    .span2 { grid-column:span 2; }
+    .span4 { grid-column:span 4; }
+    section { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:16px; min-width:0; }
+    h2 { font-size:14px; margin:0 0 12px; color:#303a49; }
+    .metric { font-size:30px; font-weight:750; }
+    .muted { color:var(--muted); font-size:12px; }
+    button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:6px; padding:8px 10px; cursor:pointer; font-weight:650; }
+    button.primary { background:var(--accent); color:white; border-color:var(--accent); }
+    button + button { margin-left:6px; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    th, td { text-align:left; border-bottom:1px solid var(--line); padding:8px; vertical-align:top; }
+    th { color:var(--muted); font-weight:700; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:12px; }
+    .status { display:inline-flex; align-items:center; gap:6px; font-weight:700; }
+    .dot { width:8px; height:8px; border-radius:50%; background:var(--ok); display:inline-block; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    input, select { border:1px solid var(--line); border-radius:6px; padding:8px 10px; min-width:160px; }
+    pre { white-space:pre-wrap; word-break:break-word; background:#111827; color:#e5e7eb; border-radius:8px; padding:12px; max-height:260px; overflow:auto; }
+    @media (max-width: 900px) { .grid { grid-template-columns:1fr; } .span2, .span4 { grid-column:span 1; } header { padding:0 14px; } main { padding:14px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Software Production Operating System</h1>
+    <div class="toolbar">
+      <button class="primary" onclick="action('/api/actions/heal')">Heal</button>
+      <button onclick="refresh()">Refresh</button>
+    </div>
+  </header>
+  <main class="grid">
+    <section><h2>Factory Health</h2><div class="metric" id="health">-</div><div class="muted">engineer / regenerator heartbeat</div></section>
+    <section><h2>Modules</h2><div class="metric" id="modules">0</div><div class="muted">registered products</div></section>
+    <section><h2>Security</h2><div class="metric" id="security">0</div><div class="muted">active findings</div></section>
+    <section><h2>Queue</h2><div class="metric" id="jobs">0</div><div class="muted">queued worker jobs</div></section>
+    <section class="span2">
+      <h2>Generate API</h2>
+      <div class="toolbar">
+        <input id="apiName" placeholder="API name" value="Commercial Example API">
+        <select id="language"><option>python</option><option>java</option></select>
+        <button class="primary" onclick="generate()">Generate</button>
+      </div>
+    </section>
+    <section class="span2">
+      <h2>Module Actions</h2>
+      <div class="toolbar">
+        <input id="moduleName" placeholder="module name">
+        <button onclick="moduleAction('build')">Build</button>
+        <button onclick="moduleAction('test')">Test</button>
+        <button onclick="moduleAction('deploy')">Deploy</button>
+        <button onclick="moduleAction('attest')">Attest</button>
+        <button onclick="moduleAction('compliance')">Export</button>
+        <button onclick="moduleAction('release')">Release</button>
+        <button onclick="moduleAction('security-scan')">Scan</button>
+        <button onclick="moduleAction('discover-endpoints')">Discover</button>
+        <button onclick="moduleAction('zero-trust')">Zero Trust</button>
+        <button class="primary" onclick="moduleAction('productize')">Productize</button>
+        <button onclick="queueJob()">Queue</button>
+      </div>
+    </section>
+    <section class="span2">
+      <h2>Verification Portal</h2>
+      <div class="toolbar">
+        <input id="artifactPath" placeholder="release or attestation path">
+        <button class="primary" onclick="verifyArtifact()">Verify</button>
+        <button onclick="moduleAction('publish')">Publish</button>
+        <button onclick="invoice()">Invoice</button>
+        <button onclick="action('/api/actions/legal-generate')">Legal</button>
+        <button onclick="action('/api/actions/gateway-policy')">Gateway Policy</button>
+      </div>
+    </section>
+    <section class="span4"><h2>Modules & Generated APIs</h2><div id="moduleTable"></div></section>
+    <section class="span2"><h2>Policy Violations</h2><div id="policyTable"></div></section>
+    <section class="span2"><h2>Security Findings</h2><div id="securityTable"></div></section>
+    <section class="span2"><h2>Endpoint Discovery</h2><div id="endpointTable"></div></section>
+    <section class="span2"><h2>Marketplace</h2><div id="marketTable"></div></section>
+    <section class="span2"><h2>Workers & Queues</h2><div id="jobTable"></div></section>
+    <section class="span2"><h2>Releases & Products</h2><div id="releaseTable"></div></section>
+    <section class="span2"><h2>Billing & Invoices</h2><div id="invoiceTable"></div></section>
+    <section class="span2"><h2>Verification Events</h2><div id="verificationTable"></div></section>
+    <section class="span2"><h2>Zero Trust</h2><div id="zeroTrustTable"></div></section>
+    <section class="span2"><h2>Legal Package</h2><div id="legalTable"></div></section>
+    <section class="span2"><h2>Quarantine Center</h2><div id="quarantineTable"></div></section>
+    <section class="span4"><h2>Action Output</h2><pre id="output">Ready.</pre></section>
+  </main>
+  <script>
+    const headers = {'Content-Type': 'application/json', 'X-API-Key': localStorage.getItem('governance_api_key') || 'dev-governance-key'};
+    async function getJSON(url){ const r = await fetch(url, {headers}); return await r.json(); }
+    async function postJSON(url, data={}){ const r = await fetch(url, {method:'POST', headers, body:JSON.stringify(data)}); return await r.json(); }
+    function table(rows, cols){
+      if(!rows || !rows.length) return '<div class="muted">No records.</div>';
+      return '<table><thead><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+rows.slice(0,80).map(row=>'<tr>'+cols.map(c=>`<td><code>${String(row[c] ?? '').slice(0,140)}</code></td>`).join('')+'</tr>').join('')+'</tbody></table>';
+    }
+    async function refresh(){
+      const status = await getJSON('/api/status');
+      document.getElementById('health').innerHTML = '<span class="status"><span class="dot"></span>OK</span>';
+      document.getElementById('modules').textContent = status.modules || 0;
+      document.getElementById('security').textContent = status.security_findings || 0;
+      document.getElementById('jobs').textContent = status.jobs || 0;
+      const modules = await getJSON('/api/modules');
+      document.getElementById('moduleTable').innerHTML = table(modules.modules, ['name','path','language','build_status','test_status','deployment_status','license']);
+      const policy = await getJSON('/api/policy');
+      document.getElementById('policyTable').innerHTML = table(policy.violations, ['module','rule','severity','message','suggestion']);
+      const security = await getJSON('/api/security');
+      document.getElementById('securityTable').innerHTML = table(security.findings, ['module','category','severity','message','suggestion']);
+      const endpoints = await getJSON('/api/endpoints');
+      document.getElementById('endpointTable').innerHTML = table(endpoints.endpoints, ['module','method','route','auth_required','documented','shadow']);
+      const market = await getJSON('/api/marketplace');
+      document.getElementById('marketTable').innerHTML = table(market.items, ['module','category','price','status','summary']);
+      const jobs = await getJSON('/api/jobs');
+      document.getElementById('jobTable').innerHTML = table(jobs.jobs, ['id','job_type','module','status','updated_at']);
+      const releases = await getJSON('/api/releases');
+      document.getElementById('releaseTable').innerHTML = table([...(releases.products || []), ...(releases.releases || [])], ['module','path','checksum','created_at']);
+      const invoices = await getJSON('/api/invoices');
+      document.getElementById('invoiceTable').innerHTML = table(invoices.invoices, ['id','tenant_id','amount','currency','status','path']);
+      const verification = await getJSON('/api/verification');
+      document.getElementById('verificationTable').innerHTML = table(verification.events, ['artifact_path','status','created_at']);
+      const zero = await getJSON('/api/zero-trust');
+      document.getElementById('zeroTrustTable').innerHTML = table([...(zero.reports || []), ...(zero.gateway_policies || [])], ['module','name','status','path','checksum']);
+      const legal = await getJSON('/api/legal');
+      document.getElementById('legalTable').innerHTML = table(legal.documents, ['name','version','path','checksum']);
+      const quarantine = await getJSON('/api/quarantine');
+      document.getElementById('quarantineTable').innerHTML = table(quarantine.items, ['path','category','reason','decision']);
+    }
+    async function action(url, data={}){ const result = await postJSON(url, data); document.getElementById('output').textContent = JSON.stringify(result, null, 2); await refresh(); }
+    async function generate(){ await action('/api/actions/generate', {name:document.getElementById('apiName').value, language:document.getElementById('language').value}); }
+    async function moduleAction(kind){
+      const module = document.getElementById('moduleName').value;
+      await action('/api/actions/'+kind, {module});
+    }
+    async function queueJob(){
+      const module = document.getElementById('moduleName').value;
+      await action('/api/actions/queue', {module, job_type:'productize'});
+    }
+    async function verifyArtifact(){ await action('/api/actions/verify', {path:document.getElementById('artifactPath').value}); }
+    async function invoice(){ await action('/api/actions/invoice', {tenant:'platform'}); }
+    refresh(); setInterval(refresh, 5000);
+  </script>
+</body>
+</html>

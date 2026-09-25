@@ -1,0 +1,323 @@
+name: JAVA1KIND™ CI/CD Pipeline
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+
+on:
+  push:
+    branches: [main, develop, release/*]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  PYTHON_VERSION: "3.13"
+  NODE_VERSION: "24"
+  RUST_TOOLCHAIN: stable
+
+jobs:
+
+  # ── Job 1: RoyalUnifiedPlatform Tests ────────────────────────────────────
+  royal-unified-platform:
+    name: RoyalUnifiedPlatform — Tests (Python ${{ env.PYTHON_VERSION }})
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: API-minios/RoyalUnifiedPlatform
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: services/api-gateway/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r services/api-gateway/requirements.txt
+
+      - name: Run test suite (core + enhanced)
+        env:
+          JWT_SECRET: "ci-test-secret-placeholder-must-be-48-chars-long"
+          EXPORT_SIGNING_SECRET: "ci-export-signing-secret-placeholder-48chars-long"
+          ADMIN_BOOTSTRAP_PASSWORD: "CITestPassword123!"
+          ENVIRONMENT: "development"
+        run: |
+          PYTHONPATH=services/api-gateway python -m pytest tests/ \
+            --tb=short -q --junit-xml=test-results/rup-results.xml
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rup-test-results
+          path: API-minios/RoyalUnifiedPlatform/test-results/
+
+  # ── Job 2: RoyalSecureAI Tests ───────────────────────────────────────────
+  royal-secure-ai:
+    name: RoyalSecureAI — Tests (Python ${{ env.PYTHON_VERSION }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install dependencies
+        run: pip install pytest networkx numpy scipy
+
+      - name: Run RoyalSecureAI test suite
+        working-directory: API-minios/RoyalSecureAI
+        run: |
+          python -m pytest test_files/test_royal_secure_ai_suite.py \
+            --tb=short -q --junit-xml=../../test-results/rsai-results.xml
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rsai-test-results
+          path: test-results/
+
+  # ── Job 3: Polyglot Suite Tests ──────────────────────────────────────────
+  polyglot-suite:
+    name: Polyglot Suite — Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Python test dependencies
+        run: pip install pytest
+
+      - name: Run Algo1 (Python anomaly scorer) tests
+        run: |
+          python -m pytest API-minios/polyglot_algo_api_suite/tests/test_algo1_anomaly.py \
+            --tb=short -q --junit-xml=test-results/poly-algo1-results.xml
+
+      - name: Set up Rust ${{ env.RUST_TOOLCHAIN }}
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            API-minios/polyglot_algo_api_suite/algorithms/algo4_dedup_stream/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('API-minios/polyglot_algo_api_suite/algorithms/algo4_dedup_stream/Cargo.lock') }}
+
+      - name: Build Algo4 (Rust dedup stream)
+        working-directory: API-minios/polyglot_algo_api_suite/algorithms/algo4_dedup_stream
+        run: cargo build --release
+
+      - name: Run Algo4 smoke test
+        working-directory: API-minios/polyglot_algo_api_suite/algorithms/algo4_dedup_stream
+        run: |
+          echo '{"id":"evt1","timestamp":1000,"payload":"hello"}' | ./target/release/dedup_stream
+          echo '{"id":"evt2","timestamp":2000,"payload":"world"}' | ./target/release/dedup_stream
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+
+      - name: Build + smoke test Algo2 (Go priority engine)
+        working-directory: API-minios/polyglot_algo_api_suite/algorithms/algo2_priority_engine
+        run: |
+          go build -o priority_engine .
+          echo '[{"id":"t1","impact":0.9,"urgency":0.8,"effort":0.3,"confidence":0.95}]' > /tmp/tasks.json
+          ./priority_engine -input /tmp/tasks.json
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: polyglot-test-results
+          path: test-results/
+
+  # ── Job 4: Provenance API Tests ──────────────────────────────────────────
+  provenance-api:
+    name: Provenance API — Tests (Node.js ${{ env.NODE_VERSION }})
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: API-minios/Provenance-API/provenance-api
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: API-minios/Provenance-API/provenance-api/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run route integration tests
+        run: node --test tests/routes.test.mjs
+
+  # ── Job 5: Factory Scan ──────────────────────────────────────────────────
+  factory-scan:
+    name: API Factory — Code Scan
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install PyYAML (for factory scan)
+        run: pip install pyyaml
+
+      - name: Run factory code-only scan
+        run: bash factory_scan.sh --code-only
+
+      - name: Upload scan report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-scan-report
+          path: .factory_state/reports/
+
+  # ── Job 6: Security — Secrets Scan ───────────────────────────────────────
+  secrets-scan:
+    name: Security — Secrets Detection
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan for secrets
+        uses: trufflesecurity/trufflehog@main
+        with:
+          path: ./
+          base: ${{ github.event.repository.default_branch }}
+          head: HEAD
+          extra_args: --only-verified
+
+  # ── Job 7: Python Dependency Audit ───────────────────────────────────────
+  dependency-audit:
+    name: Security — Python Dependency Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install pip-audit
+        run: pip install pip-audit
+
+      - name: Audit RoyalUnifiedPlatform dependencies
+        run: pip-audit -r API-minios/RoyalUnifiedPlatform/services/api-gateway/requirements.txt --strict
+        continue-on-error: true  # Report findings without blocking
+
+      - name: Audit Aura-7 Python dependencies
+        run: |
+          pip-audit -r API-minios/Aura7Engine/Cipher-Proposal-main/src/python/requirements.txt
+        continue-on-error: true
+
+  # ── Job 8: Generate SBOM ─────────────────────────────────────────────────
+  generate-sbom:
+    name: Generate SBOMs
+    runs-on: ubuntu-latest
+    needs: [royal-unified-platform, provenance-api, polyglot-suite]
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ env.PYTHON_VERSION }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install CycloneDX
+        run: pip install cyclonedx-bom
+
+      - name: Generate RUP SBOM
+        run: |
+          pip install -r API-minios/RoyalUnifiedPlatform/services/api-gateway/requirements.txt
+          cyclonedx-py environment -o sboms/royal-unified-platform-sbom.json --format json
+        continue-on-error: true
+
+      - name: Upload SBOMs
+        uses: actions/upload-artifact@v4
+        with:
+          name: sboms
+          path: sboms/
+
+  # ── Job 9: Factory Attestation ───────────────────────────────────────────
+  attest:
+    name: Factory Attestation
+    runs-on: ubuntu-latest
+    needs: [royal-unified-platform, provenance-api, polyglot-suite, royal-secure-ai]
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Attest all modules
+        env:
+          FACTORY_ATTESTATION_KEY: ${{ secrets.FACTORY_ATTESTATION_KEY }}
+        run: |
+          bash factory_attest.sh --module api-factory-core --path .
+          bash factory_attest.sh --module generated-apis --path generated_apis
+
+      - name: Upload attestations
+        uses: actions/upload-artifact@v4
+        with:
+          name: attestations
+          path: .factory_state/attestations/
+
+  # ── Summary Job ──────────────────────────────────────────────────────────
+  ci-summary:
+    name: CI Summary
+    runs-on: ubuntu-latest
+    needs:
+      - royal-unified-platform
+      - royal-secure-ai
+      - polyglot-suite
+      - provenance-api
+      - factory-scan
+    if: always()
+
+    steps:
+      - name: Report CI status
+        run: |
+          echo "=== JAVA1KIND™ CI Pipeline Results ==="
+          echo "RoyalUnifiedPlatform: ${{ needs.royal-unified-platform.result }}"
+          echo "RoyalSecureAI:        ${{ needs.royal-secure-ai.result }}"
+          echo "Polyglot Suite:       ${{ needs.polyglot-suite.result }}"
+          echo "Provenance API:       ${{ needs.provenance-api.result }}"
+          echo "Factory Scan:         ${{ needs.factory-scan.result }}"
+          echo ""
+          echo "Copyright © 2026 Devin B. Royal. All Rights Reserved."

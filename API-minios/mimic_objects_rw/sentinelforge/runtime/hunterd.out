@@ -1,0 +1,56 @@
+[2026-05-06T21:03:04-0500] [ERROR] Refusing placeholder target: https://example.com
+[2026-05-06T21:19:37-0500] [INFO] SentinelForge Autonomous Hunter online. interval=120s threshold=50
+[2026-05-06T21:19:37-0500] [INFO] Hunting cycle 1 started.
+[2026-05-06T21:19:38-0500] [WARN] Hunting cycle 1 exited with code 127. backoff=240s drift_count=0
+[2026-05-06T21:23:38-0500] [INFO] Hunting cycle 2 started.
+[2026-05-06T21:23:39-0500] [WARN] Hunting cycle 2 exited with code 127. backoff=480s drift_count=0
+[2026-05-06T21:31:39-0500] [INFO] Hunting cycle 3 started.
+[2026-05-06T21:31:40-0500] [WARN] Hunting cycle 3 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T21:46:40-0500] [INFO] Hunting cycle 4 started.
+[2026-05-06T21:46:41-0500] [WARN] Hunting cycle 4 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T22:01:41-0500] [INFO] Hunting cycle 5 started.
+[2026-05-06T22:01:42-0500] [WARN] Hunting cycle 5 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T22:16:43-0500] [INFO] Hunting cycle 6 started.
+[2026-05-06T22:16:43-0500] [WARN] Hunting cycle 6 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T22:31:44-0500] [INFO] Hunting cycle 7 started.
+[2026-05-06T22:31:44-0500] [WARN] Hunting cycle 7 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T22:46:45-0500] [INFO] Hunting cycle 8 started.
+[2026-05-06T22:46:45-0500] [WARN] Hunting cycle 8 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T23:28:44-0500] [INFO] Hunting cycle 9 started.
+[2026-05-06T23:28:45-0500] [WARN] Hunting cycle 9 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T23:43:46-0500] [INFO] Hunting cycle 10 started.
+[2026-05-06T23:43:47-0500] [WARN] Hunting cycle 10 exited with code 127. backoff=900s drift_count=0
+[2026-05-06T23:58:47-0500] [INFO] Hunting cycle 11 started.
+[2026-05-06T23:58:48-0500] [WARN] Hunting cycle 11 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T00:13:48-0500] [INFO] Hunting cycle 12 started.
+[2026-05-07T00:13:49-0500] [WARN] Hunting cycle 12 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T00:28:49-0500] [INFO] Hunting cycle 13 started.
+[2026-05-07T00:28:50-0500] [WARN] Hunting cycle 13 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T00:43:50-0500] [INFO] Hunting cycle 14 started.
+[2026-05-07T00:43:51-0500] [WARN] Hunting cycle 14 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T01:02:20-0500] [INFO] Hunting cycle 15 started.
+[2026-05-07T01:02:21-0500] [WARN] Hunting cycle 15 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T01:17:22-0500] [INFO] Hunting cycle 16 started.
+[2026-05-07T01:17:23-0500] [WARN] Hunting cycle 16 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T01:32:24-0500] [INFO] Hunting cycle 17 started.
+[2026-05-07T01:32:25-0500] [WARN] Hunting cycle 17 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T01:47:25-0500] [INFO] Hunting cycle 18 started.
+[2026-05-07T01:47:26-0500] [WARN] Hunting cycle 18 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T02:02:26-0500] [INFO] Hunting cycle 19 started.
+[2026-05-07T02:02:27-0500] [WARN] Hunting cycle 19 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T02:17:27-0500] [INFO] Hunting cycle 20 started.
+[2026-05-07T02:17:28-0500] [WARN] Hunting cycle 20 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T02:32:28-0500] [INFO] Hunting cycle 21 started.
+[2026-05-07T02:32:29-0500] [WARN] Hunting cycle 21 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T03:36:30-0500] [INFO] Hunting cycle 22 started.
+[2026-05-07T03:36:31-0500] [WARN] Hunting cycle 22 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T10:46:29-0500] [INFO] Hunting cycle 23 started.
+[2026-05-07T10:46:35-0500] [WARN] Hunting cycle 23 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T11:01:35-0500] [INFO] Hunting cycle 24 started.
+[2026-05-07T11:01:36-0500] [WARN] Hunting cycle 24 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T12:11:43-0500] [INFO] Hunting cycle 25 started.
+[2026-05-07T12:11:44-0500] [WARN] Hunting cycle 25 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T12:26:44-0500] [INFO] Hunting cycle 26 started.
+[2026-05-07T12:26:45-0500] [WARN] Hunting cycle 26 exited with code 127. backoff=900s drift_count=0
+[2026-05-07T12:41:45-0500] [INFO] Hunting cycle 27 started.
+[2026-05-07T12:41:46-0500] [WARN] Hunting cycle 27 exited with code 127. backoff=900s drift_count=0

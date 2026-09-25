@@ -1,0 +1,23 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: spos-platform
+  namespace: {{ .Values.global.namespace }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: spos-platform
+  namespace: {{ .Values.global.namespace }}
+spec:
+  type: ClusterIP
+  selector:
+    app: spos-platform
+  ports:
+    - name: gateway
+      port: {{ .Values.service.gatewayPort }}
+      targetPort: {{ .Values.service.gatewayPort }}
+    - name: governance
+      port: {{ .Values.service.governancePort }}
+      targetPort: {{ .Values.service.governancePort }}

@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    # Separating host and port prevents parsing errors
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/royalapi
+    username: ${POSTGRES_USER:royal}
+    password: ${POSTGRES_PASSWORD:royalsecret}
+    driver-class-name: org.postgresql.Driver
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+  jpa:
+    hibernate:
+      # Validating against 01-init-schema.sql is best practice 
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080 # Internal container port

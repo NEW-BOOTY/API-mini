@@ -1,0 +1,24 @@
+Extraction directory: /mnt/data/threatsuite_extracted
+Files in ZIP: 74
+Top-level entries: __MACOSX, threatsuite
+
+File type counts (top 10):
+  .py: 30
+  .sh: 7
+  .yml: 3
+  <noext>: 3
+  .py : 3
+  .md: 2
+  .log: 1
+  .sha1: 1
+
+Java files found: 0
+
+Build files found: None
+README-like files: threatsuite/models/nlp/README.md, threatsuite/models/uba/README.md
+
+Binary files (.class/.jar/.so/.dll/.exe): 0
+
+Files that mention 'Copyright' (first 20):
+
+Main candidates (files containing `public static void main`):

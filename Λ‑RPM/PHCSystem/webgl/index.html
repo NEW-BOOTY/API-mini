@@ -1,0 +1,49 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PHCSystem WebGL Harmonic Field</title>
+  <style>
+    html, body { margin:0; width:100%; height:100%; background:#05070c; color:#e8f7ff; font-family:Inter,Arial,sans-serif; overflow:hidden; }
+    #hud { position:fixed; top:18px; left:18px; z-index:2; padding:14px 16px; border:1px solid rgba(60,255,210,.35); border-radius:14px; background:rgba(0,0,0,.45); box-shadow:0 0 45px rgba(60,255,210,.12); }
+    #hud h1 { margin:0 0 6px; font-size:18px; letter-spacing:.08em; }
+    #hud p { margin:0; font-size:12px; opacity:.82; max-width:480px; line-height:1.4; }
+    canvas { width:100vw; height:100vh; display:block; }
+  </style>
+</head>
+<body>
+  <div id="hud"><h1>PHCSystem — WebGL Harmonic Field</h1><p>Real-time rendering of exported prime harmonic signal data. Generate fresh data with: <code>java -jar dist/phcsystem.jar webgl</code></p></div>
+  <canvas id="gl"></canvas>
+  <script>
+    const canvas = document.getElementById('gl');
+    const gl = canvas.getContext('webgl', { antialias: true });
+    if (!gl) throw new Error('WebGL unavailable');
+    function resize(){ canvas.width = innerWidth * devicePixelRatio; canvas.height = innerHeight * devicePixelRatio; gl.viewport(0,0,canvas.width,canvas.height); }
+    addEventListener('resize', resize); resize();
+    const vs = `attribute vec2 p; attribute float a; varying float v; void main(){ v=a; gl_PointSize=2.4; gl_Position=vec4(p,0.0,1.0); }`;
+    const fs = `precision mediump float; varying float v; void main(){ float g=0.45+0.55*sin(v*8.0); gl_FragColor=vec4(0.08+g*.1,0.75+g*.25,0.65+g*.18,0.95); }`;
+    function shader(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+    const prg=gl.createProgram(); gl.attachShader(prg,shader(gl.VERTEX_SHADER,vs)); gl.attachShader(prg,shader(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prg); gl.useProgram(prg);
+    const pLoc=gl.getAttribLocation(prg,'p'), aLoc=gl.getAttribLocation(prg,'a');
+    let points = [];
+    async function load(){
+      try { const r = await fetch('data/phc-signal.json'); const j = await r.json(); points = j.rows || []; }
+      catch(e) { points = Array.from({length:1200}, (_,i)=>({t:i/15, signal:Math.sin(i/17)*Math.cos(i/41), energy:1})); }
+    }
+    function frame(time){
+      gl.clearColor(0.01,0.015,0.03,1); gl.clear(gl.COLOR_BUFFER_BIT);
+      const n = points.length || 1; const data = new Float32Array(n*3);
+      for(let i=0;i<n;i++){ const row=points[i]; const x = -1 + 2*i/(n-1); const y = Math.max(-.9, Math.min(.9, (row.signal||0)/4 + Math.sin(time/1400+i*.01)*.035)); data[i*3]=x; data[i*3+1]=y; data[i*3+2]=row.energy||0; }
+      const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,data,gl.DYNAMIC_DRAW);
+      gl.enableVertexAttribArray(pLoc); gl.vertexAttribPointer(pLoc,2,gl.FLOAT,false,12,0);
+      gl.enableVertexAttribArray(aLoc); gl.vertexAttribPointer(aLoc,1,gl.FLOAT,false,12,8);
+      gl.drawArrays(gl.LINE_STRIP,0,n); gl.drawArrays(gl.POINTS,0,n); gl.deleteBuffer(buf);
+      requestAnimationFrame(frame);
+    }
+    load().then(()=>requestAnimationFrame(frame));
+  </script>
+</body>
+</html>
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->

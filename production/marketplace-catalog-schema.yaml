@@ -1,0 +1,22 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+schema: spos-marketplace-catalog-v1
+required_fields:
+  - module
+  - category
+  - price
+  - version
+  - license
+  - documentation_url
+  - download_url
+  - verification_url
+  - revenue_events
+  - screenshots
+  - changelog
+categories:
+  - compliance
+  - billing
+  - identity
+  - analytics
+  - provenance
+  - security
+  - generated-api

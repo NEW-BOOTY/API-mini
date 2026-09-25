@@ -1,0 +1,1 @@
+/Volumes/IAmExFAT/polygot_algorithm/polyglot_algorithm_suite/algorithms/10_genesis_mind/rust/target/release/genesis_mind: /Volumes/IAmExFAT/polygot_algorithm/polyglot_algorithm_suite/algorithms/10_genesis_mind/rust/src/main.rs

@@ -1,0 +1,15 @@
+# /*
+# * Copyright © Devin B. Royal. All Rights Reserved. | Status: Active Engineering
+# */
+
+services:
+  sentinelforge:
+    build: .
+    volumes:
+      - .:/app
+    environment:
+      - TARGET_URL=${TARGET_URL}
+
+# /*
+# * End Copyright © Devin B. Royal. All Rights Reserved.
+# */

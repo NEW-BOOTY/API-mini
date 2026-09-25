@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EvolutionReport",
+  "type": "object",
+  "required": ["target", "findings", "proposals", "dry_run"],
+  "properties": {
+    "target": {"type": "string"},
+    "dry_run": {"type": "boolean"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "issue"],
+        "properties": {
+          "file": {"type": "string"},
+          "function": {"type": "string"},
+          "issue": {"enum": ["function_too_long", "missing_docstring", "high_complexity"]}
+        }
+      }
+    },
+    "proposals": {"type": "array"}
+  }
+}

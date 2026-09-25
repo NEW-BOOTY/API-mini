@@ -1,0 +1,11 @@
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# VPS Docker adapter for SPOS. Same app image and config contract as all targets.
+# =============================================================================
+
+include:
+  - ../../docker-compose.production.yml
+
+# =============================================================================
+# Copyright © Devin B. Royal. All Rights Reserved.
+# =============================================================================

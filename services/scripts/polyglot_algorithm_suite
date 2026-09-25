@@ -1,0 +1,1881 @@
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+set -euo pipefail
+IFS=$'\n\t'
+
+PROJECT_DIR="${1:-polyglot_algorithm_suite}"
+ROOT="$(pwd)/${PROJECT_DIR}"
+GENERATED_ALGORITHMS=()
+BUILD_NOTES=()
+
+say() { printf '%s\n' "$*"; }
+warn() { printf 'WARN: %s\n' "$*" >&2; }
+have() { command -v "$1" >/dev/null 2>&1; }
+
+write_file() {
+  local path="$1"
+  local tmp
+  mkdir -p "$(dirname "$path")"
+  tmp="$(mktemp)"
+  cat > "$tmp"
+  if [ -f "$path" ] && cmp -s "$tmp" "$path"; then
+    rm -f "$tmp"
+  else
+    mv "$tmp" "$path"
+  fi
+}
+
+make_executable() {
+  chmod +x "$1"
+}
+
+create_dirs() {
+  mkdir -p "$ROOT" \
+    "$ROOT/bin" \
+    "$ROOT/docs" \
+    "$ROOT/scripts" \
+    "$ROOT/samples/loglens" \
+    "$ROOT/samples/backpressure" \
+    "$ROOT/samples/priority" \
+    "$ROOT/samples/reco" \
+    "$ROOT/samples/stream" \
+    "$ROOT/samples/backup" \
+    "$ROOT/samples/impact" \
+    "$ROOT/algorithms/01_sentinel_loglens/bash" \
+    "$ROOT/algorithms/02_backpressure_oracle/python" \
+    "$ROOT/algorithms/03_priority_compass/go/cmd/priority_compass" \
+    "$ROOT/algorithms/04_reco_weaver/rust/src" \
+    "$ROOT/algorithms/05_stream_guardian/typescript/src" \
+    "$ROOT/algorithms/05_stream_guardian/typescript/dist" \
+    "$ROOT/algorithms/06_backup_horizon/java/src/main/java/com/royal/backup" \
+    "$ROOT/algorithms/07_impact_radar/cpp"
+}
+
+create_readme() {
+  write_file "$ROOT/README.md" <<'EOF'
+<!--
+Copyright (c) 2026 Devin B. Royal. All rights reserved.
+Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+Proprietary and confidential.
+-->
+
+# Polyglot Algorithm Suite
+
+A self-contained, production-grade suite of exactly seven practical algorithms implemented across Bash, Python, Go, Rust, TypeScript/Node.js, Java, and C++.
+
+## Algorithms
+
+1. SentinelLogLens — Bash log anomaly clustering and summarization.
+2. BackpressureOracle — Python adaptive API rate limiting and backoff planner.
+3. PriorityCompass — Go heuristic task prioritization engine.
+4. RecoWeaver — Rust interpretable recommendation engine.
+5. StreamGuardian — TypeScript/Node.js event deduplication and conflict resolver.
+6. BackupHorizon — Java backup retention and rotation optimizer.
+7. ImpactRadar — C++ dependency impact analyzer.
+
+## Quick Start
+
+```bash
+chmod +x build_algorithms.sh
+./build_algorithms.sh
+cd polyglot_algorithm_suite
+./scripts/run_all_examples.sh
+```
+
+Each algorithm is runnable independently from its directory or through the generated wrappers under `bin/`.
+
+<!-- End of file. © 2026 Devin B. Royal. All rights reserved. -->
+EOF
+}
+
+create_makefile() {
+  write_file "$ROOT/Makefile" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+SHELL := /usr/bin/env bash
+.DEFAULT_GOAL := help
+
+.PHONY: help examples build-go build-rust build-java build-cpp build-typescript clean
+
+help:
+	@echo "Polyglot Algorithm Suite"
+	@echo "  make examples          Run all available examples"
+	@echo "  make build-go          Build PriorityCompass if Go exists"
+	@echo "  make build-rust        Build RecoWeaver if Cargo exists"
+	@echo "  make build-java        Build BackupHorizon if javac exists"
+	@echo "  make build-cpp         Build ImpactRadar if g++ exists"
+	@echo "  make build-typescript  Build StreamGuardian if tsc exists"
+	@echo "  make clean             Remove generated build artifacts"
+
+examples:
+	./scripts/run_all_examples.sh
+
+build-go:
+	@if command -v go >/dev/null 2>&1; then cd algorithms/03_priority_compass/go && go build -o ../../../bin/priority-compass ./cmd/priority_compass; else echo "Go not found; skipping"; fi
+
+build-rust:
+	@if command -v cargo >/dev/null 2>&1; then cd algorithms/04_reco_weaver/rust && cargo build --release && cp target/release/reco_weaver ../../../bin/reco-weaver; else echo "Cargo not found; skipping"; fi
+
+build-java:
+	@if command -v javac >/dev/null 2>&1; then algorithms/06_backup_horizon/java/build.sh; else echo "javac not found; skipping"; fi
+
+build-cpp:
+	@if command -v g++ >/dev/null 2>&1; then algorithms/07_impact_radar/cpp/build.sh; else echo "g++ not found; skipping"; fi
+
+build-typescript:
+	@if command -v tsc >/dev/null 2>&1; then cd algorithms/05_stream_guardian/typescript && tsc -p tsconfig.json; else echo "tsc not found; using prebuilt Node.js runner"; fi
+
+clean:
+	rm -rf algorithms/04_reco_weaver/rust/target algorithms/06_backup_horizon/java/build algorithms/07_impact_radar/cpp/build
+	rm -f bin/priority-compass bin/reco-weaver bin/backup-horizon bin/impact-radar
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+}
+
+create_samples() {
+  write_file "$ROOT/samples/loglens/ops.log" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+2026-05-02T10:01:00Z INFO api-gateway request completed status=200 user=1023 latency=42ms ip=10.0.1.4
+2026-05-02T10:01:03Z INFO api-gateway request completed status=200 user=1045 latency=37ms ip=10.0.1.8
+2026-05-02T10:02:15Z WARN auth-service password retry threshold user=8421 ip=198.51.100.77 attempts=5
+2026-05-02T10:02:19Z WARN auth-service password retry threshold user=8422 ip=198.51.100.77 attempts=6
+2026-05-02T10:03:44Z ERROR payment-worker signature verification failed transaction=pay_9f21 amount=781.10 ip=203.0.113.9
+2026-05-02T10:03:45Z ERROR payment-worker signature verification failed transaction=pay_9f22 amount=783.10 ip=203.0.113.9
+2026-05-02T10:04:00Z CRITICAL kernel memory pressure exceeded node=node-7 rss=9830400 oom_score=991
+2026-05-02T10:04:22Z INFO api-gateway request completed status=200 user=2049 latency=45ms ip=10.0.1.4
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/samples/backpressure/api_events.csv" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+timestamp,status,latency_ms,retry_after
+2026-05-02T10:00:00Z,200,110,
+2026-05-02T10:00:01Z,200,120,
+2026-05-02T10:00:02Z,429,410,2
+2026-05-02T10:00:03Z,503,900,
+2026-05-02T10:00:04Z,200,150,
+2026-05-02T10:00:05Z,200,130,
+2026-05-02T10:00:06Z,429,500,4
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/samples/priority/tasks.json" <<'EOF'
+[
+  {
+    "_copyright": "Copyright (c) 2026 Devin B. Royal. All rights reserved. Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited. Proprietary and confidential.",
+    "id": "SEC-42",
+    "title": "Rotate production signing keys",
+    "urgency": 9,
+    "impact": 10,
+    "effort": 4,
+    "due": "2026-05-03",
+    "created": "2026-04-20",
+    "blocked": false,
+    "tags": ["security", "production"]
+  },
+  {
+    "id": "OPS-19",
+    "title": "Refactor deployment dashboard",
+    "urgency": 5,
+    "impact": 6,
+    "effort": 7,
+    "due": "2026-05-14",
+    "created": "2026-04-14",
+    "blocked": false,
+    "tags": ["ops"]
+  },
+  {
+    "id": "BUG-77",
+    "title": "Fix checkout timeout on mobile edge networks",
+    "urgency": 8,
+    "impact": 9,
+    "effort": 3,
+    "due": "2026-05-04",
+    "created": "2026-04-25",
+    "blocked": false,
+    "tags": ["revenue", "mobile"]
+  },
+  {
+    "id": "ML-31",
+    "title": "Tune recommendation cold-start weights",
+    "urgency": 4,
+    "impact": 7,
+    "effort": 5,
+    "due": "2026-06-01",
+    "created": "2026-04-01",
+    "blocked": true,
+    "tags": ["ml"]
+  },
+  {
+    "_footer": "End of file. © 2026 Devin B. Royal. All rights reserved."
+  }
+]
+EOF
+
+  write_file "$ROOT/samples/reco/interactions.csv" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+user,item,action,rating,timestamp
+alice,java-security-course,view,4,2026-05-01T10:00:00Z
+alice,distributed-build-book,buy,5,2026-05-01T10:05:00Z
+alice,cloudflare-workers-guide,view,3,2026-05-01T10:10:00Z
+bob,java-security-course,buy,5,2026-05-01T10:15:00Z
+bob,kubernetes-hardening-lab,view,4,2026-05-01T10:20:00Z
+bob,distributed-build-book,view,4,2026-05-01T10:25:00Z
+carol,cloudflare-workers-guide,buy,5,2026-05-01T10:30:00Z
+carol,edge-observability-kit,view,4,2026-05-01T10:35:00Z
+carol,kubernetes-hardening-lab,buy,5,2026-05-01T10:40:00Z
+devin,java-security-course,view,5,2026-05-01T10:45:00Z
+devin,distributed-build-book,view,5,2026-05-01T10:50:00Z
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/samples/stream/events.ndjson" <<'EOF'
+{"_copyright":"Copyright (c) 2026 Devin B. Royal. All rights reserved. Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited. Proprietary and confidential."}
+{"id":"evt-1","entity":"acct-7","version":1,"updated_at":"2026-05-02T10:00:00Z","source":"edge","payload":{"plan":"pro","status":"active"}}
+{"id":"evt-2","entity":"acct-7","version":2,"updated_at":"2026-05-02T10:01:00Z","source":"core","payload":{"plan":"enterprise","status":"active"}}
+{"id":"evt-3","entity":"acct-8","version":1,"updated_at":"2026-05-02T10:01:30Z","source":"edge","payload":{"plan":"starter","status":"trial"}}
+{"id":"evt-4","entity":"acct-8","version":1,"updated_at":"2026-05-02T10:01:30Z","source":"partner","payload":{"plan":"starter","status":"trial","region":"us"}}
+{"_footer":"End of file. © 2026 Devin B. Royal. All rights reserved."}
+EOF
+
+  write_file "$ROOT/samples/backup/backups.csv" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+path,timestamp,size_bytes,tier,checksum
+/db/full-2026-05-02.tar.zst,2026-05-02T02:00:00Z,1200000000,hot,a1
+/db/full-2026-05-01.tar.zst,2026-05-01T02:00:00Z,1180000000,hot,a2
+/db/full-2026-04-30.tar.zst,2026-04-30T02:00:00Z,1170000000,hot,a3
+/db/full-2026-04-26.tar.zst,2026-04-26T02:00:00Z,1160000000,warm,a4
+/db/full-2026-04-19.tar.zst,2026-04-19T02:00:00Z,1150000000,warm,a5
+/db/full-2026-03-31.tar.zst,2026-03-31T02:00:00Z,1140000000,cold,a6
+/db/full-2026-02-28.tar.zst,2026-02-28T02:00:00Z,1130000000,cold,a7
+/db/full-2025-12-31.tar.zst,2025-12-31T02:00:00Z,1120000000,archive,a8
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/samples/impact/graph.txt" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+auth-core -> api-gateway
+api-gateway -> mobile-app
+api-gateway -> admin-console
+auth-core -> billing-service
+billing-service -> invoice-worker
+billing-service -> revenue-dashboard
+shared-config -> auth-core
+shared-config -> billing-service
+shared-config -> data-exporter
+data-exporter -> compliance-report
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/samples/impact/changed.txt" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+auth-core
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+}
+
+create_sentinel_loglens() {
+  write_file "$ROOT/algorithms/01_sentinel_loglens/bash/sentinel_loglens.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+set -euo pipefail
+IFS=$'\n\t'
+
+INPUT=""
+OUTPUT="-"
+TOP_N=20
+MIN_COUNT=1
+
+usage() {
+  cat <<'USAGE'
+SentinelLogLens — Bash log anomaly clustering and summarization.
+
+Input:  Plain text log file. Lines starting with # are ignored.
+Output: JSON summary with normalized clusters, severity, count, anomaly score, and example line.
+
+Usage:
+  sentinel_loglens.sh -i FILE [-o FILE] [--top N] [--min-count N]
+
+Example:
+  ./sentinel_loglens.sh -i ../../../samples/loglens/ops.log --top 5
+USAGE
+}
+
+json_escape() {
+  local s="$1"
+  s=${s//\\/\\\\}
+  s=${s//\"/\\\"}
+  s=${s//$'\t'/\\t}
+  s=${s//$'\r'/\\r}
+  s=${s//$'\n'/\\n}
+  printf '%s' "$s"
+}
+
+normalize_line() {
+  local line="$1"
+  line=$(printf '%s' "$line" | sed -E \
+    -e 's/[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9:.+-]+Z?/<ts>/g' \
+    -e 's/([0-9]{1,3}\.){3}[0-9]{1,3}/<ip>/g' \
+    -e 's/[a-fA-F0-9]{8}-[a-fA-F0-9-]{27,36}/<uuid>/g' \
+    -e 's/[A-Za-z]+_[A-Za-z0-9]+/<id>/g' \
+    -e 's/[0-9]+\.[0-9]+/<num>/g' \
+    -e 's/[0-9]+/<num>/g' \
+    -e 's/"[^"]*"/<str>/g' \
+    -e "s/'[^']*'/<str>/g" \
+    -e 's/[[:space:]]+/ /g')
+  printf '%s' "$line" | tr '[:upper:]' '[:lower:]' | sed -E 's/^ +| +$//g'
+}
+
+severity_weight() {
+  case "$1" in
+    CRITICAL|FATAL|ALERT|EMERGENCY) printf '100' ;;
+    ERROR) printf '75' ;;
+    WARN|WARNING) printf '45' ;;
+    INFO|NOTICE) printf '15' ;;
+    DEBUG|TRACE) printf '5' ;;
+    *) printf '20' ;;
+  esac
+}
+
+extract_severity() {
+  local line="$1"
+  if printf '%s' "$line" | grep -Eiq '\b(CRITICAL|FATAL|ALERT|EMERGENCY)\b'; then printf 'CRITICAL'
+  elif printf '%s' "$line" | grep -Eiq '\bERROR\b'; then printf 'ERROR'
+  elif printf '%s' "$line" | grep -Eiq '\b(WARN|WARNING)\b'; then printf 'WARN'
+  elif printf '%s' "$line" | grep -Eiq '\b(INFO|NOTICE)\b'; then printf 'INFO'
+  elif printf '%s' "$line" | grep -Eiq '\b(DEBUG|TRACE)\b'; then printf 'DEBUG'
+  else printf 'UNKNOWN'
+  fi
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -i|--input) INPUT="${2:-}"; shift 2 ;;
+    -o|--output) OUTPUT="${2:-}"; shift 2 ;;
+    --top) TOP_N="${2:-20}"; shift 2 ;;
+    --min-count) MIN_COUNT="${2:-1}"; shift 2 ;;
+    -h|--help) usage; exit 0 ;;
+    *) echo "Unknown argument: $1" >&2; usage >&2; exit 2 ;;
+  esac
+done
+
+if [ -z "$INPUT" ] || [ ! -f "$INPUT" ]; then
+  echo "Input log file is required and must exist." >&2
+  usage >&2
+  exit 2
+fi
+
+if ! [[ "$TOP_N" =~ ^[0-9]+$ ]] || [ "$TOP_N" -lt 1 ]; then
+  echo "--top must be a positive integer." >&2
+  exit 2
+fi
+if ! [[ "$MIN_COUNT" =~ ^[0-9]+$ ]] || [ "$MIN_COUNT" -lt 1 ]; then
+  echo "--min-count must be a positive integer." >&2
+  exit 2
+fi
+
+declare -A COUNTS
+declare -A EXAMPLES
+declare -A SEVERITIES
+declare -A WEIGHTS
+TOTAL=0
+
+while IFS= read -r line || [ -n "$line" ]; do
+  [ -z "${line// }" ] && continue
+  case "$line" in \#*) continue ;; esac
+  sev=$(extract_severity "$line")
+  norm=$(normalize_line "$line")
+  [ -z "$norm" ] && continue
+  COUNTS["$norm"]=$(( ${COUNTS["$norm"]:-0} + 1 ))
+  if [ -z "${EXAMPLES["$norm"]:-}" ]; then
+    EXAMPLES["$norm"]="$line"
+    SEVERITIES["$norm"]="$sev"
+    WEIGHTS["$norm"]="$(severity_weight "$sev")"
+  fi
+  TOTAL=$((TOTAL + 1))
+done < "$INPUT"
+
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+
+for key in "${!COUNTS[@]}"; do
+  count=${COUNTS["$key"]}
+  [ "$count" -lt "$MIN_COUNT" ] && continue
+  weight=${WEIGHTS["$key"]}
+  score=$(awk -v w="$weight" -v c="$count" -v total="$TOTAL" 'BEGIN { rarity=total/(c+0.75); printf "%.4f", (w * 0.70) + (rarity * 3.0) }')
+  printf '%s\t%s\t%s\t%s\t%s\n' "$score" "$count" "${SEVERITIES["$key"]}" "$key" "${EXAMPLES["$key"]}" >> "$TMP"
+done
+
+emit_json() {
+  local first=1 rank=0
+  printf '{\n'
+  printf '  "algorithm": "SentinelLogLens",\n'
+  printf '  "input": "%s",\n' "$(json_escape "$INPUT")"
+  printf '  "total_lines_analyzed": %s,\n' "$TOTAL"
+  printf '  "clusters": [\n'
+  while IFS=$'\t' read -r score count sev template example; do
+    rank=$((rank + 1))
+    [ "$rank" -gt "$TOP_N" ] && break
+    if [ "$first" -eq 0 ]; then printf ',\n'; fi
+    first=0
+    printf '    {"rank": %s, "count": %s, "severity": "%s", "anomaly_score": %s, "template": "%s", "example": "%s"}' \
+      "$rank" "$count" "$(json_escape "$sev")" "$score" "$(json_escape "$template")" "$(json_escape "$example")"
+  done < <(sort -rn "$TMP")
+  printf '\n  ]\n'
+  printf '}\n'
+}
+
+if [ "$OUTPUT" = "-" ]; then
+  emit_json
+else
+  mkdir -p "$(dirname "$OUTPUT")"
+  emit_json > "$OUTPUT"
+  printf 'Wrote SentinelLogLens summary to %s\n' "$OUTPUT" >&2
+fi
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/01_sentinel_loglens/bash/sentinel_loglens.sh"
+  ln -sf "../algorithms/01_sentinel_loglens/bash/sentinel_loglens.sh" "$ROOT/bin/sentinel-loglens"
+  GENERATED_ALGORITHMS+=("SentinelLogLens | Bash | bin/sentinel-loglens")
+}
+
+create_backpressure_oracle() {
+  write_file "$ROOT/algorithms/02_backpressure_oracle/python/backpressure_oracle.py" <<'EOF'
+#!/usr/bin/env python3
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+"""BackpressureOracle: adaptive API rate limiting and backoff planner."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import sys
+from dataclasses import dataclass, asdict
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional
+
+
+@dataclass
+class Event:
+    timestamp: str
+    status: int
+    latency_ms: float
+    retry_after: Optional[float]
+
+
+@dataclass
+class Decision:
+    sequence: int
+    timestamp: str
+    status: int
+    latency_ms: float
+    ewma_error: float
+    ewma_latency_ms: float
+    recommended_rps: float
+    recommended_concurrency: int
+    next_delay_ms: int
+    reason: str
+
+
+class BackpressureOracle:
+    def __init__(self, base_rps: float, min_rps: float, max_rps: float, target_latency_ms: float, alpha: float) -> None:
+        if min_rps <= 0 or max_rps <= 0 or base_rps <= 0:
+            raise ValueError("RPS values must be positive")
+        if min_rps > max_rps:
+            raise ValueError("min-rps cannot exceed max-rps")
+        self.base_rps = max(min(base_rps, max_rps), min_rps)
+        self.min_rps = min_rps
+        self.max_rps = max_rps
+        self.target_latency_ms = max(target_latency_ms, 1.0)
+        self.alpha = min(max(alpha, 0.01), 0.99)
+        self.ewma_error = 0.0
+        self.ewma_latency_ms = self.target_latency_ms
+        self.current_rps = self.base_rps
+
+    @staticmethod
+    def _is_error(status: int) -> bool:
+        return status == 429 or status >= 500
+
+    def observe(self, index: int, event: Event) -> Decision:
+        error_signal = 1.0 if self._is_error(event.status) else 0.0
+        self.ewma_error = (self.alpha * error_signal) + ((1.0 - self.alpha) * self.ewma_error)
+        self.ewma_latency_ms = (self.alpha * event.latency_ms) + ((1.0 - self.alpha) * self.ewma_latency_ms)
+
+        latency_pressure = max(0.0, (self.ewma_latency_ms - self.target_latency_ms) / self.target_latency_ms)
+        error_pressure = min(1.0, self.ewma_error * 1.8)
+        pressure = min(1.0, (error_pressure * 0.70) + (latency_pressure * 0.30))
+
+        if event.retry_after is not None and event.retry_after > 0:
+            delay_ms = int(event.retry_after * 1000)
+            reason = "server retry-after honored"
+            self.current_rps = max(self.min_rps, self.current_rps * 0.55)
+        elif pressure > 0.50:
+            delay_ms = int(250 + (pressure * 1750))
+            reason = "high backpressure: throttling and increasing delay"
+            self.current_rps = max(self.min_rps, self.current_rps * (1.0 - min(0.70, pressure * 0.65)))
+        elif pressure > 0.20:
+            delay_ms = int(75 + (pressure * 400))
+            reason = "moderate backpressure: controlled ramp"
+            self.current_rps = max(self.min_rps, self.current_rps * 0.92)
+        else:
+            delay_ms = int(max(0.0, 1000.0 / max(self.current_rps, 0.01) * 0.05))
+            reason = "healthy: cautious additive increase"
+            self.current_rps = min(self.max_rps, self.current_rps + max(0.10, self.base_rps * 0.03))
+
+        concurrency = max(1, int(math.ceil((self.current_rps * max(self.ewma_latency_ms, 1.0)) / 1000.0)))
+        return Decision(
+            sequence=index,
+            timestamp=event.timestamp,
+            status=event.status,
+            latency_ms=round(event.latency_ms, 3),
+            ewma_error=round(self.ewma_error, 5),
+            ewma_latency_ms=round(self.ewma_latency_ms, 3),
+            recommended_rps=round(self.current_rps, 3),
+            recommended_concurrency=concurrency,
+            next_delay_ms=delay_ms,
+            reason=reason,
+        )
+
+
+def parse_events(path: Path) -> Iterable[Event]:
+    with path.open("r", encoding="utf-8") as handle:
+        first = ""
+        while True:
+            pos = handle.tell()
+            line = handle.readline()
+            if not line:
+                return
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            first = stripped
+            handle.seek(pos)
+            break
+
+        if first.startswith("{"):
+            for line in handle:
+                stripped = line.strip()
+                if not stripped or stripped.startswith("#"):
+                    continue
+                obj = json.loads(stripped)
+                yield Event(
+                    timestamp=str(obj.get("timestamp", "")),
+                    status=int(obj.get("status", 0)),
+                    latency_ms=float(obj.get("latency_ms", 0.0)),
+                    retry_after=float(obj["retry_after"]) if obj.get("retry_after") not in (None, "") else None,
+                )
+        else:
+            filtered = (line for line in handle if line.strip() and not line.lstrip().startswith("#"))
+            reader = csv.DictReader(filtered)
+            for row in reader:
+                yield Event(
+                    timestamp=str(row.get("timestamp", "")),
+                    status=int(row.get("status", 0)),
+                    latency_ms=float(row.get("latency_ms", 0.0)),
+                    retry_after=float(row["retry_after"]) if row.get("retry_after") not in (None, "") else None,
+                )
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = argparse.ArgumentParser(description="Adaptive API rate limiting and backoff planner.")
+    parser.add_argument("--input", "-i", required=True, type=Path, help="CSV or NDJSON event file")
+    parser.add_argument("--base-rps", type=float, default=20.0, help="Starting requests per second")
+    parser.add_argument("--min-rps", type=float, default=1.0, help="Minimum allowed requests per second")
+    parser.add_argument("--max-rps", type=float, default=100.0, help="Maximum allowed requests per second")
+    parser.add_argument("--target-latency-ms", type=float, default=250.0, help="Latency objective")
+    parser.add_argument("--alpha", type=float, default=0.35, help="EWMA smoothing factor")
+    parser.add_argument("--format", choices=("json", "table"), default="json", help="Output format")
+    args = parser.parse_args(argv)
+
+    if not args.input.exists():
+        raise FileNotFoundError(f"Input file not found: {args.input}")
+
+    oracle = BackpressureOracle(args.base_rps, args.min_rps, args.max_rps, args.target_latency_ms, args.alpha)
+    decisions = [oracle.observe(index, event) for index, event in enumerate(parse_events(args.input), start=1)]
+
+    if args.format == "json":
+        print(json.dumps({"algorithm": "BackpressureOracle", "decisions": [asdict(d) for d in decisions]}, indent=2, sort_keys=True))
+    else:
+        print("seq\tstatus\tlatency_ms\tewma_error\trps\tconcurrency\tdelay_ms\treason")
+        for d in decisions:
+            print(f"{d.sequence}\t{d.status}\t{d.latency_ms}\t{d.ewma_error}\t{d.recommended_rps}\t{d.recommended_concurrency}\t{d.next_delay_ms}\t{d.reason}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"BackpressureOracle error: {exc}", file=sys.stderr)
+        raise SystemExit(1)
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/02_backpressure_oracle/python/backpressure_oracle.py"
+  ln -sf "../algorithms/02_backpressure_oracle/python/backpressure_oracle.py" "$ROOT/bin/backpressure-oracle"
+  GENERATED_ALGORITHMS+=("BackpressureOracle | Python | bin/backpressure-oracle")
+}
+
+create_priority_compass() {
+  write_file "$ROOT/algorithms/03_priority_compass/go/go.mod" <<'EOF'
+// Copyright (c) 2026 Devin B. Royal. All rights reserved.
+// Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+// Proprietary and confidential.
+
+module priority_compass
+
+go 1.21
+
+// End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/algorithms/03_priority_compass/go/cmd/priority_compass/main.go" <<'EOF'
+// Copyright (c) 2026 Devin B. Royal. All rights reserved.
+// Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+// Proprietary and confidential.
+
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"flag"
+	"fmt"
+	"math"
+	"os"
+	"sort"
+	"strings"
+	"time"
+)
+
+type Task struct {
+	ID        string   `json:"id"`
+	Title     string   `json:"title"`
+	Urgency   float64  `json:"urgency"`
+	Impact    float64  `json:"impact"`
+	Effort    float64  `json:"effort"`
+	Due       string   `json:"due"`
+	Created   string   `json:"created"`
+	Blocked   bool     `json:"blocked"`
+	Tags      []string `json:"tags"`
+	Copyright string   `json:"_copyright,omitempty"`
+	Footer    string   `json:"_footer,omitempty"`
+}
+
+type RankedTask struct {
+	Task          Task     `json:"task"`
+	Score         float64  `json:"score"`
+	Reasons       []string `json:"reasons"`
+	DaysUntilDue  int      `json:"days_until_due"`
+	AgeInDays     int      `json:"age_in_days"`
+	BlockedFactor float64  `json:"blocked_factor"`
+}
+
+func clamp(v, lo, hi float64) float64 {
+	if v < lo { return lo }
+	if v > hi { return hi }
+	return v
+}
+
+func parseDate(value string, fallback time.Time) time.Time {
+	if value == "" { return fallback }
+	if t, err := time.Parse("2006-01-02", value); err == nil { return t }
+	if t, err := time.Parse(time.RFC3339, value); err == nil { return t }
+	return fallback
+}
+
+func scoreTask(task Task, now time.Time) RankedTask {
+	reasons := []string{}
+	effort := math.Max(task.Effort, 1.0)
+	urgency := clamp(task.Urgency, 0, 10)
+	impact := clamp(task.Impact, 0, 10)
+	due := parseDate(task.Due, now.AddDate(0, 0, 365))
+	created := parseDate(task.Created, now)
+	daysUntilDue := int(math.Ceil(due.Sub(now).Hours() / 24.0))
+	ageDays := int(math.Max(0, now.Sub(created).Hours()/24.0))
+
+	deadlineBoost := 0.0
+	if daysUntilDue < 0 {
+		deadlineBoost = 18.0
+		reasons = append(reasons, "overdue")
+	} else if daysUntilDue <= 1 {
+		deadlineBoost = 15.0
+		reasons = append(reasons, "due within 24 hours")
+	} else if daysUntilDue <= 7 {
+		deadlineBoost = 10.0 - float64(daysUntilDue)
+		reasons = append(reasons, "near deadline")
+	}
+
+	agingBoost := math.Min(8.0, math.Log1p(float64(ageDays))*2.0)
+	leverage := (impact * impact) / effort
+	securityRevenueBoost := 0.0
+	for _, tag := range task.Tags {
+		switch strings.ToLower(tag) {
+		case "security":
+			securityRevenueBoost += 5.0
+			reasons = append(reasons, "security-sensitive")
+		case "revenue":
+			securityRevenueBoost += 5.0
+			reasons = append(reasons, "revenue-sensitive")
+		case "production":
+			securityRevenueBoost += 3.0
+			reasons = append(reasons, "production impact")
+		}
+	}
+
+	blockedFactor := 1.0
+	if task.Blocked {
+		blockedFactor = 0.35
+		reasons = append(reasons, "blocked")
+	}
+
+	score := ((urgency * 4.0) + (leverage * 3.0) + deadlineBoost + agingBoost + securityRevenueBoost) * blockedFactor
+	return RankedTask{Task: task, Score: math.Round(score*100) / 100, Reasons: reasons, DaysUntilDue: daysUntilDue, AgeInDays: ageDays, BlockedFactor: blockedFactor}
+}
+
+func readTasks(path string) ([]Task, error) {
+	data, err := os.ReadFile(path)
+	if err != nil { return nil, err }
+	var tasks []Task
+	if err := json.Unmarshal(data, &tasks); err != nil { return nil, err }
+	filtered := make([]Task, 0, len(tasks))
+	for _, task := range tasks {
+		if task.ID == "" || task.Title == "" { continue }
+		filtered = append(filtered, task)
+	}
+	if len(filtered) == 0 { return nil, errors.New("no valid tasks found") }
+	return filtered, nil
+}
+
+func main() {
+	input := flag.String("input", "", "JSON task file")
+	format := flag.String("format", "json", "json or table")
+	nowString := flag.String("now", time.Now().Format("2006-01-02"), "scoring date YYYY-MM-DD")
+	flag.Parse()
+
+	if *input == "" {
+		fmt.Fprintln(os.Stderr, "--input is required")
+		os.Exit(2)
+	}
+	now := parseDate(*nowString, time.Now())
+	tasks, err := readTasks(*input)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "PriorityCompass error: %v\n", err)
+		os.Exit(1)
+	}
+	ranked := make([]RankedTask, 0, len(tasks))
+	for _, task := range tasks { ranked = append(ranked, scoreTask(task, now)) }
+	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].Score > ranked[j].Score })
+
+	if *format == "table" {
+		fmt.Println("rank\tscore\tid\ttitle\treasons")
+		for i, item := range ranked {
+			fmt.Printf("%d\t%.2f\t%s\t%s\t%s\n", i+1, item.Score, item.Task.ID, item.Task.Title, strings.Join(item.Reasons, "; "))
+		}
+		return
+	}
+	payload := map[string]any{"algorithm": "PriorityCompass", "ranked_tasks": ranked}
+	encoder := json.NewEncoder(os.Stdout)
+	encoder.SetIndent("", "  ")
+	if err := encoder.Encode(payload); err != nil {
+		fmt.Fprintf(os.Stderr, "PriorityCompass encode error: %v\n", err)
+		os.Exit(1)
+	}
+}
+
+// End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/algorithms/03_priority_compass/go/run.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+cd "$(dirname "$0")"
+if command -v go >/dev/null 2>&1; then
+  go run ./cmd/priority_compass "$@"
+else
+  echo "Go is required to run PriorityCompass from source." >&2
+  exit 127
+fi
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/03_priority_compass/go/run.sh"
+  GENERATED_ALGORITHMS+=("PriorityCompass | Go | algorithms/03_priority_compass/go/run.sh or bin/priority-compass after build")
+}
+
+create_reco_weaver() {
+  write_file "$ROOT/algorithms/04_reco_weaver/rust/Cargo.toml" <<'EOF'
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+
+[package]
+name = "reco_weaver"
+version = "1.0.0"
+edition = "2021"
+description = "Interpretable lightweight recommendation engine."
+license = "Proprietary"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/algorithms/04_reco_weaver/rust/src/main.rs" <<'EOF'
+/*
+Copyright (c) 2026 Devin B. Royal. All rights reserved.
+Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+Proprietary and confidential.
+*/
+
+use std::collections::{HashMap, HashSet};
+use std::env;
+use std::error::Error;
+use std::fs::File;
+use std::io::{BufRead, BufReader};
+
+#[derive(Debug, Clone)]
+struct Interaction {
+    user: String,
+    item: String,
+    action: String,
+    rating: f64,
+}
+
+#[derive(Debug)]
+struct Recommendation {
+    item: String,
+    score: f64,
+    reasons: Vec<String>,
+}
+
+fn usage() {
+    eprintln!("RecoWeaver — interpretable recommendation engine");
+    eprintln!("Usage: reco_weaver --input FILE --user USER [--limit N]");
+    eprintln!("Input CSV columns: user,item,action,rating,timestamp. Lines starting with # are ignored.");
+}
+
+fn action_weight(action: &str) -> f64 {
+    match action.to_ascii_lowercase().as_str() {
+        "buy" | "purchase" | "complete" => 3.0,
+        "save" | "favorite" => 2.2,
+        "click" | "view" => 1.0,
+        "dismiss" | "hide" => -2.0,
+        _ => 0.8,
+    }
+}
+
+fn parse_csv_line(line: &str) -> Vec<String> {
+    let mut fields = Vec::new();
+    let mut current = String::new();
+    let mut in_quotes = false;
+    let mut chars = line.chars().peekable();
+    while let Some(ch) = chars.next() {
+        match ch {
+            '"' => {
+                if in_quotes && chars.peek() == Some(&'"') {
+                    current.push('"');
+                    chars.next();
+                } else {
+                    in_quotes = !in_quotes;
+                }
+            }
+            ',' if !in_quotes => {
+                fields.push(current.trim().to_string());
+                current.clear();
+            }
+            _ => current.push(ch),
+        }
+    }
+    fields.push(current.trim().to_string());
+    fields
+}
+
+fn read_interactions(path: &str) -> Result<Vec<Interaction>, Box<dyn Error>> {
+    let file = File::open(path)?;
+    let reader = BufReader::new(file);
+    let mut interactions = Vec::new();
+    let mut header_seen = false;
+    for raw in reader.lines() {
+        let line = raw?;
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') { continue; }
+        if !header_seen {
+            header_seen = true;
+            if trimmed.to_ascii_lowercase().contains("user,item") { continue; }
+        }
+        let fields = parse_csv_line(trimmed);
+        if fields.len() < 4 { continue; }
+        let rating = fields[3].parse::<f64>().unwrap_or(1.0).clamp(0.0, 5.0);
+        interactions.push(Interaction { user: fields[0].clone(), item: fields[1].clone(), action: fields[2].clone(), rating });
+    }
+    if interactions.is_empty() { return Err("no interactions found".into()); }
+    Ok(interactions)
+}
+
+fn cosine_similarity(a: &HashMap<String, f64>, b: &HashMap<String, f64>) -> f64 {
+    let mut dot = 0.0;
+    let mut norm_a = 0.0;
+    let mut norm_b = 0.0;
+    for value in a.values() { norm_a += value * value; }
+    for value in b.values() { norm_b += value * value; }
+    for (item, av) in a {
+        if let Some(bv) = b.get(item) { dot += av * bv; }
+    }
+    if norm_a == 0.0 || norm_b == 0.0 { 0.0 } else { dot / (norm_a.sqrt() * norm_b.sqrt()) }
+}
+
+fn recommend(interactions: &[Interaction], target_user: &str, limit: usize) -> Vec<Recommendation> {
+    let mut user_vectors: HashMap<String, HashMap<String, f64>> = HashMap::new();
+    let mut popularity: HashMap<String, f64> = HashMap::new();
+    for interaction in interactions {
+        let weight = action_weight(&interaction.action) * (1.0 + interaction.rating / 5.0);
+        *user_vectors.entry(interaction.user.clone()).or_default().entry(interaction.item.clone()).or_default() += weight;
+        *popularity.entry(interaction.item.clone()).or_default() += weight.max(0.0);
+    }
+
+    let target = user_vectors.get(target_user).cloned().unwrap_or_default();
+    let seen: HashSet<String> = target.keys().cloned().collect();
+    let mut scores: HashMap<String, f64> = HashMap::new();
+    let mut reasons: HashMap<String, Vec<String>> = HashMap::new();
+
+    for (user, vector) in &user_vectors {
+        if user == target_user { continue; }
+        let sim = cosine_similarity(&target, vector);
+        if sim <= 0.0 { continue; }
+        for (item, weight) in vector {
+            if seen.contains(item) { continue; }
+            let contribution = sim * weight;
+            *scores.entry(item.clone()).or_default() += contribution;
+            reasons.entry(item.clone()).or_default().push(format!("similar user {} contributed {:.3}", user, contribution));
+        }
+    }
+
+    for (item, pop) in &popularity {
+        if seen.contains(item) { continue; }
+        let contribution = pop.ln_1p() * 0.35;
+        *scores.entry(item.clone()).or_default() += contribution;
+        reasons.entry(item.clone()).or_default().push(format!("global demand contributed {:.3}", contribution));
+    }
+
+    let mut output: Vec<Recommendation> = scores.into_iter()
+        .map(|(item, score)| Recommendation { item: item.clone(), score, reasons: reasons.remove(&item).unwrap_or_default() })
+        .collect();
+    output.sort_by(|a, b| b.score.partial_cmp(&a.score).unwrap_or(std::cmp::Ordering::Equal).then(a.item.cmp(&b.item)));
+    output.truncate(limit);
+    output
+}
+
+fn escape_json(value: &str) -> String {
+    value.replace('\\', "\\\\").replace('"', "\\\"").replace('\n', "\\n").replace('\r', "\\r").replace('\t', "\\t")
+}
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let args: Vec<String> = env::args().collect();
+    let mut input = String::new();
+    let mut user = String::new();
+    let mut limit = 5usize;
+    let mut i = 1;
+    while i < args.len() {
+        match args[i].as_str() {
+            "--input" | "-i" => { i += 1; input = args.get(i).ok_or("missing --input value")?.clone(); }
+            "--user" | "-u" => { i += 1; user = args.get(i).ok_or("missing --user value")?.clone(); }
+            "--limit" => { i += 1; limit = args.get(i).ok_or("missing --limit value")?.parse::<usize>()?; }
+            "--help" | "-h" => { usage(); return Ok(()); }
+            other => return Err(format!("unknown argument: {}", other).into()),
+        }
+        i += 1;
+    }
+    if input.is_empty() || user.is_empty() { usage(); return Err("--input and --user are required".into()); }
+    let interactions = read_interactions(&input)?;
+    let recommendations = recommend(&interactions, &user, limit.max(1));
+
+    println!("{{");
+    println!("  \"algorithm\": \"RecoWeaver\",");
+    println!("  \"user\": \"{}\",", escape_json(&user));
+    println!("  \"recommendations\": [");
+    for (idx, rec) in recommendations.iter().enumerate() {
+        println!("    {{");
+        println!("      \"rank\": {},", idx + 1);
+        println!("      \"item\": \"{}\",", escape_json(&rec.item));
+        println!("      \"score\": {:.4},", rec.score);
+        println!("      \"reasons\": [");
+        for (ridx, reason) in rec.reasons.iter().enumerate() {
+            let suffix = if ridx + 1 == rec.reasons.len() { "" } else { "," };
+            println!("        \"{}\"{}", escape_json(reason), suffix);
+        }
+        println!("      ]");
+        let suffix = if idx + 1 == recommendations.len() { "" } else { "," };
+        println!("    }}{}", suffix);
+    }
+    println!("  ]");
+    println!("}}");
+    Ok(())
+}
+
+/* End of file. © 2026 Devin B. Royal. All rights reserved. */
+EOF
+
+  write_file "$ROOT/algorithms/04_reco_weaver/rust/run.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+cd "$(dirname "$0")"
+if command -v cargo >/dev/null 2>&1; then
+  cargo run --quiet -- "$@"
+elif command -v rustc >/dev/null 2>&1; then
+  mkdir -p target/manual
+  rustc src/main.rs -O -o target/manual/reco_weaver
+  ./target/manual/reco_weaver "$@"
+else
+  echo "Cargo or rustc is required to run RecoWeaver." >&2
+  exit 127
+fi
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/04_reco_weaver/rust/run.sh"
+  GENERATED_ALGORITHMS+=("RecoWeaver | Rust | algorithms/04_reco_weaver/rust/run.sh or bin/reco-weaver after build")
+}
+
+create_stream_guardian() {
+  write_file "$ROOT/algorithms/05_stream_guardian/typescript/package.json" <<'EOF'
+{
+  "name": "stream-guardian",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Streaming data deduplication and conflict resolution CLI.",
+  "scripts": {
+    "start": "node dist/stream_guardian.mjs",
+    "build": "tsc -p tsconfig.json"
+  },
+  "bin": {
+    "stream-guardian": "dist/stream_guardian.mjs"
+  },
+  "license": "UNLICENSED"
+}
+EOF
+
+  write_file "$ROOT/algorithms/05_stream_guardian/typescript/tsconfig.json" <<'EOF'
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "skipLibCheck": true,
+    "esModuleInterop": true
+  },
+  "include": ["src/**/*.ts"]
+}
+EOF
+
+  write_file "$ROOT/algorithms/05_stream_guardian/typescript/src/stream_guardian.ts" <<'EOF'
+// Copyright (c) 2026 Devin B. Royal. All rights reserved.
+// Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+// Proprietary and confidential.
+
+// @ts-nocheck
+import * as fs from "node:fs";
+
+type JsonRecord = Record<string, unknown>;
+
+type ResolvedRecord = {
+  key: string;
+  winner: JsonRecord;
+  duplicates: number;
+  conflicts: string[];
+};
+
+const DEFAULT_PRIORITY: Record<string, number> = { core: 100, primary: 90, partner: 60, edge: 40, unknown: 10 };
+
+function usage(): void {
+  console.error(`StreamGuardian — event deduplication and conflict resolution.
+
+Input: NDJSON events with entity or id, version, updated_at, source, and payload.
+Output: JSON containing resolved records and conflict report.
+
+Usage:
+  node dist/stream_guardian.mjs --input FILE [--key entity] [--merge safe]
+
+Example:
+  node dist/stream_guardian.mjs --input ../../../samples/stream/events.ndjson --key entity --merge safe`);
+}
+
+function asNumber(value: unknown, fallback = 0): number {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function asTime(value: unknown): number {
+  const parsed = Date.parse(String(value ?? ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
+function sourcePriority(value: unknown): number {
+  const key = String(value ?? "unknown").toLowerCase();
+  return DEFAULT_PRIORITY[key] ?? DEFAULT_PRIORITY.unknown;
+}
+
+function compareEvents(a: JsonRecord, b: JsonRecord): number {
+  const versionDelta = asNumber(a.version) - asNumber(b.version);
+  if (versionDelta !== 0) return versionDelta;
+  const timeDelta = asTime(a.updated_at) - asTime(b.updated_at);
+  if (timeDelta !== 0) return timeDelta;
+  return sourcePriority(a.source) - sourcePriority(b.source);
+}
+
+function objectPayload(event: JsonRecord): JsonRecord {
+  const payload = event.payload;
+  return payload && typeof payload === "object" && !Array.isArray(payload) ? payload as JsonRecord : {};
+}
+
+function safeMerge(winner: JsonRecord, challenger: JsonRecord, conflicts: string[]): JsonRecord {
+  const merged: JsonRecord = { ...winner };
+  const winnerPayload = objectPayload(winner);
+  const challengerPayload = objectPayload(challenger);
+  const payload: JsonRecord = { ...winnerPayload };
+  for (const [field, value] of Object.entries(challengerPayload)) {
+    if (!(field in payload)) {
+      payload[field] = value;
+    } else if (JSON.stringify(payload[field]) !== JSON.stringify(value)) {
+      conflicts.push(`payload.${field}`);
+    }
+  }
+  merged.payload = payload;
+  return merged;
+}
+
+function parseArgs(argv: string[]): { input: string; key: string; merge: string } {
+  const out = { input: "", key: "entity", merge: "safe" };
+  for (let i = 2; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--help" || arg === "-h") { usage(); process.exit(0); }
+    if (arg === "--input" || arg === "-i") { out.input = argv[++i] ?? ""; continue; }
+    if (arg === "--key") { out.key = argv[++i] ?? "entity"; continue; }
+    if (arg === "--merge") { out.merge = argv[++i] ?? "safe"; continue; }
+    throw new Error(`unknown argument: ${arg}`);
+  }
+  if (!out.input) throw new Error("--input is required");
+  return out;
+}
+
+function main(): void {
+  const args = parseArgs(process.argv);
+  const text = fs.readFileSync(args.input, "utf8");
+  const groups = new Map<string, JsonRecord[]>();
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const event = JSON.parse(trimmed) as JsonRecord;
+    if ("_copyright" in event || "_footer" in event) continue;
+    const key = String(event[args.key] ?? event.id ?? "");
+    if (!key) continue;
+    const list = groups.get(key) ?? [];
+    list.push(event);
+    groups.set(key, list);
+  }
+
+  const resolved: ResolvedRecord[] = [];
+  for (const [key, events] of groups.entries()) {
+    events.sort((a, b) => compareEvents(b, a));
+    let winner = events[0];
+    const conflicts: string[] = [];
+    if (args.merge === "safe") {
+      for (const challenger of events.slice(1)) {
+        winner = safeMerge(winner, challenger, conflicts);
+      }
+    }
+    resolved.push({ key, winner, duplicates: Math.max(0, events.length - 1), conflicts: [...new Set(conflicts)].sort() });
+  }
+  resolved.sort((a, b) => a.key.localeCompare(b.key));
+  console.log(JSON.stringify({ algorithm: "StreamGuardian", resolved, record_count: resolved.length }, null, 2));
+}
+
+try {
+  main();
+} catch (error) {
+  console.error(`StreamGuardian error: ${(error as Error).message}`);
+  process.exit(1);
+}
+
+// End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+
+  write_file "$ROOT/algorithms/05_stream_guardian/typescript/dist/stream_guardian.mjs" <<'EOF'
+#!/usr/bin/env node
+// Copyright (c) 2026 Devin B. Royal. All rights reserved.
+// Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+// Proprietary and confidential.
+
+import * as fs from "node:fs";
+const DEFAULT_PRIORITY = { core: 100, primary: 90, partner: 60, edge: 40, unknown: 10 };
+function usage() { console.error(`StreamGuardian — event deduplication and conflict resolution.
+
+Usage:
+  node dist/stream_guardian.mjs --input FILE [--key entity] [--merge safe]
+
+Example:
+  node dist/stream_guardian.mjs --input ../../../samples/stream/events.ndjson --key entity --merge safe`); }
+function asNumber(value, fallback = 0) { const parsed = Number(value); return Number.isFinite(parsed) ? parsed : fallback; }
+function asTime(value) { const parsed = Date.parse(String(value ?? "")); return Number.isFinite(parsed) ? parsed : 0; }
+function sourcePriority(value) { const key = String(value ?? "unknown").toLowerCase(); return DEFAULT_PRIORITY[key] ?? DEFAULT_PRIORITY.unknown; }
+function compareEvents(a, b) { const versionDelta = asNumber(a.version) - asNumber(b.version); if (versionDelta !== 0) return versionDelta; const timeDelta = asTime(a.updated_at) - asTime(b.updated_at); if (timeDelta !== 0) return timeDelta; return sourcePriority(a.source) - sourcePriority(b.source); }
+function objectPayload(event) { const payload = event.payload; return payload && typeof payload === "object" && !Array.isArray(payload) ? payload : {}; }
+function safeMerge(winner, challenger, conflicts) { const merged = { ...winner }; const winnerPayload = objectPayload(winner); const challengerPayload = objectPayload(challenger); const payload = { ...winnerPayload }; for (const [field, value] of Object.entries(challengerPayload)) { if (!(field in payload)) payload[field] = value; else if (JSON.stringify(payload[field]) !== JSON.stringify(value)) conflicts.push(`payload.${field}`); } merged.payload = payload; return merged; }
+function parseArgs(argv) { const out = { input: "", key: "entity", merge: "safe" }; for (let i = 2; i < argv.length; i += 1) { const arg = argv[i]; if (arg === "--help" || arg === "-h") { usage(); process.exit(0); } if (arg === "--input" || arg === "-i") { out.input = argv[++i] ?? ""; continue; } if (arg === "--key") { out.key = argv[++i] ?? "entity"; continue; } if (arg === "--merge") { out.merge = argv[++i] ?? "safe"; continue; } throw new Error(`unknown argument: ${arg}`); } if (!out.input) throw new Error("--input is required"); return out; }
+function main() { const args = parseArgs(process.argv); const text = fs.readFileSync(args.input, "utf8"); const groups = new Map(); for (const line of text.split(/\r?\n/)) { const trimmed = line.trim(); if (!trimmed || trimmed.startsWith("#")) continue; const event = JSON.parse(trimmed); if ("_copyright" in event || "_footer" in event) continue; const key = String(event[args.key] ?? event.id ?? ""); if (!key) continue; const list = groups.get(key) ?? []; list.push(event); groups.set(key, list); } const resolved = []; for (const [key, events] of groups.entries()) { events.sort((a, b) => compareEvents(b, a)); let winner = events[0]; const conflicts = []; if (args.merge === "safe") { for (const challenger of events.slice(1)) winner = safeMerge(winner, challenger, conflicts); } resolved.push({ key, winner, duplicates: Math.max(0, events.length - 1), conflicts: [...new Set(conflicts)].sort() }); } resolved.sort((a, b) => a.key.localeCompare(b.key)); console.log(JSON.stringify({ algorithm: "StreamGuardian", resolved, record_count: resolved.length }, null, 2)); }
+try { main(); } catch (error) { console.error(`StreamGuardian error: ${error.message}`); process.exit(1); }
+
+// End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/05_stream_guardian/typescript/dist/stream_guardian.mjs"
+  ln -sf "../algorithms/05_stream_guardian/typescript/dist/stream_guardian.mjs" "$ROOT/bin/stream-guardian"
+  GENERATED_ALGORITHMS+=("StreamGuardian | TypeScript/Node.js | bin/stream-guardian")
+}
+
+create_backup_horizon() {
+  write_file "$ROOT/algorithms/06_backup_horizon/java/src/main/java/com/royal/backup/BackupHorizon.java" <<'EOF'
+/*
+Copyright (c) 2026 Devin B. Royal. All rights reserved.
+Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+Proprietary and confidential.
+*/
+
+package com.royal.backup;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+public final class BackupHorizon {
+    private record Backup(String path, Instant timestamp, long sizeBytes, String tier, String checksum) {}
+    private record Decision(Backup backup, String action, List<String> reasons) {}
+
+    private BackupHorizon() {}
+
+    public static void main(String[] args) {
+        try {
+            Map<String, String> cli = parseArgs(args);
+            if (!cli.containsKey("input")) {
+                usage();
+                System.exit(2);
+            }
+            Path input = Path.of(cli.get("input"));
+            int daily = parseInt(cli.getOrDefault("daily", "3"), "daily");
+            int weekly = parseInt(cli.getOrDefault("weekly", "4"), "weekly");
+            int monthly = parseInt(cli.getOrDefault("monthly", "6"), "monthly");
+            int yearly = parseInt(cli.getOrDefault("yearly", "2"), "yearly");
+            long budgetBytes = parseSize(cli.getOrDefault("budget", "0"));
+            List<Backup> backups = readBackups(input);
+            List<Decision> decisions = optimize(backups, daily, weekly, monthly, yearly, budgetBytes);
+            emitJson(decisions);
+        } catch (Exception ex) {
+            System.err.println("BackupHorizon error: " + ex.getMessage());
+            System.exit(1);
+        }
+    }
+
+    private static void usage() {
+        System.err.println("BackupHorizon — smart backup rotation and retention optimizer");
+        System.err.println("Usage: java com.royal.backup.BackupHorizon --input FILE [--daily 3] [--weekly 4] [--monthly 6] [--yearly 2] [--budget 10GB]");
+    }
+
+    private static Map<String, String> parseArgs(String[] args) {
+        Map<String, String> out = new HashMap<>();
+        for (int i = 0; i < args.length; i++) {
+            String arg = args[i];
+            if (arg.equals("--help") || arg.equals("-h")) {
+                usage();
+                System.exit(0);
+            }
+            if (!arg.startsWith("--")) {
+                throw new IllegalArgumentException("unknown argument: " + arg);
+            }
+            String key = arg.substring(2);
+            if (i + 1 >= args.length) {
+                throw new IllegalArgumentException("missing value for " + arg);
+            }
+            out.put(key, args[++i]);
+        }
+        return out;
+    }
+
+    private static int parseInt(String value, String name) {
+        int parsed = Integer.parseInt(value);
+        if (parsed < 0) throw new IllegalArgumentException(name + " must be non-negative");
+        return parsed;
+    }
+
+    private static long parseSize(String value) {
+        String normalized = value.trim().toUpperCase(Locale.ROOT);
+        if (normalized.equals("0")) return 0L;
+        long multiplier = 1L;
+        if (normalized.endsWith("KB")) { multiplier = 1_000L; normalized = normalized.substring(0, normalized.length() - 2); }
+        else if (normalized.endsWith("MB")) { multiplier = 1_000_000L; normalized = normalized.substring(0, normalized.length() - 2); }
+        else if (normalized.endsWith("GB")) { multiplier = 1_000_000_000L; normalized = normalized.substring(0, normalized.length() - 2); }
+        else if (normalized.endsWith("TB")) { multiplier = 1_000_000_000_000L; normalized = normalized.substring(0, normalized.length() - 2); }
+        return Math.multiplyExact(Long.parseLong(normalized.trim()), multiplier);
+    }
+
+    private static List<Backup> readBackups(Path path) throws IOException {
+        List<Backup> backups = new ArrayList<>();
+        try (BufferedReader reader = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+            String line;
+            boolean header = false;
+            while ((line = reader.readLine()) != null) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
+                if (!header) { header = true; if (trimmed.toLowerCase(Locale.ROOT).startsWith("path,")) continue; }
+                List<String> fields = splitCsv(trimmed);
+                if (fields.size() < 5) continue;
+                backups.add(new Backup(fields.get(0), parseInstant(fields.get(1)), Long.parseLong(fields.get(2)), fields.get(3), fields.get(4)));
+            }
+        }
+        if (backups.isEmpty()) throw new IllegalArgumentException("no backups found");
+        backups.sort(Comparator.comparing(Backup::timestamp).reversed());
+        return backups;
+    }
+
+    private static List<String> splitCsv(String line) {
+        List<String> fields = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean quoted = false;
+        for (int i = 0; i < line.length(); i++) {
+            char c = line.charAt(i);
+            if (c == '"') quoted = !quoted;
+            else if (c == ',' && !quoted) { fields.add(current.toString().trim()); current.setLength(0); }
+            else current.append(c);
+        }
+        fields.add(current.toString().trim());
+        return fields;
+    }
+
+    private static Instant parseInstant(String value) {
+        try { return Instant.parse(value); }
+        catch (DateTimeParseException ex) { return LocalDate.parse(value).atStartOfDay().toInstant(ZoneOffset.UTC); }
+    }
+
+    private static List<Decision> optimize(List<Backup> backups, int daily, int weekly, int monthly, int yearly, long budgetBytes) {
+        Set<String> keepPaths = new HashSet<>();
+        Map<String, Integer> buckets = new HashMap<>();
+        for (Backup backup : backups) {
+            LocalDate day = backup.timestamp().atZone(ZoneOffset.UTC).toLocalDate();
+            keepByBucket(backup, keepPaths, buckets, "D:" + day, daily, "daily");
+            keepByBucket(backup, keepPaths, buckets, "W:" + day.getYear() + "-" + day.get(java.time.temporal.WeekFields.ISO.weekOfWeekBasedYear()), weekly, "weekly");
+            keepByBucket(backup, keepPaths, buckets, "M:" + day.getYear() + "-" + day.getMonthValue(), monthly, "monthly");
+            keepByBucket(backup, keepPaths, buckets, "Y:" + day.getYear(), yearly, "yearly");
+        }
+        if (!backups.isEmpty()) keepPaths.add(backups.get(0).path());
+
+        long keptBytes = 0L;
+        List<Decision> decisions = new ArrayList<>();
+        for (Backup backup : backups) {
+            List<String> reasons = new ArrayList<>();
+            boolean keep = keepPaths.contains(backup.path());
+            if (Duration.between(backup.timestamp(), Instant.now()).toDays() <= 1) { keep = true; reasons.add("latest safety window"); }
+            if (keep) reasons.add("retention bucket selected");
+            if (keep && budgetBytes > 0 && keptBytes + backup.sizeBytes() > budgetBytes) {
+                decisions.add(new Decision(backup, "MOVE_TO_COLD_OR_DELETE_AFTER_VERIFICATION", List.of("storage budget pressure")));
+            } else if (keep) {
+                keptBytes += backup.sizeBytes();
+                decisions.add(new Decision(backup, "KEEP", reasons));
+            } else {
+                decisions.add(new Decision(backup, "DELETE_AFTER_CHECKSUM_AND_RESTORE_TEST", List.of("outside retention horizon")));
+            }
+        }
+        return decisions;
+    }
+
+    private static void keepByBucket(Backup backup, Set<String> keepPaths, Map<String, Integer> buckets, String key, int limit, String label) {
+        if (limit <= 0) return;
+        int count = buckets.getOrDefault(label, 0);
+        if (!buckets.containsKey(key) && count < limit) {
+            keepPaths.add(backup.path());
+            buckets.put(key, 1);
+            buckets.put(label, count + 1);
+        }
+    }
+
+    private static String esc(String value) {
+        return value.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    private static void emitJson(List<Decision> decisions) {
+        System.out.println("{");
+        System.out.println("  \"algorithm\": \"BackupHorizon\",");
+        System.out.println("  \"decisions\": [");
+        for (int i = 0; i < decisions.size(); i++) {
+            Decision d = decisions.get(i);
+            Backup b = d.backup();
+            System.out.println("    {");
+            System.out.println("      \"path\": \"" + esc(b.path()) + "\",");
+            System.out.println("      \"timestamp\": \"" + b.timestamp() + "\",");
+            System.out.println("      \"size_bytes\": " + b.sizeBytes() + ",");
+            System.out.println("      \"tier\": \"" + esc(b.tier()) + "\",");
+            System.out.println("      \"action\": \"" + esc(d.action()) + "\",");
+            System.out.println("      \"reasons\": [");
+            for (int r = 0; r < d.reasons().size(); r++) {
+                System.out.print("        \"" + esc(d.reasons().get(r)) + "\"");
+                System.out.println(r + 1 == d.reasons().size() ? "" : ",");
+            }
+            System.out.println("      ]");
+            System.out.println("    }" + (i + 1 == decisions.size() ? "" : ","));
+        }
+        System.out.println("  ]");
+        System.out.println("}");
+    }
+}
+
+/* End of file. © 2026 Devin B. Royal. All rights reserved. */
+EOF
+
+  write_file "$ROOT/algorithms/06_backup_horizon/java/build.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+cd "$(dirname "$0")"
+if ! command -v javac >/dev/null 2>&1; then
+  echo "javac is required to build BackupHorizon." >&2
+  exit 127
+fi
+mkdir -p build/classes ../../../bin
+javac -encoding UTF-8 -d build/classes src/main/java/com/royal/backup/BackupHorizon.java
+cat > ../../../bin/backup-horizon <<'RUNNER'
+#!/usr/bin/env bash
+exec java -cp "$(dirname "$0")/../algorithms/06_backup_horizon/java/build/classes" com.royal.backup.BackupHorizon "$@"
+RUNNER
+chmod +x ../../../bin/backup-horizon
+echo "Built BackupHorizon at bin/backup-horizon"
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/06_backup_horizon/java/build.sh"
+
+  write_file "$ROOT/algorithms/06_backup_horizon/java/run.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ ! -d build/classes ]; then
+  ./build.sh >/dev/null
+fi
+java -cp build/classes com.royal.backup.BackupHorizon "$@"
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/06_backup_horizon/java/run.sh"
+  GENERATED_ALGORITHMS+=("BackupHorizon | Java | algorithms/06_backup_horizon/java/run.sh or bin/backup-horizon after build")
+}
+
+create_impact_radar() {
+  write_file "$ROOT/algorithms/07_impact_radar/cpp/impact_radar.cpp" <<'EOF'
+/*
+Copyright (c) 2026 Devin B. Royal. All rights reserved.
+Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+Proprietary and confidential.
+*/
+
+#include <algorithm>
+#include <cctype>
+#include <fstream>
+#include <iostream>
+#include <map>
+#include <queue>
+#include <set>
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+static std::string trim(const std::string& value) {
+    size_t start = 0;
+    while (start < value.size() && std::isspace(static_cast<unsigned char>(value[start]))) start++;
+    size_t end = value.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(value[end - 1]))) end--;
+    return value.substr(start, end - start);
+}
+
+static std::string escape_json(const std::string& value) {
+    std::ostringstream out;
+    for (char c : value) {
+        switch (c) {
+            case '\\': out << "\\\\"; break;
+            case '"': out << "\\\""; break;
+            case '\n': out << "\\n"; break;
+            case '\r': out << "\\r"; break;
+            case '\t': out << "\\t"; break;
+            default: out << c; break;
+        }
+    }
+    return out.str();
+}
+
+static std::map<std::string, std::vector<std::string>> read_graph(const std::string& path) {
+    std::ifstream file(path);
+    if (!file) throw std::runtime_error("cannot open graph file: " + path);
+    std::map<std::string, std::vector<std::string>> graph;
+    std::string line;
+    while (std::getline(file, line)) {
+        line = trim(line);
+        if (line.empty() || line[0] == '#') continue;
+        size_t arrow = line.find("->");
+        if (arrow == std::string::npos) continue;
+        std::string from = trim(line.substr(0, arrow));
+        std::string to = trim(line.substr(arrow + 2));
+        if (!from.empty() && !to.empty()) graph[from].push_back(to);
+    }
+    for (auto& pair : graph) {
+        std::sort(pair.second.begin(), pair.second.end());
+        pair.second.erase(std::unique(pair.second.begin(), pair.second.end()), pair.second.end());
+    }
+    return graph;
+}
+
+static std::vector<std::string> read_changed(const std::string& path) {
+    std::ifstream file(path);
+    if (!file) throw std::runtime_error("cannot open changed file: " + path);
+    std::vector<std::string> changed;
+    std::string line;
+    while (std::getline(file, line)) {
+        line = trim(line);
+        if (line.empty() || line[0] == '#') continue;
+        changed.push_back(line);
+    }
+    if (changed.empty()) throw std::runtime_error("changed file has no modules");
+    return changed;
+}
+
+struct NodeImpact {
+    std::string node;
+    int distance;
+    std::string via;
+};
+
+static std::vector<NodeImpact> analyze(const std::map<std::string, std::vector<std::string>>& graph, const std::vector<std::string>& changed) {
+    std::queue<NodeImpact> queue;
+    std::map<std::string, NodeImpact> best;
+    for (const auto& node : changed) {
+        NodeImpact item{node, 0, "changed"};
+        queue.push(item);
+        best[node] = item;
+    }
+    while (!queue.empty()) {
+        NodeImpact current = queue.front();
+        queue.pop();
+        auto found = graph.find(current.node);
+        if (found == graph.end()) continue;
+        for (const auto& next : found->second) {
+            if (!best.count(next) || current.distance + 1 < best[next].distance) {
+                NodeImpact impact{next, current.distance + 1, current.node};
+                best[next] = impact;
+                queue.push(impact);
+            }
+        }
+    }
+    std::vector<NodeImpact> impacts;
+    for (const auto& pair : best) impacts.push_back(pair.second);
+    std::sort(impacts.begin(), impacts.end(), [](const NodeImpact& a, const NodeImpact& b) {
+        if (a.distance != b.distance) return a.distance < b.distance;
+        return a.node < b.node;
+    });
+    return impacts;
+}
+
+static void usage() {
+    std::cerr << "ImpactRadar — dependency impact analyzer\n";
+    std::cerr << "Usage: impact_radar --graph graph.txt --changed changed.txt\n";
+    std::cerr << "Graph format: dependency -> dependent\n";
+}
+
+int main(int argc, char** argv) {
+    try {
+        std::string graph_path;
+        std::string changed_path;
+        for (int i = 1; i < argc; ++i) {
+            std::string arg = argv[i];
+            if (arg == "--help" || arg == "-h") { usage(); return 0; }
+            if ((arg == "--graph" || arg == "-g") && i + 1 < argc) { graph_path = argv[++i]; continue; }
+            if ((arg == "--changed" || arg == "-c") && i + 1 < argc) { changed_path = argv[++i]; continue; }
+            throw std::runtime_error("unknown or incomplete argument: " + arg);
+        }
+        if (graph_path.empty() || changed_path.empty()) { usage(); return 2; }
+        auto graph = read_graph(graph_path);
+        auto changed = read_changed(changed_path);
+        auto impacts = analyze(graph, changed);
+        std::cout << "{\n";
+        std::cout << "  \"algorithm\": \"ImpactRadar\",\n";
+        std::cout << "  \"impacted\": [\n";
+        for (size_t i = 0; i < impacts.size(); ++i) {
+            const auto& impact = impacts[i];
+            std::cout << "    {\"module\": \"" << escape_json(impact.node) << "\", \"distance\": " << impact.distance << ", \"via\": \"" << escape_json(impact.via) << "\"}";
+            std::cout << (i + 1 == impacts.size() ? "\n" : ",\n");
+        }
+        std::cout << "  ]\n";
+        std::cout << "}\n";
+        return 0;
+    } catch (const std::exception& ex) {
+        std::cerr << "ImpactRadar error: " << ex.what() << "\n";
+        return 1;
+    }
+}
+
+/* End of file. © 2026 Devin B. Royal. All rights reserved. */
+EOF
+
+  write_file "$ROOT/algorithms/07_impact_radar/cpp/build.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+cd "$(dirname "$0")"
+if ! command -v g++ >/dev/null 2>&1; then
+  echo "g++ is required to build ImpactRadar." >&2
+  exit 127
+fi
+mkdir -p build ../../../bin
+g++ -std=c++17 -O2 -Wall -Wextra -pedantic impact_radar.cpp -o build/impact_radar
+cp build/impact_radar ../../../bin/impact-radar
+echo "Built ImpactRadar at bin/impact-radar"
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/07_impact_radar/cpp/build.sh"
+
+  write_file "$ROOT/algorithms/07_impact_radar/cpp/run.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ ! -x build/impact_radar ]; then
+  ./build.sh >/dev/null
+fi
+./build/impact_radar "$@"
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/algorithms/07_impact_radar/cpp/run.sh"
+  GENERATED_ALGORITHMS+=("ImpactRadar | C++ | algorithms/07_impact_radar/cpp/run.sh or bin/impact-radar after build")
+}
+
+create_runner() {
+  write_file "$ROOT/scripts/run_all_examples.sh" <<'EOF'
+#!/usr/bin/env bash
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+echo "== SentinelLogLens =="
+"$ROOT/bin/sentinel-loglens" -i "$ROOT/samples/loglens/ops.log" --top 5
+
+echo "== BackpressureOracle =="
+if command -v python3 >/dev/null 2>&1; then
+  python3 "$ROOT/algorithms/02_backpressure_oracle/python/backpressure_oracle.py" -i "$ROOT/samples/backpressure/api_events.csv" --format table
+else
+  echo "python3 missing; skipping BackpressureOracle"
+fi
+
+echo "== PriorityCompass =="
+if [ -x "$ROOT/bin/priority-compass" ]; then
+  "$ROOT/bin/priority-compass" --input "$ROOT/samples/priority/tasks.json" --format table --now 2026-05-02
+elif command -v go >/dev/null 2>&1; then
+  (cd "$ROOT/algorithms/03_priority_compass/go" && go run ./cmd/priority_compass --input "$ROOT/samples/priority/tasks.json" --format table --now 2026-05-02)
+else
+  echo "go missing; skipping PriorityCompass"
+fi
+
+echo "== RecoWeaver =="
+if [ -x "$ROOT/bin/reco-weaver" ]; then
+  "$ROOT/bin/reco-weaver" --input "$ROOT/samples/reco/interactions.csv" --user devin --limit 3
+elif command -v cargo >/dev/null 2>&1 || command -v rustc >/dev/null 2>&1; then
+  "$ROOT/algorithms/04_reco_weaver/rust/run.sh" --input "$ROOT/samples/reco/interactions.csv" --user devin --limit 3
+else
+  echo "rust/cargo missing; skipping RecoWeaver"
+fi
+
+echo "== StreamGuardian =="
+if command -v node >/dev/null 2>&1; then
+  node "$ROOT/algorithms/05_stream_guardian/typescript/dist/stream_guardian.mjs" --input "$ROOT/samples/stream/events.ndjson" --key entity --merge safe
+else
+  echo "node missing; skipping StreamGuardian"
+fi
+
+echo "== BackupHorizon =="
+if [ -x "$ROOT/bin/backup-horizon" ]; then
+  "$ROOT/bin/backup-horizon" --input "$ROOT/samples/backup/backups.csv" --daily 3 --weekly 3 --monthly 3 --yearly 1 --budget 4GB
+elif command -v javac >/dev/null 2>&1 && command -v java >/dev/null 2>&1; then
+  "$ROOT/algorithms/06_backup_horizon/java/run.sh" --input "$ROOT/samples/backup/backups.csv" --daily 3 --weekly 3 --monthly 3 --yearly 1 --budget 4GB
+else
+  echo "java/javac missing; skipping BackupHorizon"
+fi
+
+echo "== ImpactRadar =="
+if [ -x "$ROOT/bin/impact-radar" ]; then
+  "$ROOT/bin/impact-radar" --graph "$ROOT/samples/impact/graph.txt" --changed "$ROOT/samples/impact/changed.txt"
+elif command -v g++ >/dev/null 2>&1; then
+  "$ROOT/algorithms/07_impact_radar/cpp/run.sh" --graph "$ROOT/samples/impact/graph.txt" --changed "$ROOT/samples/impact/changed.txt"
+else
+  echo "g++ missing; skipping ImpactRadar"
+fi
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.
+EOF
+  make_executable "$ROOT/scripts/run_all_examples.sh"
+}
+
+build_if_possible() {
+  if have go; then
+    (cd "$ROOT/algorithms/03_priority_compass/go" && go build -o "$ROOT/bin/priority-compass" ./cmd/priority_compass) && BUILD_NOTES+=("Built Go PriorityCompass") || BUILD_NOTES+=("Go PriorityCompass build failed; source remains runnable with go run")
+  else
+    BUILD_NOTES+=("Go not found; skipped PriorityCompass build")
+  fi
+
+  if have cargo; then
+    (cd "$ROOT/algorithms/04_reco_weaver/rust" && cargo build --release && cp target/release/reco_weaver "$ROOT/bin/reco-weaver") && BUILD_NOTES+=("Built Rust RecoWeaver") || BUILD_NOTES+=("Rust RecoWeaver build failed; source remains available")
+  elif have rustc; then
+    (cd "$ROOT/algorithms/04_reco_weaver/rust" && mkdir -p target/manual && rustc src/main.rs -O -o "$ROOT/bin/reco-weaver") && BUILD_NOTES+=("Built Rust RecoWeaver with rustc") || BUILD_NOTES+=("rustc RecoWeaver build failed; source remains available")
+  else
+    BUILD_NOTES+=("Rust toolchain not found; skipped RecoWeaver build")
+  fi
+
+  if have node; then
+    BUILD_NOTES+=("Node found; StreamGuardian prebuilt runner is ready")
+    if have tsc; then
+      (cd "$ROOT/algorithms/05_stream_guardian/typescript" && tsc -p tsconfig.json) && chmod +x "$ROOT/algorithms/05_stream_guardian/typescript/dist/stream_guardian.mjs" && BUILD_NOTES+=("Compiled TypeScript StreamGuardian") || BUILD_NOTES+=("TypeScript compile failed; prebuilt Node runner remains ready")
+    else
+      BUILD_NOTES+=("tsc not found; using generated Node.js runner for StreamGuardian")
+    fi
+  else
+    BUILD_NOTES+=("Node not found; skipped StreamGuardian runtime validation")
+  fi
+
+  if have javac && have java; then
+    "$ROOT/algorithms/06_backup_horizon/java/build.sh" >/dev/null && BUILD_NOTES+=("Built Java BackupHorizon") || BUILD_NOTES+=("Java BackupHorizon build failed; source remains available")
+  else
+    BUILD_NOTES+=("javac/java not found; skipped BackupHorizon build")
+  fi
+
+  if have g++; then
+    "$ROOT/algorithms/07_impact_radar/cpp/build.sh" >/dev/null && BUILD_NOTES+=("Built C++ ImpactRadar") || BUILD_NOTES+=("C++ ImpactRadar build failed; source remains available")
+  else
+    BUILD_NOTES+=("g++ not found; skipped ImpactRadar build")
+  fi
+
+  if have python3; then
+    BUILD_NOTES+=("Python3 found; BackpressureOracle is ready")
+  else
+    BUILD_NOTES+=("python3 not found; BackpressureOracle generated but cannot run here")
+  fi
+}
+
+print_summary() {
+  cat <<EOF
+
+Polyglot Algorithm Suite generated at:
+  $ROOT
+
+Algorithms generated:
+EOF
+  local item
+  for item in "${GENERATED_ALGORITHMS[@]}"; do
+    printf '  - %s\n' "$item"
+  done
+
+  cat <<'EOF'
+
+Basic examples:
+  ./bin/sentinel-loglens -i samples/loglens/ops.log --top 5
+  python3 algorithms/02_backpressure_oracle/python/backpressure_oracle.py -i samples/backpressure/api_events.csv --format table
+  algorithms/03_priority_compass/go/run.sh --input samples/priority/tasks.json --format table --now 2026-05-02
+  algorithms/04_reco_weaver/rust/run.sh --input samples/reco/interactions.csv --user devin --limit 3
+  node algorithms/05_stream_guardian/typescript/dist/stream_guardian.mjs --input samples/stream/events.ndjson --key entity --merge safe
+  algorithms/06_backup_horizon/java/run.sh --input samples/backup/backups.csv --daily 3 --weekly 3 --monthly 3 --yearly 1 --budget 4GB
+  algorithms/07_impact_radar/cpp/run.sh --graph samples/impact/graph.txt --changed samples/impact/changed.txt
+
+Run all available examples:
+  cd polyglot_algorithm_suite && ./scripts/run_all_examples.sh
+
+Build notes:
+EOF
+  for item in "${BUILD_NOTES[@]}"; do
+    printf '  - %s\n' "$item"
+  done
+}
+
+main() {
+  create_dirs
+  create_readme
+  create_makefile
+  create_samples
+  create_sentinel_loglens
+  create_backpressure_oracle
+  create_priority_compass
+  create_reco_weaver
+  create_stream_guardian
+  create_backup_horizon
+  create_impact_radar
+  create_runner
+  build_if_possible
+  print_summary
+}
+
+main "$@"
+
+# End of file. © 2026 Devin B. Royal. All rights reserved.

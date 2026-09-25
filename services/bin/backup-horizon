@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec java -cp "$(dirname "$0")/../algorithms/06_backup_horizon/java/build/classes" com.royal.backup.BackupHorizon "$@"

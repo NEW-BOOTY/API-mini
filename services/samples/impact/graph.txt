@@ -1,0 +1,14 @@
+# Copyright (c) 2026 Devin B. Royal. All rights reserved.
+# Unauthorized copying, modification, distribution, or use of this file, via any medium, is strictly prohibited.
+# Proprietary and confidential.
+auth-core -> api-gateway
+api-gateway -> mobile-app
+api-gateway -> admin-console
+auth-core -> billing-service
+billing-service -> invoice-worker
+billing-service -> revenue-dashboard
+shared-config -> auth-core
+shared-config -> billing-service
+shared-config -> data-exporter
+data-exporter -> compliance-report
+# End of file. © 2026 Devin B. Royal. All rights reserved.

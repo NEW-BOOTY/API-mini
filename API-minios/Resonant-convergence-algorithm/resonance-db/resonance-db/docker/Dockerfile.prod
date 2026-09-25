@@ -1,0 +1,13 @@
+# © 2025 Devin B. Royal — All Rights Reserved.
+FROM golang:1.22-alpine AS build
+WORKDIR /src
+COPY . .
+RUN go build -o /bin/resonance-db ./cmd/resonance-db
+
+FROM alpine:3.20
+RUN addgroup -S resonance && adduser -S resonance -G resonance
+COPY --from=build /bin/resonance-db /usr/local/bin/resonance-db
+COPY configs/cluster.yaml /etc/resonance/cluster.yaml
+USER resonance
+ENTRYPOINT ["/usr/local/bin/resonance-db"]
+CMD ["--config", "/etc/resonance/cluster.yaml"]

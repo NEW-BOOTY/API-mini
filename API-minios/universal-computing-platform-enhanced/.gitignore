@@ -1,0 +1,35 @@
+# Copyright © 2026, Devin B. Royal. All rights reserved.
+
+# Python/runtime
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+__MACOSX/
+._*
+.vscode/
+.idea/
+
+# UCP runtime state
+reports/*.json
+receipts/*.json
+data/keys/*.pem
+data/knowledge_store.json
+.env
+
+# Build artifacts
+dist/
+build/
+wheelhouse/
+
+# Copyright © 2026, Devin B. Royal. All rights reserved.

@@ -1,0 +1,12 @@
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/benchmark/ReferenceBenchmarks.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/cli/PHCMain.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/core/PrimeHarmonicAnalyzer.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/core/SpectralPrime.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/export/DataExporters.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/math/Complex.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/math/ExpressionEvaluator.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/precision/HighPrecisionZeta.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/primes/PrimeToolkit.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/riemann/RiemannZeta.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/visual/PHCVisualizer.java
+/Volumes/IAmCdRom/Workspace/Λ‑RPM/PHCSystem/src/main/java/com/devinroyal/phc/visual/WebGLExporter.java

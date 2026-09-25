@@ -1,0 +1,6 @@
+#!/bin/bash
+BACKUP_DIR="./backup"
+mkdir -p "$BACKUP_DIR"
+ARCHIVE="$BACKUP_DIR/snapshot_$(date +%Y%m%d-%H%M%S).tar.gz"
+tar -czf "$ARCHIVE" /etc /boot /usr/sbin /usr/bin /bin /sbin 2>/dev/null
+echo "Snapshot saved: $ARCHIVE"

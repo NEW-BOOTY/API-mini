@@ -1,0 +1,8 @@
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.
+.venv
+__pycache__
+.pytest_cache
+*.pyc
+*.db
+.env
+# Copyright © 2026 Devin B. Royal. All Rights Reserved.

@@ -1,0 +1,29 @@
+# Copyright © Devin B. Royal. All Rights Reserved.
+_format_version: "3.0"
+services:
+  - name: spos-gateway
+    url: http://spos-platform:8787
+    routes:
+      - name: spos-public
+        paths: ["/"]
+    plugins:
+      - name: jwt
+        config:
+          key_claim_name: iss
+          claims_to_verify: [exp]
+      - name: rate-limiting
+        config:
+          minute: 120
+          policy: local
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 8
+consumers:
+  - username: keycloak-tenant
+    jwt_secrets:
+      - key: https://keycloak.example.com/realms/spos
+        algorithm: RS256
+  - username: azure-tenant
+    jwt_secrets:
+      - key: https://login.microsoftonline.com/common/v2.0
+        algorithm: RS256

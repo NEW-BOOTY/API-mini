@@ -1,0 +1,24 @@
+<!-- Copyright (c) 2026, Devin B. Royal. All rights reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>UCP Dashboard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; background: #0b0f14; color: #e6edf3; }
+  h1 { font-size: 1.4rem; }
+  .card { background: #111823; border: 1px solid #223; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  .ok { color: #3fb950; } .bad { color: #f85149; } .warn { color: #d29922; }
+  pre { white-space: pre-wrap; word-break: break-all; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+  <h1>Universal Computing Platform — Local Dashboard</h1>
+  <p class="warn">Note: this page reads JSON from ../../reports/ via fetch(); most
+  browsers block fetch() of local files opened directly (file://). Serve this
+  directory with <code>python3 -m http.server</code> from the project root and
+  open <code>http://localhost:8000/web/public/index.html</code>.</p>
+  <div id="reports"></div>
+  <script src="../src/main.js"></script>
+</body>
+</html>

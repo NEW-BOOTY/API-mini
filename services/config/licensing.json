@@ -1,0 +1,9 @@
+{
+  "_comment": "// Copyright (c) 2026 Devin B. Royal. All rights reserved.",
+  "license_key_file": "config/license.key",
+  "policies": {
+    "rate_limit": "1000 requests/day per key",
+    "validity": "perpetual for demo"
+  }
+}
+/* End of file. © 2026 Devin B. Royal. All rights reserved. */
