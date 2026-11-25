@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAVA1KIND™ Operator Control Panel</title>
+<link rel="stylesheet" href="/static/style.css?v=1795415040">
+</head>
+<body>
+<!-- ── Login overlay ─────────────────────────────────────────────────────── -->
+<!-- Visible by default; app.js hides it after session validation succeeds -->
+<div id="login" class="overlay">
+  <div class="card login-card">
+    <h1>JAVA1KIND™ <span>Operator Control Panel</span></h1>
+    <p class="muted">Localhost-only operator dashboard for the JAVA1KIND™ API platform. Enter the platform operator key to continue.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="key">Operator key (GOVERNANCE_API_KEY)</label>
+      <input id="key" type="password" placeholder="paste operator key" required>
+      <button type="submit" class="primary">Unlock panel</button>
+      <p id="loginErr" class="err" hidden></p>
+    </form>
+    <p class="muted small">The key is never stored in the browser. The server validates it and issues a session cookie. All backend calls are proxied through the panel — no key ever leaves the server.</p>
+  </div>
+</div>
+
+<!-- ── App shell ─────────────────────────────────────────────────────────── -->
+<!-- Hidden by default; app.js shows it after session validation -->
+<div id="app" hidden>
+  <header>
+    <div class="brand">JAVA1KIND™ <span>Control Panel</span></div>
+    <nav id="nav">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="lifecycle">Platform Lifecycle</button>
+      <button data-tab="generation">Generation + Qualification</button>
+      <button data-tab="gateway">Gateway Demo</button>
+      <button data-tab="royalty">Royalty SDK</button>
+      <button data-tab="proof">Proof Panel</button>
+      <button data-tab="delivery">Delivery Guide</button>
+      <button data-tab="audit">Audit Log</button>
+      <button data-tab="logs">Live Logs</button>
+    </nav>
+    <button id="logout" class="ghost">Lock</button>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="tab-dashboard" class="tab active">
+      <h2>Platform Overview</h2>
+      <div id="dashGrid" class="grid"></div>
+      <h3>Services</h3>
+      <div id="dashServices" class="table-wrap"></div>
+    </section>
+
+    <!-- Lifecycle -->
+    <section id="tab-lifecycle" class="tab">
+      <h2>Platform Lifecycle <span class="badge">API_SUPERVISOR.SH</span></h2>
+      <p class="muted">Manage the 6 supervised platform services. <strong>Stop</strong> and <strong>Restart</strong> require confirmation.</p>
+      <div class="actions">
+        <button data-lc="status" class="primary">Status</button>
+        <button data-lc="start">Start all</button>
+        <button data-lc="heal">Heal</button>
+        <button data-lc="restart" class="danger">Restart all</button>
+        <button data-lc="stop" class="danger">Stop all</button>
+      </div>
+      <div id="lcServices" class="table-wrap"></div>
+      <h3>Command output</h3>
+      <pre id="lcOutput" class="logbox"></pre>
+    </section>
+
+    <!-- Generation -->
+    <section id="tab-generation" class="tab">
+      <h2>API Generation + Qualification <span class="badge">12-step pipeline</span></h2>
+      <div id="genStatus" class="grid"></div>
+      <h3>Run the factory</h3>
+      <div class="row">
+        <label>API_DESIGNER.SH — GENERATE_COUNT
+          <select id="genCount">
+            <option value="1">1</option><option value="2" selected>2</option>
+            <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          </select>
+          <button id="genDesign" class="primary">Generate (designer)</button>
+          <button id="genEngineer">Engineer (API_FACTORY_ONCE=1)</button>
+        </label>
+      </div>
+      <div class="row">
+        <label>qualify_worker.py target
+          <input id="qualTarget" type="text" value="all" placeholder="all | dir-name">
+          <button id="genQualify" class="primary">Qualify</button>
+        </label>
+      </div>
+      <p class="muted small">Generation streams to Live Logs. Qualification writes signed attestations to <code>.factory_state/attestations/</code>.</p>
+      <h3>Qualification summary <button id="refreshQual" class="ghost small">refresh</button></h3>
+      <pre id="qualSummary" class="logbox"></pre>
+      <h3>Latest qualification events</h3>
+      <div id="qualLatest" class="table-wrap"></div>
+    </section>
+
+    <!-- Gateway demo -->
+    <section id="tab-gateway" class="tab">
+      <h2>Gateway + ThreatShield Demo <span class="badge">:8787 zero-trust</span></h2>
+      <div id="gwStatus" class="grid"></div>
+      <div class="actions">
+        <button id="gwStart" class="primary">Start demo gateway :8787</button>
+        <button id="gwStop" class="danger">Stop demo gateway</button>
+        <button id="gwRefresh">Refresh status</button>
+      </div>
+      <h3>Send probes through the gateway</h3>
+      <div class="actions">
+        <button data-probe="benign" class="primary">Benign request</button>
+        <button data-probe="noauth">No auth (expect 401)</button>
+        <button data-probe="sqli" class="danger">SQLi (expect 403)</button>
+        <button data-probe="xss" class="danger">XSS (expect 403)</button>
+      </div>
+      <div id="gwProbes" class="probe-grid"></div>
+      <h3>Gateway audit chain (tamper-evident) <button id="gwAudit" class="ghost small">refresh</button></h3>
+      <div id="gwAuditView" class="table-wrap"></div>
+    </section>
+
+    <!-- Royalty -->
+    <section id="tab-royalty" class="tab">
+      <h2>Royalty Specification SDK <span class="badge">sovereign security overlay</span></h2>
+      <div class="row">
+        <button id="royPy" class="primary">Run Python demo (subprocess)</button>
+        <button id="royNode" class="primary">Run Node.js demo (generate-proof)</button>
+      </div>
+      <div class="cols">
+        <div>
+          <h3>Python SDK — Sovereign + crypto</h3>
+          <pre id="royPyOut" class="logbox">click "Run Python demo"</pre>
+        </div>
+        <div>
+          <h3>Node.js SDK — generate-proof</h3>
+          <pre id="royNodeOut" class="logbox">click "Run Node.js demo"</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof -->
+    <section id="tab-proof" class="tab">
+      <h2>Proof Panel <span class="badge">customer evidence</span></h2>
+      <p class="muted">Live, verified evidence pulled from real platform sources. <button id="proofRefresh" class="ghost small">refresh all</button></p>
+      <div id="proofTests" class="grid"></div>
+      <h3>Qualification attestations (signed HMAC evidence)</h3>
+      <div id="proofAttest" class="table-wrap"></div>
+      <h3>Gateway audit chain (Merkle-DAG hash chain)</h3>
+      <div id="proofAudit" class="table-wrap"></div>
+      <h3>ThreatShield detection</h3>
+      <div id="proofTs" class="table-wrap"></div>
+      <h3>Qualification summary</h3>
+      <pre id="proofQual" class="logbox"></pre>
+    </section>
+
+    <!-- Delivery -->
+    <section id="tab-delivery" class="tab">
+      <h2>Customer API Delivery Guide</h2>
+      <div id="deliveryStatus" class="grid"></div>
+      <ol class="delivery">
+        <li><strong>Customer requests an API</strong> — <code>customer_generation.py</code> is auth-gated, quota-enforced, and allowlist-validated. A tenant submits a request; the platform validates identity and entitlement before any generation occurs.</li>
+        <li><strong>API is generated by the factory</strong> — <code>API_DESIGNER.SH</code> + <code>api_engineer.sh</code> produce a runnable Python or Java API with security defaults, tests, and Docker support.</li>
+        <li><strong>API is qualified through the 12-step pipeline</strong> — <code>qualify_worker.py</code> compiles, tests, starts, HTTP-verifies, security-scans, and gates publication.</li>
+        <li><strong>API receives a signed attestation</strong> — <code>attestation.py</code> writes an HMAC-SHA256-signed record to <code>.factory_state/attestations/</code> (signing activates with <code>FACTORY_ATTESTATION_KEY</code>).</li>
+        <li><strong>API is packaged for delivery</strong> — <code>inventory.py</code> creates a download package listing files, digests, and qualification evidence.</li>
+        <li><strong>Customer receives a qualified, attested, documented API package</strong> — a deliverable whose origin and integrity are cryptographically provable.</li>
+      </ol>
+    </section>
+
+    <!-- Audit -->
+    <section id="tab-audit" class="tab">
+      <h2>Panel Audit Log <span class="badge">tamper-evident</span></h2>
+      <p class="muted">Every state-changing panel action is recorded in a SHA-256-chained log stored only in the panel's local SQLite store. <button id="auditRefresh" class="ghost small">refresh</button></p>
+      <div id="auditIntegrity" class="grid"></div>
+      <div id="auditRecords" class="table-wrap"></div>
+    </section>
+
+    <!-- Logs -->
+    <section id="tab-logs" class="tab">
+      <h2>Live Logs <span class="badge">SSE</span></h2>
+      <p class="muted">Real-time stream of subprocess and panel activity. <button id="logsToggle" class="ghost small">pause</button> <button id="logsClear" class="ghost small">clear</button></p>
+      <pre id="logsBox" class="logbox tall"></pre>
+    </section>
+  </main>
+  <footer><span id="footStatus">—</span><span class="muted"> · localhost only · zero-trust gateway at :8787</span></footer>
+</div>
+
+<!-- External script: CSP script-src 'self' permits this; inline scripts are blocked -->
+<script src="/static/app.js"></script>
+</body>
+</html>

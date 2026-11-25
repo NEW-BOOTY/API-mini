@@ -1,0 +1,13 @@
+# JAVA1KIND Operator Control Panel — dependencies
+#
+# The panel server itself is Python 3.11+ standard-library only (http.server,
+# sqlite3, hmac, hashlib, json, subprocess, threading, urllib). It has NO
+# third-party runtime dependencies.
+#
+# Subprocesses the panel invokes may use platform dependencies that already
+# exist in this workspace (e.g. PyYAML for the Royalty Python SDK). Those are
+# not panel dependencies and are not listed here.
+#
+# Run the dependency audit with:
+#   pip-audit -r requirements.txt
+# (an empty dependency set reports no known vulnerabilities.)

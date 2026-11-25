@@ -1,0 +1,10 @@
+# JAVA1KIND Operator Control Panel — local artifacts (do not commit)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.env

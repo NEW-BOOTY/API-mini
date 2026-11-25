@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "copyright": "Copyright © Devin B. Royal. All Rights Reserved.",
+  "directive": "J1K-APIMINI-PERA-001",
+  "remediation": "REM-009",
+  "description": "Authoritative service port registry. All services must derive their ports from services/config_contract.py and from the env vars listed here.",
+  "services": {
+    "governance_api": {
+      "port": 8090,
+      "host": "127.0.0.1",
+      "env_var": "GOVERNANCE_PORT",
+      "source_file": "services/governance_api/app/server.py"
+    },
+    "api_gateway": {
+      "port": 8787,
+      "host": "127.0.0.1",
+      "env_var": "GATEWAY_PORT",
+      "source_file": "services/api_gateway/gateway.py"
+    },
+    "threatsuite": {
+      "port": 8900,
+      "host": "127.0.0.1",
+      "env_var": "THREATSHIELD_PORT",
+      "source_file": "services/config_contract.py"
+    },
+    "control_panel": {
+      "port": 8099,
+      "host": "127.0.0.1",
+      "env_var": "PANEL_PORT",
+      "source_file": "services/control_panel/panel.py"
+    },
+    "uprs_worker": {
+      "port": 8891,
+      "host": "127.0.0.1",
+      "env_var": "UPRS_PORT",
+      "source_file": "services/config_contract.py"
+    }
+  },
+  "gateway_upstream": {
+    "default_host": "127.0.0.1",
+    "default_port": 8090,
+    "env_var_host": "GATEWAY_UPSTREAM_HOST",
+    "env_var_port": "GATEWAY_UPSTREAM_PORT",
+    "note": "Upstream defaults to governance_api; override both env vars to route elsewhere."
+  }
+}
