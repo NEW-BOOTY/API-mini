@@ -25,16 +25,22 @@ from java1kind_royalty.crypto import (
 
 def main():
     out = {"copyright": "Copyright © Devin B. Royal. All Rights Reserved."}
-
     # ── Sovereign: enforce() ──────────────────────────────────────────────────
-    sov = Sovereign(ROYALTY_YAML)
+    # Use ROYALTY_SECRET from env (set by panel.py) for the demo.
+    import time as _time
+    secret = os.environ.get("ROYALTY_SECRET", "panel-demo-sovereign-secret-32-bytes!")
+    sov = Sovereign(ROYALTY_YAML, secret=secret)
+    # Generate a valid ZK-proof token so enforce() shows an authenticated result
+    zk_token = sov.generate_zk_proof("demo-operator")
     ctx = {
         "path": "/patients/1",
         "method": "GET",
-        "timestamp": 1700000000000,
-        "auth": {"method": "api-key", "key": "demo"},
+        "headers": {"x-royalty-proof": zk_token, "x-consent": "granted", "x-tenant": "demo"},
+        "timestamp": int(_time.time() * 1000),
         "ip": "127.0.0.1",
-        "body": {},
+        "user_agent": "JAVA1KIND-Demo/1.0",
+        "body": b"",
+        "query": {},
     }
     res = sov.enforce(ctx)
     out["enforce"] = {

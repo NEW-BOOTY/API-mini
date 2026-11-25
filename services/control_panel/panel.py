@@ -740,7 +740,8 @@ def run_royalty_node(identity: str) -> dict:
     if not IDENTITY_RE.match(identity):
         return {"error": "invalid identity (allowed: A-Z a-z 0-9 . _ - up to 64 chars)"}
     gp = run_subprocess(["node", str(NODE_CLI), "generate-proof", "--identity", identity],
-                        cwd=NODE_DIR, timeout=30, source="royalty-node")
+                        cwd=NODE_DIR, timeout=30, source="royalty-node",
+                        env_extra={"ROYALTY_SECRET": os.getenv("ROYALTY_SECRET", "panel-demo-sovereign-secret-32-bytes!")})
     token = ""
     if gp["returncode"] == 0:
         for line in gp["output"].splitlines():
